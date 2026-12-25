@@ -1,4 +1,4 @@
-// File-based regression test. Run with node ui/tests/ui.cjs after installing Playwright.
+// File-based regression test. Run with node tests/ui.cjs after installing Playwright.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'),

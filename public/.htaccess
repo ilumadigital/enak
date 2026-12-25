@@ -1,6 +1,8 @@
+# Static entry point. Keep previous private directories inaccessible on shared hosting.
+<IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteCond %{THE_REQUEST} "\s/+public(?:/|\s)" [NC]
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
+RewriteRule ^index\.html$ - [L]
 RewriteRule ^ - [F]
-RewriteRule (^|/)\. - [F]
-RewriteRule ^(?:index\.php|site\.css|site\.js|tube\.js|fonts/google-sans-[a-z-]+\.woff2|rescue\.svg|sample\.txt)$ - [L]
-RewriteRule ^ index.php [L,QSA]
+</IfModule>

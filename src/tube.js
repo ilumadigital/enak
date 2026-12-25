@@ -1,5 +1,5 @@
 // Curved foam body and a separately swept, woven strap. WebGL is optional.
-export function mount(canvas){
+function mount(canvas){
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
   if(!gl)return;
   const program=gl.createProgram();
@@ -114,5 +114,5 @@ export function mount(canvas){
     gl.deleteProgram(program);
   }
   canvas.addEventListener('webglcontextlost',cleanup,opts);
-  window.addEventListener('pagehide',cleanup,opts);
+  window.addEventListener('pagehide',cleanup,opts);return cleanup;
 }
