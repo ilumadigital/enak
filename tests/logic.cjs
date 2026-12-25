@@ -10,8 +10,8 @@ vc.on('jsdomError', (e) => {
   console.error(String(e.message).slice(0, 200), e.detail?.stack?.slice(0, 500));
 });
 const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
-const { window: w } = new JSDOM(html, {
-  url: 'https://demo.invalid/',
+const dom = new JSDOM(html, {
+  url: 'file:///enak/index.html',
   virtualConsole: vc,
   runScripts: 'dangerously',
   beforeParse(w) {
@@ -26,6 +26,7 @@ const { window: w } = new JSDOM(html, {
     };
   },
 });
+const { window: w } = dom;
 const doc = w.document,
   $ = (s) => doc.querySelector(s),
   all = (s) => [...doc.querySelectorAll(s)],
@@ -43,7 +44,7 @@ function change(sel, value) {
   for (const name of ['input', 'change']) input.dispatchEvent(new w.Event(name, { bubbles: true }));
 }
 const go = (route = '') => {
-  w.history.replaceState(null, '', '#/' + route);
+  dom.reconfigure({ url: 'file:///enak/index.html#/' + route });
   w.render();
 };
 async function test() {
@@ -215,14 +216,14 @@ async function test() {
   go('search');
   change('#query', 'ναυαγοσωστης');
   assert($('.linkrows a'));
-  assert.equal(w.localStorage.length, 0);
-  assert.equal(w.sessionStorage.length, 0);
+  assert.equal(doc.querySelectorAll('link[rel=manifest]').length, 0);
+  assert(!html.includes('localStorage.') && !html.includes('sessionStorage.'));
   assert.deepEqual(errors, []);
   console.log('PASS metadata, links, forms, payment states, all packages, controls');
 }
 test()
   .catch((e) => {
-    console.error(e);
+    console.error(e.stack || e);
     process.exitCode = 1;
   })
   .finally(() => w.close());
