@@ -175,3 +175,22 @@ with sync_playwright() as pw:
         for href in links:
             assert p.request.get(base+href).status==200,href
     print('Homepage link check OK')
+    old=base+urllib.parse.quote('/παράδειγμα/')
+    article=base+'/stories/sample/'
+    assert guest.request.get(old,max_redirects=0).status==404
+    assert guest.request.get(article+'?preview=1').status==404
+    assert '/stories/sample/' not in guest.request.get(base+'/sitemap.xml').text()
+    p.goto(base+'/ilumadmin/?tab=content&page=stories/sample&locale=el')
+    assert 'Δοκιμή.' in p.input_value('[name=article]')
+    p.click('[value=publish]')
+    r=guest.request.get(old,max_redirects=0)
+    assert r.status==301 and r.headers['location']=='/stories/sample/'
+    assert guest.request.get(base+'/en/stories/sample/').status==404
+    assert guest.request.get(base+'/sitemap.xml').text().count('/stories/sample/')==1
+    assert p.goto(article).status==200
+    assert p.inner_text('.article-text h2')=='Κεφάλαιο'
+    assert p.locator('.locale').get_attribute('href')=='/en/stories/'
+    for w in [320,390,768,1440,1920]:
+        p.set_viewport_size(dict(width=w,height=850))
+        snap('article')
+    print('Draft isolation / publication / legacy 301 / sitemap / article layouts OK')

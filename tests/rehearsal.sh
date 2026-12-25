@@ -5,6 +5,7 @@ set -euo pipefail
 [[ "$ENAK_ENV" = local && "$ENAK_DSN" =~ dbname=[a-zA-Z0-9_]+_test($|\;) ]]
 export TEST_PHP="${TEST_PHP:-$(command -v php)}"
 "$TEST_PHP" bin/install.php --fixtures
+bash tests/wordpress.sh
 "$TEST_PHP" bin/media.php
 "$TEST_PHP" tests/fixture.php
 "$TEST_PHP" bin/import.php books "$ENAK_STORAGE/test-books.csv"

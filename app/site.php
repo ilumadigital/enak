@@ -27,6 +27,10 @@ if($slug===''): ?>
 <?php if(!empty($copy['photo'])): ?><img class="wide" src="<?=media($poster)?>" alt="<?=h($copy['alt']??'')?>"><?php endif ?>
 <?php if(!empty($copy['summary'])): ?><p><?=nl2br(h($copy['summary']))?></p><?php endif ?></section>
 <?php endif ?>
+<?php if(str_starts_with($slug,'stories/') && isset($copy['article'])): ?>
+<section><?php articleBlocks($copy['article']);echo linkTo('stories',t('Όλες οι ιστορίες','All stories'),'line'); ?></section>
+<?php elseif($slug==='stories' && $archive): ?><section><?php foreach($archive as $s=>$heading)echo linkTo($s,$heading,'line'); ?></section>
+<?php endif ?>
 <?php if(in_array($slug,['','courses'],true)): ?>
 <section class="finder"><div><div class="eyebrow"><em></em><?=t('Εκπαίδευση','Training')?></div>
 <h2><?=t('Τι θέλεις να μάθεις;','What will you learn?')?></h2>

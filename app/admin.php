@@ -79,12 +79,15 @@ $rev=$p['revision']??0;$v=pageData($id,$locale,$rev);
 echo '<div class="filters">';
 foreach($pages as $s=>$label)echo '<a href="?tab=content&amp;locale='.$locale.'&amp;page='.($s?:'home').'">'.h($label).'</a>';
 echo '</div><h3>'.h($id).' · '.$locale.' · v'.$rev.'</h3>';
-foreach(['el','en'] as $l)echo '<a href="?tab=content&amp;locale='.$l.'&amp;page='.h($id).'">'.strtoupper($l).' </a>';
+foreach(['el','en'] as $l)if(!str_starts_with($id,'stories/') || isset(archivePages($l,true)[$id]))echo '<a href="?tab=content&amp;locale='.$l.'&amp;page='.h($id).'">'.strtoupper($l).' </a>';
 if($rev)echo '<a class="line" href="'.($locale==='en'?'/en':'').'/'.($id==='home'?'':$id.'/').'?preview='.$rev.'">Προεπισκόπηση →</a>';
 form('content');hidden('rev',$rev);hidden('locale',$locale);hidden('page',$id);
 field('title','Τίτλος',$v['title']??'','text',false); ?>
 <label>Κείμενο<textarea name="summary"><?=h($v['summary']??'')?></textarea></label>
 <?php
+if(str_starts_with($id,'stories/')){
+    echo '<label>Άρθρο · Χώρισε παραγράφους με κενή γραμμή. Για τίτλο βάλε ## και κενό.<textarea class="long" name="article" required>'.h($v['article']??'').'</textarea></label>';
+}
 $files=glob(STORE.'/media/*.{jpg,png,webp}',GLOB_BRACE);
 foreach($id==='team'?['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5']:['photo'] as $key){
     echo '<label>'.($key==='photo'?'Εικόνα':$people[(int)substr($key,-1)][0]).'<select name="'.$key.'"><option value="">Προεπιλογή</option>';

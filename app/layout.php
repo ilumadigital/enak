@@ -3,12 +3,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?=h($title)?> · ENAK</title>
 <meta name="description" content="<?=h(($copy['summary']??'')?:$title)?>">
-<?php if(isset($pages[$slug])): ?>
+<?php
+$isArticle=str_starts_with($slug,'stories/');
+$translated=!$isArticle || isset(archivePages(t('en','el'))[$slug]);
+if(isset($pages[$slug])): ?>
 <link rel="canonical" href="https://enak.gr<?=url($slug)?>">
 <meta property="og:title" content="<?=h($title)?>">
+<?php if($translated): ?>
 <link rel="alternate" hreflang="el" href="https://enak.gr/<?=$slug?$slug.'/':''?>">
 <link rel="alternate" hreflang="en" href="https://enak.gr/en/<?=$slug?$slug.'/':''?>">
-<?php endif ?>
+<?php endif;endif ?>
 <link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>
 </head><body class="<?=$slug===''?'home':($admin?'admin':'inner')?>">
 <a class="skip" href="#main"><?=t('Περιεχόμενο','Skip to content')?></a>
@@ -16,10 +20,10 @@
 <?php if($admin): ?><b>ILUMADMIN</b><a href="/">ΕΝΑΚ</a>
 <?php else: ?>
 <details class="nav"><summary><i></i><?=t('Μενού','Menu')?></summary><nav>
-<?php foreach($pages as $id=>$text)if($id)echo linkTo($id,$text); ?>
+<?php foreach($pages as $id=>$text)if($id && !str_starts_with($id,'stories/'))echo linkTo($id,$text); ?>
 </nav></details>
 <div class="quick"><?=linkTo('courses',t('Σχολές','Courses')).linkTo('business',t('Υπηρεσίες','Services')).linkTo('e-class','eClass')?></div>
-<a class="locale" lang="<?=t('en','el')?>" href="<?=h(t('/en','').urlForSwitch($slug))?>"><?=t('EN','EL')?></a>
+<a class="locale" lang="<?=t('en','el')?>" href="<?=h(t('/en','').urlForSwitch($translated?$slug:'stories'))?>"><?=t('EN','EL')?></a>
 <a class="btn" href="<?=url('schedule')?>"><?=t('Εγγραφή','Register')?><span>→</span></a>
 <?php endif ?></header>
 <main id="main"><?=$body?></main>

@@ -43,7 +43,20 @@ require ROOT.'/app/commerce.php';
 require ROOT.'/app/actions.php';
 require ROOT.'/app/documents.php';
 require ROOT.'/app/entitlements.php';
+require ROOT.'/app/archive.php';
 $admin=$slug==='ilumadmin';
+$archive=($slug==='stories' || $slug==='search' || str_starts_with($slug,'stories/'))?archivePages($lang):[];
+$pages+=$archive;
+if($admin && allowed('content')){
+    $pages+=archivePages(($_GET['locale']??'el')==='en'?'en':'el',true);
+}
+if(isset($_GET['preview']) && allowed('content') && str_starts_with($slug,'stories/')){
+    $pages+=archivePages($lang,true);
+}
+if(!isset($pages[$slug]) && $_SERVER['REQUEST_METHOD']==='GET'){
+    $old=archivedTarget(rawurldecode($path),($_GET['lang']??'')==='en'?'en':$lang);
+    if($old && $old!==$path){header('Location: '.$old,true,301);exit;}
+}
 if(in_array($path,['/payment/return/','/payment/cancel/'],true)){
     $last=$_SESSION['hpp']??null;
     if(!$last || !isset($_SESSION['owned'][$last])){http_response_code(403);exit('ENAK · 403');}
@@ -53,7 +66,9 @@ if(in_array($path,['/payment/return/','/payment/cancel/'],true)){
 if($path==='/sitemap.xml'){
     header('Content-Type: application/xml');
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    foreach(['el','en'] as $lang)foreach(array_keys($pages) as $s)echo '<url><loc>https://enak.gr'.url($s).'</loc></url>';
+    $fixed=array_diff_key($pages,$archive);
+    foreach(['el','en'] as $lang)foreach(array_keys($fixed+archivePages($lang)) as $s)
+        echo '<url><loc>https://enak.gr'.url($s).'</loc></url>';
     exit('</urlset>');
 }
 if($_GET['lang']??false){

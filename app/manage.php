@@ -46,6 +46,7 @@ function manage(string $action): void {
         need('content');
         $id=getText('page');$locale=getText('locale');
         check(($id==='home'||isset($pages[$id])) && in_array($locale,['el','en'],true));
+        if(str_starts_with($id,'stories/'))check(isset(archivePages($locale,true)[$id]));
         tx(function()use($id,$locale){
             sql('INSERT INTO pages VALUES(?,?,0,NULL) ON DUPLICATE KEY UPDATE slug=slug',[$id,$locale]);
             $p=row('SELECT * FROM pages WHERE slug=? AND locale=? FOR UPDATE',[$id,$locale]);
@@ -55,6 +56,10 @@ function manage(string $action): void {
                 $data=pageData($id,$locale,(int)getText('old'));check((bool)$data);
             }else{
                 $data=['title'=>getText('title',240,false),'summary'=>getText('summary',3500,false),'alt'=>getText('alt',240,false),'video'=>getText('video',11,false)];
+                if(str_starts_with($id,'stories/')){
+                    check($data['title']!=='');
+                    $data['article']=getText('article',56000);
+                }
                 $loop=getText('loop',80,false);
                 if($loop){
                     check(preg_match('/^[a-zA-Z0-9_-]+\.mp4$/D',$loop)===1 && is_file(STORE.'/media/'.$loop));
@@ -69,6 +74,7 @@ function manage(string $action): void {
                     }
                 }
             }
+            check(strlen(encode($data))<=65000);
             $rev=$p['revision']+1;
             sql('INSERT INTO versions VALUES(?,?,?,?)',[$id,$locale,$rev,encode($data)]);
             sql('UPDATE pages SET revision=?,published=? WHERE slug=? AND locale=?',[$rev,$mode==='publish'?$rev:$p['published'],$id,$locale]);
