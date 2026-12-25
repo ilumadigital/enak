@@ -56,6 +56,7 @@ $p=$programs[$c['course']];$seats=available($c);$count++; ?>
 <?php if($key==='beach'): ?><a class="line" href="https://lifeguards.hcg.gr/"><?=t('Λιμενικό','Port Authority')?> →</a><?php endif ?>
 <?=linkTo('gallery',t('Ταινίες της σχολής','Academy films'),'line')?></div></section>
 <?php endif ?>
+<?php if($slug==='')require ROOT.'/app/tube.php'; ?>
 <?php if(in_array($slug,['','rescue','stories'],true)): ?>
 <section class="feature"><img loading="lazy" src="<?=media('a-63.jpg')?>" alt="<?=t('Πλήρωμα της ΕΝΑΚ σε σκάφος διάσωσης','ENAK rescue crew on board')?>"><div>
 <div class="eyebrow"><em></em>ENAK RESCUE TEAM</div><h2><?=t('Στη θάλασσα της Μυτιλήνης','Off the coast of Mytilene')?></h2><p><?=t('Από τον Νοέμβριο του 2015 μέχρι τον Φεβρουάριο του 2016, εθελοντές της ομάδας συμμετείχαν στη διάσωση προσφύγων στη Μυτιλήνη. Στην ομάδα συναντιούνται απόφοιτοι της σχολής και εθελοντές ναυαγοσώστες.','From November 2015 to February 2016, volunteers took part in refugee rescue efforts off Mytilene. The team brings together academy graduates and volunteer lifeguards.')?></p>

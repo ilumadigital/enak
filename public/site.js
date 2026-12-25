@@ -47,3 +47,14 @@ for(const film of document.querySelectorAll('[data-film]')){
     modal.showModal();
   });
 }
+const tube=document.querySelector('#tube');
+if(tube && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  !navigator.connection?.saveData && (navigator.hardwareConcurrency||4)>=4){
+  const loader=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){
+      loader.disconnect();
+      import('/tube.js').then(m=>m.mount(tube)).catch(()=>tube.classList.remove('painted'));
+    }
+  });
+  loader.observe(tube);
+}
