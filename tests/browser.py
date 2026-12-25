@@ -120,7 +120,12 @@ with sync_playwright() as pw:
     download=student_page.url+'&download=1'
     assert student_page.request.get(download).body().startswith(b'%PDF')
     assert b.new_page().request.get(download).status==403
-    print('Private book OK')
+    for action,expected in [('revoke',403),('reissue',200)]:
+        p.goto(base+'/ilumadmin/?tab=orders')
+        p.locator('form:has([name=mode]) [name=confirm]').check()
+        p.click(f'[value={action}]')
+        assert student_page.request.get(download).status==expected
+    print('Private book / revocation / reissue OK')
     p.goto(base+'/en/business/')
     p.fill('[name=email]','team@example.test')
     p.fill('[name=place]','Test')

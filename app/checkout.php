@@ -97,10 +97,7 @@ if($cart['lines']): $student=row('SELECT dossier FROM students WHERE ref=?',[$re
 };
 elseif(isset($cart['book'])):
 if(isset($_GET['download'])){
-    $grant=row('SELECT * FROM grants_private WHERE ref=? AND revoked=0 AND expires>?',[$ref,time()]);
-    check($grant && $grant['asset']===$cart['file'] && preg_match('/^[a-zA-Z0-9_-]+\.pdf$/D',$grant['asset'])===1,'denied');
-    $file=STORE.'/books/'.$grant['asset'];check(is_file($file),'denied');
-    audit('download',$ref);
+    $file=privateBook($ref);
     ob_end_clean();header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename=ENAK.pdf');readfile($file);exit;
 }
 ?><a class="btn" href="?ref=<?=h($ref)?>&amp;download=1"><?=t('Ιδιωτική λήψη','Private download')?></a>

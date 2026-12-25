@@ -36,6 +36,7 @@ require ROOT.'/app/content.php';
 require ROOT.'/app/commerce.php';
 require ROOT.'/app/actions.php';
 require ROOT.'/app/documents.php';
+require ROOT.'/app/entitlements.php';
 $admin=$slug==='ilumadmin';
 if($path==='/sitemap.xml'){
     header('Content-Type: application/xml');

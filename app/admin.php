@@ -52,7 +52,12 @@ if($doc){form('read-sample');hidden('id',$doc['id']);submit('Λήψη δείγμ
 if($doc && $p['dossier']==='pending'){form('approve');hidden('ref',$p['ref']);submit('Έγκριση δοκιμαστικού φακέλου');};
 else: ?>
 <p><?=money($p['cents'])?> · <?=h($p['txn']??'—')?> · <?=h($cart['book']??$cart['offer']??'')?></p>
-<?php if(in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
+<?php if($p['state']==='paid' && isset($cart['book']) && allowed('students')){
+    form('access');hidden('ref',$p['ref']);
+    echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση αλλαγής πρόσβασης</label>';
+    echo '<button class="btn" name="mode" value="revoke">Ανάκληση</button><button class="btn" name="mode" value="reissue">Ανανέωση 24 ωρών</button></form>';
+}
+if(in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
 </article><?php endforeach;
 elseif($tab==='requests'):
 $rows=sql("SELECT * FROM requests WHERE kind LIKE ? OR phase=? OR id LIKE ? ORDER BY created DESC LIMIT 16 OFFSET $offset",[$match,$q,$match])->fetchAll();

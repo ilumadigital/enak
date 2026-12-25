@@ -77,6 +77,7 @@ function manage(string $action): void {
     case 'offer':
         need('requests');
         issueOffer(getText('id'),getText('detail',1500),(int)getText('cents'),(int)strtotime(getText('expires')));return;
+    case 'access':check(getText('confirm')==='yes');changeBook(getText('ref'),getText('mode'));return;
     case 'read-sample':downloadSample(getText('id'));
     case 'approve':
         need('students');

@@ -78,6 +78,12 @@ $p=$programs[$c['course']];$seats=available($c);$count++; ?>
 <?php if($slug==='e-class'): ?><section><h2><?=t('Τα μαθήματά σου','Your lessons')?></h2>
 <p><?=t('Η γραμματεία εγκρίνει την πρόσβαση μετά την εγγραφή. Κάθε μάθημα κλείνει με τεστ δέκα ερωτήσεων. Οι υπάρχοντες μαθητές συνεχίζουν στην τρέχουσα πλατφόρμα.','The office approves access after enrolment. Each lesson ends with a ten-question test. Current students continue on the existing platform.')?></p>
 <p><?=t('Ακτή 21 ημέρες · Πισίνα 4 · Ταχύπλοο 10 · Πρώτες Βοήθειες ή EFR 1','Beach 21 days · Pool 4 · Speedboat 10 · First Aid or EFR 1')?></p>
+<?php foreach(array_keys($_SESSION['owned']??[]) as $mine){
+    foreach(sql("SELECT asset,expires FROM grants_private WHERE ref=? AND revoked=0 AND expires>? AND asset LIKE 'course-%'",[$mine,time()]) as $access){
+        $courseName=$programs[substr($access['asset'],7)][0]??'';
+        echo '<p>'.h($courseName).' · '.t('Τοπική έγκριση έως ','Local approval until ').date('d.m.Y H:i',$access['expires']).'</p>';
+    }
+} ?>
 <a class="btn" href="https://enak.gr/e-class/"><?=t('Είσοδος στο eClass','Open eClass')?> →</a></section><?php endif ?>
 <?php if($slug==='enak-books'): ?><section><h2><?=t('Συλλογή ασφάλειας','Safety Essentials Collection')?></h2>
 <p>SET01 · <?=t('Τρεις τίτλοι σε μία ψηφιακή έκδοση','Three titles in a single digital edition')?></p>

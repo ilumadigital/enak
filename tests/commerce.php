@@ -77,3 +77,12 @@ expect($xpay->inspect('TEST01',30200,'example','example')==='TX1');
 $operation['operationResult']='AUTHORIZED';
 expect($xpay->inspect('TEST01',30200,'example','example')===null);
 echo "Offline XPay Greece fixtures OK\n";
+require ROOT.'/app/entitlements.php';
+if($book=row('SELECT ref,asset FROM grants_private WHERE asset=?',['test-only.pdf'])){
+    $r=$book['ref'];
+    $_SESSION['owned'][$r]=true;
+    expect(is_file(privateBook($r)));
+    sql('UPDATE grants_private SET expires=? WHERE ref=?',[time()-2,$r]);
+    rejects(fn()=>privateBook($r));
+    echo "Expired download denied\n";
+}
