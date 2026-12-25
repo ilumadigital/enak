@@ -4,6 +4,7 @@ set -euo pipefail
 : "${ENAK_DSN:?}" "${ENAK_STORAGE:?}" "${ENAK_KEY:?}"
 [[ "$ENAK_ENV" = local && "$ENAK_DSN" =~ dbname=[a-zA-Z0-9_]+_test($|\;) ]]
 export TEST_PHP="${TEST_PHP:-$(command -v php)}"
+bash tests/shared-host.sh
 for file in app/*.php bin/*.php public/*.php tests/*.php; do "$TEST_PHP" -l "$file" >/dev/null; done
 "$TEST_PHP" bin/install.php --fixtures
 bash tests/wordpress.sh
