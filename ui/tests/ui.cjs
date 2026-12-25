@@ -1,0 +1,285 @@
+// File-based regression test. Run with node ui/tests/ui.cjs after installing Playwright.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs'),
+  path = require('node:path');
+const root = path.resolve(__dirname, '..'),
+  url = require('node:url').pathToFileURL(path.join(root, 'index.html')).href;
+const out = path.join(process.cwd(), 'test-results', 'ui');
+fs.mkdirSync(out, { recursive: true });
+const errors = [],
+  unexpected = [];
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+  try {
+    const p = await browser.newPage({ locale: 'el-GR', reducedMotion: 'reduce' });
+    p.on('pageerror', (e) => {
+      errors.push(e.message);
+      console.error(e.stack);
+    });
+    p.setDefaultTimeout(4500);
+    const fixtures = process.env.ENAK_FIXTURES;
+    const mapped = {};
+    if (fixtures) {
+      const meta = {};
+      require('node:vm').runInNewContext(
+        fs.readFileSync(path.join(root, 'src/media.js'), 'utf8') + ';Object.assign(this,{images,portraits})',
+        meta,
+      );
+      for (const [id, file] of Object.entries(meta.images)) mapped[file] = 'img' + id + '.webp';
+      meta.portraits.forEach((s, i) => (mapped[s] = 'p' + i + '.webp'));
+      mapped['2021/12/a-89.jpg'] = 'a-89.jpg';
+      mapped['2024/03/ENAK.png'] = 'ENAK.png';
+      for (const id of ['pb01', 'lg01', 'lg02', 'fs01', 'fa01'])
+        mapped['2026/12/enak-ebooks-cover-' + id + '-el-v1.webp'] = id + '.webp';
+    }
+    await p.route(/^https?:/, (route) => {
+      const req = route.request(),
+        u = req.url();
+      if (req.method() !== 'GET' || !u.startsWith('https://enak.gr/wp-content/uploads/')) {
+        unexpected.push(u);
+        return route.abort();
+      }
+      if (!fixtures) return route.continue();
+      const f = mapped[u.split('/uploads/')[1]];
+      if (!f || !fs.existsSync(path.join(fixtures, f))) return route.abort();
+      return route.fulfill({ path: path.join(fixtures, f) });
+    });
+    const click = async (selector) => p.locator(selector).first().click({ timeout: 4000 });
+    const act = (v) => click('[data-act="' + v + '"]');
+    const shot = async (n) => {
+      await p.waitForTimeout(70);
+      await p.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.race([
+          new Promise((r) => setTimeout(r, 500)),
+          Promise.all(
+            [...document.images]
+              .filter(
+                (el) =>
+                  !el.closest('details:not([open])') &&
+                  el.getClientRects().length &&
+                  el.offsetWidth > 0 &&
+                  (!document.querySelector('dialog[open]') || el.closest('dialog')) &&
+                  el.getBoundingClientRect().top < innerHeight &&
+                  el.getBoundingClientRect().bottom > 0,
+              )
+              .map((el) => el.decode().catch(() => {})),
+          ),
+        ]);
+      });
+      if (fixtures) {
+        const bad = await p.evaluate(() =>
+          [...document.images]
+            .filter(
+              (el) =>
+                !el.closest('details:not([open])') &&
+                el.getClientRects().length &&
+                el.offsetWidth > 0 &&
+                (!document.querySelector('dialog[open]') || el.closest('dialog')) &&
+                el.getBoundingClientRect().top < innerHeight &&
+                el.getBoundingClientRect().bottom > 0 &&
+                !el.naturalWidth,
+            )
+            .map((el) => el.src),
+        );
+        assert.equal(bad.length, 0, n + ' image failures ' + bad.join(', '));
+      }
+      await p.screenshot({ path: path.join(out, n + '.png') });
+    };
+    const go = async (h) => {
+      await p.goto(url + '#/' + h);
+      await p.waitForFunction((h) => page === (h.replace(/^en\//, '').split('/')[0] || 'home'), h);
+      await p.waitForFunction(() => document.fonts.status === 'loaded');
+    };
+    await go('');
+    assert.deepEqual(
+      await p.evaluate(() => [
+        filmNames.length,
+        new Set(filmIds).size,
+        albumIds.flat().length,
+        people.length,
+        stories.length,
+      ]),
+      [41, 40, 84, 12, 46],
+    );
+    console.log('metadata ok');
+    const client = await p.context().newCDPSession(p);
+    await client.send('DOM.enable');
+    await client.send('CSS.enable');
+    const domRoot = await client.send('DOM.getDocument');
+    const el = await client.send('DOM.querySelector', { nodeId: domRoot.root.nodeId, selector: 'h1' });
+    const used = await client.send('CSS.getPlatformFontsForNode', el);
+    assert(used.fonts.some((f) => f.familyName.includes('Google Sans')));
+    console.log('font', used.fonts[0].familyName);
+    await client.detach();
+    for (const [width, height] of [
+      [1440, 960],
+      [390, 844],
+      [320, 690],
+      [768, 1024],
+      [1920, 1080],
+    ]) {
+      await p.setViewportSize({ width, height });
+      await go('');
+      await shot('home' + width);
+      if (width === 1440 || width === 390) {
+        await act('scroll:dates');
+        await shot('dates' + width);
+        await p.evaluate(() => scrollTo(0, 0));
+        await p.locator('.choose').scrollIntoViewIfNeeded();
+        await shot('choice' + width);
+        await p.evaluate(() => scrollTo(0, 0));
+      }
+      await act('menu');
+      await shot('menu' + width);
+      await act('close');
+      if (width > 760) {
+        await act('mega:schools');
+        await shot('mega' + width);
+        await click('#mega a[href="#/beach"]');
+        await p.waitForSelector('#booking');
+      }
+      for (const route of ['beach', 'team', 'gallery', 'post/0', 'eclass', 'classes', 'schools']) {
+        await go(route);
+        await shot(route.replace('/', '') + width);
+      }
+      await click('main [data-act^="buy:"]');
+      await shot('list' + width);
+      await act('close');
+      await p.reload();
+    }
+    console.log('viewport screenshots ok');
+    const hrefs = await p.evaluate(() => [
+      ...Object.keys(labels).filter((x) => !['error', 'shop'].includes(x)),
+      ...stories.map((_, i) => 'post/' + i),
+    ]);
+    const overflow = [];
+    for (const width of [320, 390, 768, 1440, 1920]) {
+      await p.setViewportSize({ width, height: 900 });
+      for (const lang of ['', 'en/']) {
+        const report = await p.evaluate(
+          ({ hrefs, lang }) => {
+            let bad = [];
+            for (const route of hrefs) {
+              history.replaceState(null, '', '#/' + lang + route);
+              render();
+              const width = document.documentElement.scrollWidth;
+              if (
+                width > innerWidth + 1 ||
+                !document.querySelector('main h1') ||
+                /undefined|\[object Object\]/.test(content.textContent) ||
+                /404/.test(content.querySelector('h1')?.textContent) ||
+                document.querySelector('dialog[open]')?.scrollWidth > innerWidth + 1
+              )
+                bad.push([innerWidth, lang + route, width]);
+            }
+            return bad;
+          },
+          { hrefs, lang },
+        );
+        overflow.push(...report);
+      }
+    }
+    console.log(
+      'route checks',
+      hrefs.length * 10,
+      'issues',
+      overflow.length,
+      JSON.stringify(overflow.slice(0, 20)),
+    );
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.reload();
+    await go('pool');
+    await click('.fixedbuy button');
+    await p.selectOption('[data-change="discount:0"]', 'student');
+    assert.equal(await p.evaluate(() => total()), 30200);
+    await click('#enrol button:not([type])');
+    await shot('student');
+    await click('#enrol button:not([type])');
+    assert.equal(await p.evaluate(() => step), 1);
+    await act('example');
+    await click('#enrol button:not([type])');
+    await act('example');
+    await p.selectOption('[name=invoice]', 'yes');
+    assert.equal(await p.locator('[name=company]').count(), 1);
+    await p.selectOption('[name=invoice]', 'no');
+    await p.check('[name=fit]');
+    await p.check('[name=terms]');
+    await click('#enrol button:not([type])');
+    await act('step:2');
+    assert(await p.locator('[name=fit]').isChecked());
+    await click('#enrol button:not([type])');
+    await p.check('[name=confirm]');
+    await click('#enrol button:not([type])');
+    await shot('pay');
+    await act('fail');
+    await act('retry');
+    await act('cancel');
+    await act('retry');
+    await act('pay');
+    await p.waitForSelector('[data-act="print:form"]');
+    await shot('success');
+    await p.evaluate(() => {
+      window.print = () => {};
+      printDoc('form');
+    });
+    await p.pdf({
+      path: path.join(out, 'application-demo.pdf'),
+      format: 'A4',
+      margin: { top: '12mm', bottom: '12mm', left: '15mm', right: '15mm' },
+    });
+    await p.evaluate(() => printDoc('plan'));
+    await p.pdf({ path: path.join(out, 'plan-demo.pdf'), format: 'A4' });
+    assert.equal(await p.evaluate(() => receipt.amount), 30200);
+    await act('close');
+    await go('gallery');
+    await act('filter:1');
+    await act('photo:0');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.getAttribute('#panel', 'data-photo'), '1');
+    await act('close');
+    await go('videos');
+    await act('film:18');
+    assert.equal(await p.locator('iframe').count(), 0);
+    await act('close');
+    await go('aid');
+    await p.selectOption('#offer', 'double');
+    await p.selectOption('#slot', '2');
+    await click('.fixedbuy button');
+    assert.deepEqual(await p.evaluate(() => [basket[0].n, total()]), [2, 14000]);
+    await act('close');
+    await act('lang');
+    await p.waitForSelector('html[lang="en"]');
+    await act('cart');
+    assert.match(await p.innerText('dialog'), /Greek \+ EFR/);
+    await act('close');
+    await go('');
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.reload();
+    await p.waitForTimeout(300);
+    await shot('intro');
+    await p.waitForTimeout(1040);
+    await shot('mark');
+    await p.waitForSelector('#intro[hidden]', { state: 'attached' });
+    await p.setViewportSize({ width: 1440, height: 960 });
+    await act('lang');
+    await p.waitForTimeout(300);
+    await shot('english');
+    await p.waitForTimeout(1090);
+    await shot('hlac');
+    await p.waitForSelector('#intro[hidden]', { state: 'attached' });
+    await p.locator('.gear').scrollIntoViewIfNeeded();
+    await p.waitForTimeout(320);
+    await shot('gear');
+    assert.deepEqual(errors, []);
+    assert.deepEqual(unexpected, []);
+    assert.deepEqual(overflow, []);
+    console.log('Passed checkout, recovery, media, navigation, motion and network assertions.');
+  } finally {
+    await browser.close();
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
