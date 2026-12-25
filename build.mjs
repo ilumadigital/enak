@@ -46,3 +46,26 @@ mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
 for (const path of ['app.webmanifest', 'public/app.webmanifest'])
   write(join(root, path), source('app.webmanifest'));
+
+// Whitelist admin files. Never copy a private config, vendor tree or session directory.
+write(
+  join(root, 'ilumadmin', 'app.css'),
+  fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('admin.css'),
+);
+mkdirSync(join(root, 'public', 'ilumadmin'), { recursive: true });
+for (const f of [
+  '.htaccess',
+  'config.example.json',
+  'composer.json',
+  'composer.lock',
+  'actions.php',
+  'core.php',
+  'views.php',
+  'console.php',
+  'index.php',
+  'schema.php',
+  'app.css',
+  'app.js',
+]) {
+  write(join(root, 'public', 'ilumadmin', f), read(join(root, 'ilumadmin', f)));
+}

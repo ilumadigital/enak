@@ -1,6 +1,7 @@
-let disposeMotion;
+let disposeMotion, disposeGuide;
 function render() {
   disposeMotion?.();
+  disposeGuide?.();
   if (unmount) {
     unmount();
     unmount = null;
@@ -56,6 +57,7 @@ function render() {
     }
   }
   disposeMotion = mountMotion();
+  disposeGuide = page === 'home' ? mountGuide() : null;
   if (page === 'registration') checkout(0);
 }
 function visit(id) {
@@ -355,3 +357,5 @@ reduce.addEventListener?.('change', () => {
 });
 render();
 if (!panel.open) modalIntro();
+else skipIntro();
+window.enakReady = true;

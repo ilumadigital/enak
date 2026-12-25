@@ -18,6 +18,25 @@
 <style>/*STYLES*/</style>
 </head>
 <body>
+<div id="intro" hidden data-act="skip" role="button" tabindex="0"></div>
+<script>
+function paintIntro(english) {
+  const box=document.getElementById('intro');
+  const words=english?['HELLENIC','LIFEGUARD','ACADEMY']:['ΕΛΛΗΝΙΚΗ','ΝΑΥΑΓΟΣΩΣΤΙΚΗ','ΑΚΑΔΗΜΙΑ'];
+  const brand=english?'HLAC':'ΕΝΑΚ';
+  box.setAttribute('aria-label',words.join(' ')+(english?' — Skip intro':' — Παράλειψη εισαγωγής'));
+  box.dataset.lang=english?'en':'el';
+  box.innerHTML='<div class="phrase" aria-hidden="true">'+words.map((w,i)=>
+    '<span><b>'+w[0]+'</b>'+(i===2?'<b>'+w[1]+'</b>':'')+'<i>'+w.slice(i===2?2:1)+'</i></span>').join('')+
+    '</div><div class="acronym" aria-hidden="true">'+[...brand].map(l=>'<b>'+l+'</b>').join('')+'</div>';
+  box.hidden=false;
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate){
+  setTimeout(()=>{if(!window.enakReady)document.getElementById('intro').hidden=true},6000);
+  const firstPath=location.hash.slice(1).replace(/^\//,'');
+  paintIntro(firstPath.startsWith('en/') || new URLSearchParams(firstPath.split('?')[1] || (!firstPath?location.search:'')).get('lang')==='en');
+}
+</script>
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
 <header id="header"></header>
 <main id="content" tabindex="-1">
@@ -27,7 +46,6 @@
 </main>
 <footer id="footer"></footer>
 <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
-<div id="intro" hidden></div>
 <div id="paper"></div>
 <script>
 'use strict';

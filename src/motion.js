@@ -10,7 +10,7 @@ function waterScene() {
       <h2><span class="motto">${t('Κάθε ανάσα<br>μετράει', 'Every breath<br>counts')}<i>.</i></span>
       <span class="water-mark">${mark()}<i>.</i></span></h2>
       <div class="water-actions">${play(22, 'Ocean Heroes')}${btn('scroll:equipment', t('Συνέχεια', 'Continue') + icon('down'), 'skip-water')}</div>
-    </div><div class="water-line" aria-hidden="true"></div>
+    </div>
   </div></section>`;
 }
 function instructorStrip() {
@@ -90,7 +90,6 @@ function mountMotion() {
   for (const el of targets) watcher.observe(el);
   const hero = $('.hero,.school-top .cover', content),
     photo = hero && $('.background', hero);
-  const strap = $('.strap', content);
   const water = $('.water'),
     video = water && $('video', water);
   let frame = 0,
@@ -111,7 +110,6 @@ function mountMotion() {
     if (photo && scrollY < hero.offsetHeight + innerHeight) {
       const y = clamp(scrollY / hero.offsetHeight);
       photo.style.transform = 'translate3d(0,' + y * 13 + '%,0) scale(' + (1 + y * 0.055) + ')';
-      if (strap) strap.style.transform = 'scaleY(' + clamp(0.19 + y * 3.6) + ')';
     }
     if (!water) return;
     const r = water.getBoundingClientRect(),
@@ -171,6 +169,86 @@ function mountMotion() {
     }
     water?.classList.remove('scrub', 'decoded');
     photo?.style.removeProperty('transform');
-    strap?.style.removeProperty('transform');
+  };
+}
+
+// The rail lives entirely inside main. Each segment inherits its section's contrast,
+// including when two backgrounds are visible at the same time.
+function mountGuide() {
+  if (!window.ResizeObserver) return;
+  const guide = document.createElement('div');
+  guide.className = 'home-guide';
+  guide.setAttribute('aria-hidden', 'true');
+  content.append(guide);
+  const parts = [
+    ['.choose', L('schools')],
+    ['#dates', L('classes')],
+    ['.water', t('Εκπαίδευση', 'Training'), true],
+    ['.gear', t('Εξοπλισμός', 'Equipment')],
+    ['.instructors', t('Εκπαιδευτές', 'Instructors')],
+    ['.cover', 'Rescue Team', true],
+    ['.home-stories', t('Ιστορίες', 'Stories')],
+    ['.faq', t('Ερωτήσεις', 'FAQ')],
+  ].map(([selector, title, dark]) => {
+    const segment = document.createElement('div');
+    segment.className = 'guide-leg' + (dark ? ' inverse' : '');
+    const line = document.createElement('i');
+    const label = document.createElement('span');
+    label.textContent = title;
+    segment.append(line, label);
+    guide.append(segment);
+    return { section: $(selector, content), segment, label, line };
+  });
+  let frame = 0,
+    dirty = true;
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
+  function resize() {
+    dirty = true;
+    request();
+  }
+  function draw() {
+    frame = 0;
+    const origin = content.getBoundingClientRect();
+    if (dirty) {
+      const starts = parts.map(({ section }) => section.getBoundingClientRect().top - origin.top);
+      const labels = parts.map(({ label }) => label.offsetHeight);
+      parts.forEach((g, i) => {
+        g.top = starts[i];
+        g.height = Math.max(0, (starts[i + 1] ?? origin.height) - g.top);
+        g.size = labels[i];
+        g.segment.style.top = g.top + 'px';
+        g.segment.style.height = g.height + 'px';
+      });
+      dirty = false;
+    }
+    const progress = innerHeight - Math.min(innerHeight * 0.37, Math.max(0, scrollY) * 0.5) - origin.top;
+    for (const g of parts) {
+      const length = reduce.matches ? g.height : Math.min(g.height, Math.max(0, progress - g.top));
+      if (g.prev === length) continue;
+      g.prev = length;
+      // Draw to a point just before the label. Never shrink the stroke as the label appears.
+      const show = length > 1;
+      const end = Math.min(length, Math.max(0, g.height - g.size - 28));
+      g.line.style.transform = 'scaleY(' + end / Math.max(1, g.height) + ')';
+      g.label.style.visibility = show ? 'visible' : 'hidden';
+      g.label.style.top = end + 14 + 'px';
+    }
+  }
+  const ro = new ResizeObserver(resize);
+  ro.observe(content);
+  parts.forEach((g) => ro.observe(g.section));
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', resize);
+  reduce.addEventListener('change', resize);
+  draw();
+  return () => {
+    ro.disconnect();
+    cancelAnimationFrame(frame);
+    removeEventListener('scroll', request);
+    removeEventListener('resize', resize);
+    reduce.removeEventListener('change', resize);
+    guide.remove();
   };
 }

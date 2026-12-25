@@ -168,25 +168,16 @@ function pageTitle(name, k = mark(), text = '') {
   return `<div class="wrap pagetitle">${eye(k)}<h1>${name}</h1>${text ? '<p>' + text + '</p>' : ''}</div>`;
 }
 function modalIntro() {
-  skipIntro();
-  if (reduce.matches || !Element.prototype.animate) return;
-  const words = en ? ['HELLENIC', 'LIFEGUARD', 'ACADEMY'] : ['ΕΛΛΗΝΙΚΗ', 'ΝΑΥΑΓΟΣΩΣΤΙΚΗ', 'ΑΚΑΔΗΜΙΑ'];
-  const brand = mark();
+  if (reduce.matches || !Element.prototype.animate) return skipIntro();
+  if (intro.hidden || intro.dataset.lang !== (en ? 'en' : 'el')) paintIntro(en);
   const token = ++introToken;
-  intro.innerHTML = `<div class="edge"><span>${mark()} / ${t('ΑΘΗΝΑ', 'ATHENS')}</span>${btn('skip', t('Παράλειψη', 'Skip'))}</div>
- <div class="phrase" aria-label="${words.join(' ')}">${join(words, (w, i) => '<span><b>' + w[0] + '</b>' + (i === 2 ? '<b>' + w[1] + '</b>' : '') + '<i>' + w.slice(i === 2 ? 2 : 1) + '</i></span>')}</div>
- <div class="acronym" aria-hidden="true">${join([...brand], (l) => '<b>' + l + '</b>')}</div>
- <div class="edge lower"><span>${t('ΑΠΟ ΤΟ 1996', 'SINCE 1996')}</span><span>${t('ΦΟΡΤΩΣΗ', 'LOADING')} <output>0%</output></span></div><div class="progress"></div>`;
-  intro.hidden = false;
   const ease = 'cubic-bezier(.76,0,.2,1)';
-  const a = performance.now();
-  function frame(now) {
-    if (token !== introToken) return;
-    $('output', intro).textContent = Math.min(100, Math.round((now - a) / 18)) + '%';
-    if (now - a < 1850) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  setTimeout(() => {
+  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const hero = $('main .background');
+  const ready = Promise.allSettled([document.fonts?.ready, hero?.decode?.()]);
+  // Avoid trapping the user behind a failed image request.
+  const exit = Promise.all([pause(1820), Promise.race([ready, pause(4100)])]);
+  Promise.all([pause(730), Promise.race([document.fonts?.ready, pause(850)])]).then(() => {
     if (token !== introToken) return;
     const targets = $$('.acronym b');
     $$('.phrase i').forEach((el) =>
@@ -211,8 +202,8 @@ function modalIntro() {
         { duration: 700, delay: 80, easing: ease, fill: 'forwards' },
       );
     });
-  }, 730);
-  setTimeout(() => {
+  });
+  exit.then(() => {
     if (token === introToken)
       intro.animate([{ transform: 'none' }, { transform: 'translateY(-101%)' }], {
         duration: 530,
@@ -221,7 +212,7 @@ function modalIntro() {
       }).onfinish = () => {
         if (token === introToken) skipIntro();
       };
-  }, 1820);
+  });
 }
 let introToken = 0;
 function skipIntro() {

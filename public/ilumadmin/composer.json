@@ -1,0 +1,13 @@
+{
+  "name": "iluma/enak-admin",
+  "description": "ENAK school administration",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-mbstring": "*",
+    "ext-pdo_mysql": "*",
+    "ext-sodium": "*",
+    "spomky-labs/otphp": "^11.3"
+  },
+  "config": { "allow-plugins": false, "sort-packages": true, "platform": { "php": "8.3.0" } }
+}
