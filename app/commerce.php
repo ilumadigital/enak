@@ -1,0 +1,122 @@
+<?php
+declare(strict_types=1);
+
+function available(array $class): int {
+    $occupied=sql("SELECT COUNT(*) FROM holds WHERE class_id=? AND (phase='booked' OR (phase='held' AND expires>?))",[$class['id'],time()])->fetchColumn();
+    return max(0,$class['capacity']-$occupied);
+}
+
+function price(array $ids,string $option='',bool $discount=false,bool $lock=false): array {
+    $ids=array_unique(array_map('intval',$ids));
+    sort($ids);
+    check(count($ids)>0 && count($ids)<=3);
+    $lines=[]; $seen=[];
+    foreach($ids as $id){
+        $c=row('SELECT * FROM classes WHERE id=?'.($lock?' FOR UPDATE':''),[$id]);
+        check($c && $c['active'] && strtotime($c['starts'])>time() && available($c)>0,'full');
+        $kind=$c['course'];
+        check(!isset($seen[$kind]));
+        $seen[$kind]=true;
+        $extra=($kind==='aid' && in_array($option,['efr','dual'],true)) ? 6000 : 0;
+        $cut=$kind==='pool' && $discount ? intdiv($c['tuition']*30+50,100) : 0;
+        $lines[]=$c+['extra'=>$extra,'discount'=>$cut,'total'=>$c['tuition']+$extra-$cut+$c['fee']];
+    }
+    check(!$discount || isset($seen['pool']));
+    check($option==='' || (isset($seen['aid']) && in_array($option,['efr','dual'],true)));
+    return ['lines'=>$lines,'option'=>$option,'total'=>array_sum(array_column($lines,'total'))];
+}
+
+function quotePrice(string $id,bool $lock=false): array {
+    $offer=row('SELECT * FROM offers WHERE id=?'.($lock?' FOR UPDATE':''),[$id]);
+    check((bool)$offer,'expired');
+    $request=row('SELECT * FROM requests WHERE id=?'.($lock?' FOR UPDATE':''),[$offer['request_id']]);
+    check($request['version']===$offer['revision'] && !$offer['accepted'] && $offer['expires']>time(),'expired');
+    return ['lines'=>[],'offer'=>$id,'revision'=>$offer['revision'],'detail'=>$offer['detail'],'total'=>$offer['cents']];
+}
+
+function reserve(string $key,array $review,array $person,string $lang): string {
+    return tx(function()use($key,$review,$person,$lang){
+        if($old=row('SELECT ref FROM purchases WHERE request_key=?',[$key])) return $old['ref'];
+        check(filter_var($person['email'],FILTER_VALIDATE_EMAIL)!==false && str_ends_with($person['email'],'.test'));
+        if(isset($review['offer'])) $cart=quotePrice($review['offer'],true);
+        elseif(isset($review['book'])) $cart=bookPrice($review['book'],true);
+        else $cart=price(array_column($review['lines'],'id'),$review['option'],array_sum(array_column($review['lines'],'discount'))>0,true);
+        check($cart===$review && $cart['total']>0,'changed');
+        $ref=token();
+        $expires=time()+60*max(1,min(60,(int)(getenv('ENAK_HOLD_MINUTES')?:15)));
+        sql("INSERT INTO purchases VALUES(?,?,?,?,?,'pending',?,?,?)",[$ref,$key,seal(encode($person)),encode($cart),$cart['total'],time(),$lang,'preview-1']);
+        sql("INSERT INTO attempts VALUES(?,?,'local','pending',NULL)",[token(),$ref]);
+        foreach($cart['lines'] as $line)
+            sql("INSERT INTO holds VALUES(?,?,'held',?)",[$ref,$line['id'],$expires]);
+        if(isset($cart['offer'])) sql('UPDATE offers SET accepted=? WHERE id=?',[time(),$cart['offer']]);
+        audit('hold',$ref);
+        return $ref;
+    });
+}
+
+function notifyLocal(string $ref,string $kind,array $info): void {
+    sql("INSERT INTO outbox VALUES(?,?,?,'test')",[$ref,$kind,seal(encode($info))]);
+}
+
+// Only local synthetic events. There is deliberately no public payment webhook.
+function settleLocal(string $attempt,string $event,string $outcome,int $cents,string $currency='EUR',string $merchant='local'): string {
+    check(getenv('ENAK_ENV')==='local' && $currency==='EUR' && $merchant==='local');
+    check(in_array($outcome,['paid','cancelled','failed','refunded','timeout'],true));
+    return tx(function()use($attempt,$event,$outcome,$cents){
+        $a=row("SELECT * FROM attempts WHERE id=? AND provider='local' FOR UPDATE",[$attempt]);
+        check((bool)$a);
+        $ref=$a['ref'];
+        $o=row('SELECT * FROM purchases WHERE ref=? FOR UPDATE',[$ref]);
+        check($o['cents']===$cents,'amount');
+        $before=$o['state'];
+        if(row('SELECT 1 FROM events WHERE event_id=?',[$event])) return $before;
+        sql('INSERT INTO events VALUES(?,?,?,?)',[$event,$attempt,$outcome,time()]);
+        $cart=json_decode($o['snapshot'],true);
+        if($before==='refunded'||($outcome!=='refunded' && in_array($before,['paid','review'],true))) return $before;
+        $state=$outcome;
+        if($state==='timeout') return $before;
+        if($state==='refunded'){
+            check(in_array($before,['paid','review'],true));
+            sql("UPDATE students SET dossier='withdrawn' WHERE ref=?",[$ref]);
+            sql("UPDATE grants_private SET revoked=1 WHERE ref=?",[$ref]);
+            notifyLocal($ref,'refund',[$cents]);
+        }
+        if($state==='paid'){
+            foreach($cart['lines'] as $line){
+                $c=row('SELECT * FROM classes WHERE id=? FOR UPDATE',[$line['id']]);
+                $held=row("SELECT 1 FROM holds WHERE ref=? AND class_id=? AND phase='held' AND expires>?",[$ref,$line['id'],time()]);
+                if(!$c['active'] || $c['starts']!==$line['starts'] || (!$held && !available($c)) || strtotime($c['starts'])<=time()) $state='review';
+            }
+            if(isset($cart['offer'])){
+                $q=row('SELECT * FROM offers WHERE id=? FOR UPDATE',[$cart['offer']]);
+                $r=row('SELECT * FROM requests WHERE id=? FOR UPDATE',[$q['request_id']]);
+                if($q['expires']<=time() || $q['revision']!==$r['version']) $state='review';
+                else {
+                    sql('UPDATE offers SET paid_ref=? WHERE id=?',[$ref,$q['id']]);
+                    sql("UPDATE requests SET phase='paid' WHERE id=?",[$r['id']]);
+                }
+            }
+            if($state==='paid' && $cart['lines']) sql("INSERT INTO students VALUES(?,'pending',?)",[$ref,time()]);
+            if($state==='paid' && isset($cart['book'])) sql('INSERT INTO grants_private VALUES(?,?,?,0)',[$ref,$cart['file'],time()+86400]);
+            notifyLocal($ref,$state,['lang'=>$o['locale'],'snapshot'=>$cart,'amount'=>$cents]);
+        }
+        sql('UPDATE holds SET phase=? WHERE ref=?',[$state==='paid'?'booked':'released',$ref]);
+        sql('UPDATE purchases SET state=? WHERE ref=?',[$state,$ref]);
+        sql('UPDATE attempts SET status=?,txn=COALESCE(txn,?) WHERE id=?',[$outcome,'SIM-'.$attempt,$attempt]);
+        audit($state,$ref);
+        return $state;
+    });
+}
+
+function issueOffer(string $id,string $detail,int $cents,int $expires): string {
+    return tx(function()use($id,$detail,$cents,$expires){
+        $r=row('SELECT * FROM requests WHERE id=? FOR UPDATE',[$id]);
+        check($r && $r['kind']==='business' && $r['phase']!=='paid' && $cents>0 && $expires>time() && $detail!=='');
+        check(!row('SELECT 1 FROM offers WHERE request_id=? AND revision=? AND accepted IS NOT NULL',[$id,$r['version']]));
+        $offer=token();
+        sql('INSERT INTO offers VALUES(?,?,?,?,?,?,NULL,NULL)',[$offer,$id,$r['version']+1,$expires,$cents,$detail]);
+        sql("UPDATE requests SET phase='offer',version=version+1 WHERE id=?",[$id]);
+        audit('offer',$id);
+        return $offer;
+    });
+}

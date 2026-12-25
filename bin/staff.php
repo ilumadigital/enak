@@ -8,6 +8,7 @@ $secret=null;
 if (is_file(ROOT.'/vendor/autoload.php')){
     require ROOT.'/vendor/autoload.php';
     $totp=OTPHP\TOTP::create();
+    $totp->setLabel($name);
     $secret=seal($totp->getSecret());
     fwrite(STDERR,"Enroll locally: ".$totp->getProvisioningUri()."\n");
 } else check(getenv('ENAK_TEST_NO_MFA')==='1','install Composer packages');

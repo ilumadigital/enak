@@ -12,7 +12,7 @@ if (!preg_match('/^[a-f0-9]{64}$/D',(string)getenv('ENAK_KEY'))) throw new Logic
 define('STORE',realpath((string)getenv('ENAK_STORAGE')));
 if (!getenv('ENAK_STORAGE') || !STORE || str_starts_with(STORE,realpath(ROOT))) throw new LogicException('ENAK_STORAGE');
 umask(0077);
-$db = new PDO(getenv('ENAK_DSN'),getenv('ENAK_USER'),getenv('ENAK_PASSWORD'),[
+$db = new PDO(getenv('ENAK_DSN'),getenv('ENAK_USER'),(string)getenv('ENAK_PASSWORD'),[
     PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES=>false,PDO::MYSQL_ATTR_MULTI_STATEMENTS=>false
 ]);
