@@ -55,6 +55,18 @@ function reserve(string $key,array $review,array $person,string $lang): string {
 }
 
 function notifyLocal(string $ref,string $kind,array $info): void {
+    $purchase=row('SELECT cents,locale,snapshot FROM purchases WHERE ref=?',[$ref]);
+    $en=$purchase['locale']==='en';
+    $subject=match($kind){
+        'paid'=>$en?'Payment confirmed':'Επιβεβαίωση πληρωμής',
+        'refund'=>$en?'Test refund':'Δοκιμαστική επιστροφή',
+        default=>$en?'Office review required':'Έλεγχος από τη γραμματεία'
+    };
+    $amount=number_format($purchase['cents']/100,2,$en?'.':',','').' €';
+    $body=$subject.' · ENAK '.substr($ref,0,12).' · '.$amount;
+    foreach(json_decode($purchase['snapshot'],true)['lines'] as $line)
+        $body.="\n".$line['course'].' · '.$line['starts'].' · Europe/Athens';
+    $info['html']='<main style="font-family: &quot;Google Sans&quot;, Arial, sans-serif">'.nl2br(htmlspecialchars($body,ENT_QUOTES,'UTF-8')).'</main>';
     sql("INSERT INTO outbox VALUES(?,?,?,'test')",[$ref,$kind,seal(encode($info))]);
 }
 

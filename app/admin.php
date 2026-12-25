@@ -91,8 +91,8 @@ if($id==='home')field('video','YouTube ID',$v['video']??'','text',false); ?>
 <?php form('media'); ?><label>Εγκεκριμένη δημόσια εικόνα<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
 <?php submit('Μεταφόρτωση');
 elseif($tab==='mail'):
-$rows=sql("SELECT ref,kind,status FROM outbox ORDER BY ref LIMIT 16 OFFSET $offset")->fetchAll();
-foreach(array_slice($rows,0,15) as $m)echo '<article>'.h(implode(' · ',$m)).'</article>';
+$rows=sql("SELECT ref,kind,status,payload FROM outbox ORDER BY ref LIMIT 16 OFFSET $offset")->fetchAll();
+foreach(array_slice($rows,0,15) as $m)echo '<article>'.h($m['kind'].' · '.$m['status']).'<p>'.nl2br(h(strip_tags(json_decode(unseal($m['payload']),true)['html']))).'</p></article>';
 elseif($tab==='history'):
 $rows=sql("SELECT * FROM history ORDER BY id DESC LIMIT 16 OFFSET $offset")->fetchAll();
 foreach(array_slice($rows,0,15) as $m)echo '<article>'.h(implode(' · ',$m)).'</article>';

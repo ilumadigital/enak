@@ -42,10 +42,10 @@ if($path==='/sitemap.xml'){
     exit('</urlset>');
 }
 if($_GET['lang']??false){
-    $redirect=['coast-lifeguard'=>'beach-lifeguard','i-omada-mas'=>'team','video-gallery'=>'gallery'];
+    $redirect=['coast-lifeguard'=>'beach-lifeguard','contact-us'=>'contact','enak-rescue-team'=>'rescue','e-class-en'=>'e-class','student-registration'=>'schedule','i-omada-mas'=>'team','video-gallery'=>'gallery'];
     if($_GET['lang']==='en'&&isset($pages[$redirect[$slug]??$slug])){header('Location: /en/'.($slug?($redirect[$slug]??$slug).'/':''),true,301);exit;}
 }
-$legacy=['registration'=>'schedule','i-omada-mas'=>'team','enak-rescue-team'=>'rescue','enak-lifeguard-services'=>'business','video-gallery'=>'gallery','hiring-application'=>'career','επικοινωνία'=>'contact','σχολή-ναυαγοσωστικής'=>'courses'];
+$legacy=['registration'=>'schedule','i-omada-mas'=>'team','enak-rescue-team'=>'rescue','enak-lifeguard-services'=>'business','video-gallery'=>'gallery','hiring-application'=>'career','αίτηση-πρόσληψης'=>'career','axiologisi-sxolis'=>'feedback','ereuna-enak'=>'feedback','ευκαιρίες-καριέρας'=>'career','sxoles-navagosostikis'=>'courses','επικοινωνία'=>'contact','σχολή-ναυαγοσωστικής'=>'courses'];
 if(isset($legacy[rawurldecode($slug)])){header('Location: '.url($legacy[rawurldecode($slug)]),true,301);exit;}
 $special=['checkout'=>t('Εγγραφή','Registration'),'review'=>t('Έλεγχος','Review'),'order'=>t('Η παραγγελία μου','My order'),'offer'=>t('Προσφορά','Quotation'),'ilumadmin'=>'ILUMADMIN'];
 if(!isset($pages[$slug])&&!isset($special[$slug])){http_response_code(404);$slug='404';}
