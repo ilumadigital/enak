@@ -5,8 +5,25 @@ function url($slug=''){return t('/','/en/').($slug?$slug.'/':'');}
 function money($v){return number_format($v/100,($v%100?2:0),t(',','.'),'').' €';}
 function when($s){return date('d.m.Y · H:i',strtotime($s));}
 function linkTo($slug,$title,$class=''){return '<a class="'.h($class).'" href="'.h(url($slug)).'">'.h($title).'</a>';}
-function media(string $name):string{return '/media/'.rawurlencode($name);}
+function media(string $name):string{
+    // Only the academy's original public images are referenced in this preview.
+    if(isIluma() && (isCatalogueOnly() || !is_file(STORE.'/media/'.$name))){
+        if(!empty($GLOBALS['admin']))return '/rescue.svg';
+        static $urls=null;
+        if($urls===null){
+            $urls=[];
+            $fp=fopen(ROOT.'/docs/media.csv','r');
+            while($line=fgetcsv($fp,0,',','"','')){
+                if(str_starts_with($line[1]??'','https://enak.gr/wp-content/uploads/'))$urls[$line[0]]=$line[1];
+            }
+            fclose($fp);
+        }
+        return $urls[$name]??'/rescue.svg';
+    }
+    return '/media/'.rawurlencode($name);
+}
 function pageData($slug,$lang,$rev=null):array{
+    if(isCatalogueOnly())return [];
     $item=$rev?row('SELECT body FROM versions WHERE slug=? AND locale=? AND revision=?',[$slug,$lang,$rev]):
         row('SELECT body FROM pages p JOIN versions v ON p.slug=v.slug AND p.locale=v.locale AND p.published=v.revision WHERE p.slug=? AND p.locale=?',[$slug,$lang]);
     return $item?json_decode($item['body'],true):[];

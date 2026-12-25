@@ -16,7 +16,7 @@ if(isset($pages[$slug])): ?>
 <link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>
 </head><body class="<?=$slug===''?'home':($admin?'admin':'inner')?>">
 <a class="skip" href="#main"><?=t('Περιεχόμενο','Skip to content')?></a>
-<header><a class="brand" href="<?=url()?>"><img src="/media/ENAK.png" alt="ENAK" width="64" height="64"></a>
+<header><a class="brand" href="<?=url()?>"><?php if($admin && isIluma()): ?><strong>ENAK</strong><?php else: ?><img src="<?=h(media('ENAK.png'))?>" alt="ENAK" width="64" height="64"><?php endif ?></a>
 <?php if($admin): ?><b>ILUMADMIN</b><a href="/">ΕΝΑΚ</a>
 <?php else: ?>
 <details class="nav"><summary><i></i><?=t('Μενού','Menu')?></summary><nav>

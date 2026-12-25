@@ -1,5 +1,5 @@
 <?php
-$classes=catalogue();
+$classes=isCatalogueOnly()?[]:catalogue();
 $next=[];
 foreach($classes as $c)if($c['seats'])$next[$c['course']]??=$c;
 $course=array_search($slug,array_column($programs,3),true);
@@ -51,7 +51,7 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <?php if($c['instructor']): ?><small><?=h($c['instructor'])?></small><?php endif ?>
 <?php if($c['cutoff']): ?><small><?=t('Έως ','Until ').date('d.m H:i',$c['cutoff'])?></small><?php endif ?></div>
 <strong><?=money($c['tuition']+$c['fee'])?><?php if(isset($c['offer_until'])): ?><small><?=t('Προσφορά έως ','Offer until ').date('d.m H:i',$c['offer_until'])?></small><?php endif ?></strong>
-<a class="btn" href="<?=url($seats?'checkout':'contact')?>?id=<?=$c['id']?>"><?=$seats?t('Κλείσε θέση','Book a place'):t('Αναμονή','Join waitlist')?> →</a></div>
+<?php if(isIluma()):echo linkTo('contact',t('Γραμματεία','Contact us'),'btn');else: ?><a class="btn" href="<?=url($seats?'checkout':'contact')?>?id=<?=$c['id']?>"><?=$seats?t('Κλείσε θέση','Book a place'):t('Αναμονή','Join waitlist')?> →</a><?php endif ?></div>
 <?php endforeach;if(!$count)echo '<p>'.t('Δεν υπάρχει διαθέσιμη έναρξη.','No start dates available.').'</p>'; ?>
 <details><summary><?=t('Ακτή ή πισίνα;','Beach or pool?')?></summary><p><?=t('Για εργασία στη θάλασσα ξεκίνα με την Ακτή. Για εκπαίδευση αποκλειστικά σε πισίνα δες το τετραήμερο πρόγραμμα.','Choose Beach to train for open water. For pool work, explore the four-day Pool course.')?></p></details>
 </section>
@@ -93,13 +93,19 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <a class="btn" href="https://enak.gr/e-class/"><?=t('Είσοδος στο eClass','Open eClass')?> →</a></section><?php endif ?>
 <?php if($slug==='enak-books'): ?><section><h2><?=t('Συλλογή ασφάλειας','Safety Essentials Collection')?></h2>
 <p>SET01 · <?=t('Τρεις τίτλοι σε μία ψηφιακή έκδοση','Three titles in a single digital edition')?></p>
-<?php foreach(sql('SELECT * FROM books WHERE active=1') as $b)if(is_file(STORE.'/books/'.$b['asset'])): ?><a class="line" href="<?=url('checkout')?>?book=<?=h($b['sku'])?>"><?=h($b['title']).' · '.money($b['cents'])?></a><?php endif ?>
+<?php if(!isIluma())foreach(sql('SELECT * FROM books WHERE active=1') as $b)if(is_file(STORE.'/books/'.$b['asset'])): ?><a class="line" href="<?=url('checkout')?>?book=<?=h($b['sku'])?>"><?=h($b['title']).' · '.money($b['cents'])?></a><?php endif ?>
 <a class="line" href="https://enak.gr/enak-books/"><?=t('Κατάλογος εκδότη','Publisher catalogue')?> →</a></section><?php endif ?>
 <?php if(in_array($slug,['career','business','contact','feedback'],true)): ?><section class="split"><div>
 <?php if($slug==='contact'): ?><h2><?=t('Γραμματεία','Office')?></h2><p><?=t('Μαντζαγριωτάκη 72, Καλλιθέα','72 Mantzagriotaki St, Kallithea')?> 17672<br><?=t('Δευτέρα – Παρασκευή','Monday – Friday')?> · 10:00–18:00</p>
 <a class="line" href="https://www.google.com/maps/search/?api=1&amp;query=ENAK+Kallithea"><?=t('Χάρτης','Map')?> →</a>
 <?php elseif($slug==='business'): ?><p><?=t('Για δήμους, ξενοδοχεία και επιχειρήσεις. Ζήτησε προσφορά για κάλυψη ακτής, πισίνας ή εκπαίδευση προσωπικού.','For municipalities, hotels and businesses. Request a quote for beach or pool cover, or staff training.')?></p>
 <?php elseif($slug==='career'): ?><p><?=t('Δήλωσε ενδιαφέρον για θέση στην ακτή, στην πισίνα ή στην εκπαίδευση.','Register interest in beach, pool or teaching work.')?></p><?php endif ?>
+<?php if(isIluma()): ?>
+</div><div class="panel"><div class="eyebrow"><em></em>ENAK</div>
+<h2><?=t('Μίλησε μαζί μας','Get in touch')?></h2>
+<a class="line" href="tel:+302109575470">210 9575 470 →</a>
+<a class="line" href="mailto:info@enak.gr">info@enak.gr →</a>
+<?php else: ?>
 <p><?=t('Μόνο δοκιμή με συνθετικά στοιχεία. Δεν αποστέλλεται email.','Use fictional details only. No emails will be sent.')?></p></div><div>
 <?php if(isset($_GET['saved']))echo '<h3>'.t('Το αίτημα αποθηκεύτηκε.','Request saved.').'</h3>';
 if(isset($_GET['queued']))echo '<h3>'.t('Το αίτημα αναμονής καταχωρίστηκε. Δεν έχει γίνει κράτηση.','Waitlist request recorded. No seat has been reserved.').'</h3>';
@@ -114,7 +120,7 @@ if($waiting)hidden('class',$class['id']);
 field('email','Email · student@example.test','','email');
 if($slug==='business'){field('place',t('Τόπος','Location'));field('dates',t('Ημερομηνίες','Dates'));}
 ?><label><?=t('Περιγραφή','Details')?><textarea required name="message" maxlength="800"></textarea></label>
-<?php submit(t('Αποθήκευση','Save')); ?></div></section><?php endif ?>
+<?php submit(t('Αποθήκευση','Save'));endif; ?></div></section><?php endif ?>
 <?php if($slug==='search'): ?><section><form><label><?=t('Τίτλος σελίδας','Page title')?><input name="q" value="<?=h($_GET['q']??'')?>"></label><button class="btn"><?=t('Αναζήτηση','Search')?></button></form>
 <?php foreach($pages as $id=>$label)if(preg_match('/'.preg_quote((string)($_GET['q']??''),'/').'/iu',$label))echo linkTo($id,$label,'line'); ?></section><?php endif ?>
 <?php if($slug==='404')echo '<section>'.linkTo('',t('Αρχική','Home'),'btn').'</section>'; ?>
