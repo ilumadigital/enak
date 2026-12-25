@@ -105,3 +105,65 @@ with sync_playwright() as pw:
     assert beditor.goto(base+'/ilumadmin/?tab=students').status==403
     assert not errors,errors[:8]
     print('CMS language isolation / role permissions OK')
+    student_page=b.new_page()
+    student_page.goto(base+'/enak-books/')
+    student_page.click('a[href*="?book=SET01"]')
+    student_page.fill('[name=name]','TEST')
+    student_page.fill('[name=email]','test@example.test')
+    student_page.click('form .btn')
+    student_page.check('[name=terms]')
+    student_page.click('form .btn')
+    student_page.click('[value=paid]')
+    download=student_page.url+'&download=1'
+    assert student_page.request.get(download).body().startswith(b'%PDF')
+    assert b.new_page().request.get(download).status==403
+    print('Private book OK')
+    p.goto(base+'/en/business/')
+    p.fill('[name=email]','team@example.test')
+    p.fill('[name=place]','Test')
+    p.fill('[name=dates]','2027')
+    p.fill('textarea','training')
+    p.click('form .btn')
+    p.goto(base+'/ilumadmin/?tab=requests')
+    p.fill('[name=detail]','Team training')
+    p.fill('[name=cents]','45600')
+    p.fill('[name=expires]','2029-01-01T10:00')
+    p.click('article .btn')
+    quote=p.locator('article .line').first.get_attribute('href')
+    guest=b.new_page()
+    guest.goto(base+quote)
+    guest.fill('[name=name]','TEST')
+    guest.fill('[name=email]','team@example.test')
+    guest.click('form .btn')
+    guest.check('[name=terms]')
+    guest.click('form .btn')
+    guest.click('[value=paid]')
+    p.goto(base+'/ilumadmin/?tab=requests')
+    assert 'paid' in p.inner_text('article')
+    assert guest.goto(base+quote).status==422
+    print('Quote OK')
+    p.goto(base+'/ilumadmin/?tab=mail')
+    assert 'Payment confirmed' in p.inner_text('main')
+    p.goto(base+'/ilumadmin/?tab=content&page=team')
+    p.select_option('[name=portrait4]','a-63.jpg')
+    p.click('[value=publish]')
+    p.goto(base+'/team/')
+    assert p.locator('article').nth(4).locator('img').get_attribute('src')=='/media/a-63.jpg'
+    print('Mailbox / portrait binding OK')
+    import csv,urllib.parse
+    seen=0
+    for entry in csv.DictReader(open('docs/urls.csv')):
+        if entry['HTTP_plan'] not in ['200','301'] or '#' in entry['source']:continue
+        route=entry['source'].replace('https://enak.gr','')
+        r=p.request.get(base+urllib.parse.quote(route,safe='/?='),max_redirects=0)
+        assert r.status==int(entry['HTTP_plan']),(entry['source'],r.status)
+        if r.status==301:assert r.headers['location']==entry['target'],(entry['source'],r.headers['location'])
+        assert p.request.get(base+entry['target'],max_redirects=0).status==200
+        seen+=1
+    print('URL mapping OK',seen)
+    for prefix in ['/','/en/']:
+        p.goto(base+prefix)
+        links=set(p.locator('a[href^="/"]').evaluate_all("els=>els.map(e=>e.getAttribute('href'))"))
+        for href in links:
+            assert p.request.get(base+href).status==200,href
+    print('Homepage link check OK')
