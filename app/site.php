@@ -1,7 +1,7 @@
 <?php
-$classes=sql("SELECT * FROM classes WHERE active=1 AND starts>? ORDER BY starts,id",[date('Y-m-d H:i:s')])->fetchAll();
+$classes=catalogue();
 $next=[];
-foreach($classes as $c)if(available($c))$next[$c['course']]??=$c;
+foreach($classes as $c)if($c['seats'])$next[$c['course']]??=$c;
 $course=array_search($slug,array_column($programs,3),true);
 $key=$course!==false?array_keys($programs)[$course]:null;
 $city=t('Καλλιθέα','Kallithea');
@@ -42,9 +42,11 @@ $filter=$key??($_GET['course']??''); ?>
 <?php if(!$key): ?><div class="filters"><?php foreach([''=>[t('Όλα','All')]]+$programs as $id=>$p): ?>
 <a class="<?=$id===$filter?'active':''?>" href="?course=<?=$id?>#dates"><?=$p[0]?></a><?php endforeach ?></div><?php endif ?>
 <?php $count=0;foreach($classes as $c):if($filter && $filter!==$c['course'])continue;
-$p=$programs[$c['course']];$seats=available($c);$count++; ?>
-<div class="date"><b><?=linkTo($p[3],$p[0])?></b><div><?=when($c['starts'])?><small><?=$city?> · <?=$seats?> <?=t('θέσεις','places')?></small></div>
-<strong><?=money($c['tuition']+$c['fee'])?></strong>
+$p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
+<div class="date"><b><?=linkTo($p[3],$p[0])?></b><div><?=when($c['starts'])?><small><?=h($c['venue']?:$city)?> · <?=$seats?> <?=t('θέσεις','places')?></small>
+<?php if($c['instructor']): ?><small><?=h($c['instructor'])?></small><?php endif ?>
+<?php if($c['cutoff']): ?><small><?=t('Έως ','Until ').date('d.m H:i',$c['cutoff'])?></small><?php endif ?></div>
+<strong><?=money($c['tuition']+$c['fee'])?><?php if(isset($c['offer_until'])): ?><small><?=t('Προσφορά έως ','Offer until ').date('d.m H:i',$c['offer_until'])?></small><?php endif ?></strong>
 <a class="btn" href="<?=url($seats?'checkout':'contact')?>?id=<?=$c['id']?>"><?=$seats?t('Κλείσε θέση','Book a place'):t('Αναμονή','Join waitlist')?> →</a></div>
 <?php endforeach;if(!$count)echo '<p>'.t('Δεν υπάρχει διαθέσιμη έναρξη.','No start dates available.').'</p>'; ?>
 <details><summary><?=t('Ακτή ή πισίνα;','Beach or pool?')?></summary><p><?=t('Για εργασία στη θάλασσα ξεκίνα με την Ακτή. Για εκπαίδευση αποκλειστικά σε πισίνα δες το τετραήμερο πρόγραμμα.','Choose Beach to train for open water. For pool work, explore the four-day Pool course.')?></p></details>

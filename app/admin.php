@@ -4,10 +4,10 @@ if(!isset($_SESSION['staff'])): ?>
 <?php form('login');field('login','Όνομα χρήστη');field('password','Κωδικός','','password');field('code','Κωδικός εφαρμογής MFA');submit('Είσοδος'); ?>
 </section>
 <?php return;endif;
-$tabs=['today'=>'Σήμερα','schedule'=>'Τμήματα','orders'=>'Παραγγελίες','students'=>'Εγγραφές','requests'=>'Αιτήματα','content'=>'Περιεχόμενο','mail'=>'Δοκιμαστική αλληλογραφία','history'=>'Ιστορικό'];
+$tabs=['today'=>'Σήμερα','schedule'=>'Τμήματα','rates'=>'Τιμές','orders'=>'Παραγγελίες','students'=>'Εγγραφές','requests'=>'Αιτήματα','content'=>'Περιεχόμενο','mail'=>'Δοκιμαστική αλληλογραφία','history'=>'Ιστορικό'];
 $tab=$_GET['tab']??'today';
 check(isset($tabs[$tab]));
-$can=fn($id)=>$id==='today'||allowed($id)||($id==='schedule'&&allowed('schedule-read'));
+$can=fn($id)=>($id==='rates' && allowed('schedule'))||$id==='today'||allowed($id)||($id==='schedule'&&allowed('schedule-read'));
 check($can($tab),'denied');
 $q=trim((string)($_GET['q']??''));$page=min(10000,max(1,(int)($_GET['p']??1)));$offset=($page-1)*15;
 $match='%'.$q.'%';
@@ -21,7 +21,8 @@ foreach(['orders'=>['Προς έλεγχο',"SELECT COUNT(*) FROM purchases WHER
 if(in_array($tab,['orders','students','requests','schedule'],true)): ?>
 <form><?php hidden('tab',$tab);field('q','Αναζήτηση με κωδικό ή κατάσταση',$q,'search',false); ?><button class="btn">Αναζήτηση</button></form>
 <?php endif;
-if($tab==='schedule'):
+if($tab==='rates'):require ROOT.'/app/rates.php';
+elseif($tab==='schedule'):
 $rows=sql("SELECT * FROM classes WHERE active=1 AND starts>? AND (course LIKE ? OR CAST(id AS CHAR)=?) ORDER BY starts LIMIT 16 OFFSET $offset",[date('Y-m-d H:i:s'),$match,$q])->fetchAll();
 foreach([...array_slice($rows,0,15),null] as $c):
 if(!$c&&!allowed('schedule'))continue; ?>
@@ -33,7 +34,7 @@ if($c)hidden('course',$c['course']);else echo '<label>Σχολή<select name="co
 field('starts','Έναρξη · Ελλάδα',$c?date('Y-m-d\TH:i',strtotime($c['starts'])):'','datetime-local');
 field('capacity','Θέσεις',$c['capacity']??'','number');
 field('tuition','Δίδακτρα σε λεπτά του ευρώ',$c['tuition']??'','number');
-field('fee','Εξέταση σε λεπτά του ευρώ',$c['fee']??0,'number');submit('Αποθήκευση'); ?>
+field('fee','Εξέταση σε λεπτά του ευρώ',$c['fee']??0,'number');require ROOT.'/app/schedule-fields.php';submit('Αποθήκευση'); ?>
 </details><?php endif ?></article>
 <?php endforeach;
 elseif(in_array($tab,['orders','students'])):

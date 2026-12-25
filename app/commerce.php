@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/catalogue.php';
+
 function available(array $class): int {
     $occupied=sql("SELECT COUNT(*) FROM holds WHERE class_id=? AND (phase='booked' OR (phase='held' AND expires>?))",[$class['id'],time()])->fetchColumn();
     return max(0,$class['capacity']-$occupied);
@@ -13,12 +15,17 @@ function price(array $ids,string $option='',bool $discount=false,bool $lock=fals
     $lines=[]; $seen=[];
     foreach($ids as $id){
         $c=row('SELECT * FROM classes WHERE id=?'.($lock?' FOR UPDATE':''),[$id]);
-        check($c && $c['active'] && strtotime($c['starts'])>time() && available($c)>0,'full');
+        check((bool)$c,'full');
+        $c=pricedClass($c,classTerms($id),time());
+        check($c && available($c)>0,'full');
         $kind=$c['course'];
         check(!isset($seen[$kind]));
         $seen[$kind]=true;
-        $extra=($kind==='aid' && in_array($option,['efr','dual'],true)) ? 6000 : 0;
-        $cut=$kind==='pool' && $discount ? intdiv($c['tuition']*30+50,100) : 0;
+        $rate=currentRate($kind,$lock);
+        $c['rate_revision']=$rate['revision'];
+        $extra=($kind==='aid' && in_array($option,['efr','dual'],true)) ? $rate['upgrade_cents'] : 0;
+        $cut=$kind==='pool' && $discount ? intdiv($c['tuition']*$rate['discount_percent']+50,100) : 0;
+        if($kind==='pool' && $discount)check($rate['discount_percent']>0,'changed');
         $lines[]=$c+['extra'=>$extra,'discount'=>$cut,'total'=>$c['tuition']+$extra-$cut+$c['fee']];
     }
     check(!$discount || isset($seen['pool']));

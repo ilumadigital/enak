@@ -3,7 +3,7 @@ function summaryPanel(array $cart){
     global $programs;
     echo '<div class="panel">';
     foreach($cart['lines'] as $line){
-        echo '<h3>'.h($programs[$line['course']][0]).'</h3>'.when($line['starts']).' · '.t('Καλλιθέα','Kallithea');
+        echo '<h3>'.h($programs[$line['course']][0]).'</h3>'.when($line['starts']).' · '.h(($line['venue']??'')?:t('Καλλιθέα','Kallithea'));
         echo '<p>'.t('Δίδακτρα','Tuition').' '.money($line['tuition']);
         if($line['fee'])echo '<br>'.t('Εξέταση','Exam').' '.money($line['fee']);
         if($line['discount'])echo '<br>'.t('Έκπτωση','Discount').' −'.money($line['discount']);
@@ -36,16 +36,17 @@ else{
     foreach($programs as $c=>$pr){
         if($c===$base)continue;
         echo '<label>'.t('Προσθήκη · ','Add · ').$pr[0].'<select name="'.$c.'"><option value="">—</option>';
-        foreach(sql('SELECT * FROM classes WHERE active=1 AND course=? AND starts>? ORDER BY starts',[$c,date('Y-m-d H:i:s')]) as $cl){
-            if(available($cl))echo '<option value="'.$cl['id'].'" '.(in_array($cl['id'],$selected)?'selected':'').'>'.when($cl['starts']).' + '.money($cl['tuition']+$cl['fee']).'</option>';
+        foreach(catalogue($c) as $cl){
+            if($cl['seats'])echo '<option value="'.$cl['id'].'" '.(in_array($cl['id'],$selected)?'selected':'').'>'.when($cl['starts']).' + '.money($cl['tuition']+$cl['fee']).'</option>';
         }
         echo '</select></label>';
     }
+    $upgrade=money(currentRate('aid')['upgrade_cents']); $pct=currentRate('pool')['discount_percent'];
     if($base==='aid'): ?>
 <label><?=t('Πιστοποιητικό','Certificate')?><select name="option"><option value=""><?=t('Ελληνικό','Greek')?></option>
-<option value="efr" <?=($prior['cart']['option']??'')==='efr'?'selected':''?>>EFR +60 €</option><option value="dual" <?=($prior['cart']['option']??'')==='dual'?'selected':''?>><?=t('Ελληνικό και EFR','Greek and EFR')?> +60 €</option></select></label>
-<?php endif;if($base==='pool'): ?>
-<label><input name="discount" type="checkbox" <?=!empty($prior['cart']['lines'][0]['discount'])?'checked':''?>><?=t('Προσομοίωση εγκεκριμένης έκπτωσης 30% στα δίδακτρα πισίνας','Simulate approved 30% pool tuition discount')?></label>
+<option value="efr" <?=($prior['cart']['option']??'')==='efr'?'selected':''?>>EFR +<?=$upgrade?></option><option value="dual" <?=($prior['cart']['option']??'')==='dual'?'selected':''?>><?=t('Ελληνικό και EFR','Greek and EFR')?> +<?=$upgrade?></option></select></label>
+<?php endif;if($base==='pool' && $pct): ?>
+<label><input name="discount" type="checkbox" <?=!empty($prior['cart']['lines'][0]['discount'])?'checked':''?>><?=t('Προσομοίωση εγκεκριμένης έκπτωσης '.$pct.'% στα δίδακτρα πισίνας','Simulate approved '.$pct.'% pool tuition discount')?></label>
 <?php endif;
 }
 field('name',t('Ονοματεπώνυμο','Full name'),$details['name']??'');

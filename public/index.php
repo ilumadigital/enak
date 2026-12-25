@@ -68,6 +68,7 @@ try{
     http_response_code($e->getMessage()==='denied'?403:422);
     $title=t('Έλεγχος στοιχείων','Check your details');
     $msg=match($e->getMessage()){
+        'duplicate-class'=>t('Υπάρχει ήδη τμήμα αυτής της σχολής την ίδια ώρα. Η σειρά δεν αποθηκεύτηκε.','Duplicate class. No changes were made.'),
         'full'=>t('Το τμήμα έκλεισε. Επίλεξε άλλη ημερομηνία.','This class is full. Choose another date.'),
         'email'=>t('Χρησιμοποίησε δοκιμαστικό email με κατάληξη .test','Use a test email ending in .test'),
         'changed'=>t('Τα στοιχεία άλλαξαν. Έλεγξε ξανά την τιμή και την ημερομηνία.','Details changed. Check the price and date again.'),

@@ -14,23 +14,23 @@ function manage(string $action): void {
         audit('login','staff');return;
     case 'logout':
         $_SESSION=[];session_destroy();jump('/ilumadmin/');
+    case 'rate':
+        $rate=filter_var(getText('value'),FILTER_VALIDATE_INT);
+        check($rate!==false);
+        saveRate(getText('course'),(int)getText('rev'),$rate);
+        return;
     case 'class':
-        need('schedule');
-        $course=getText('course');$start=getText('starts');
-        $tuition=filter_var(getText('tuition'),FILTER_VALIDATE_INT);
-        $fee=filter_var(getText('fee'),FILTER_VALIDATE_INT);
-        $cap=filter_var(getText('capacity'),FILTER_VALIDATE_INT);
-        check(in_array($course,['beach','pool','aid'],true)&& $cap>=1 && $cap<1000 && $tuition>0 && $tuition<1000000 && $fee!==false && $fee>=0 && $fee<1000000 && date('Y-m-d\TH:i',strtotime($start))===$start);
-        $id=(int)getText('id');
-        tx(function()use($id,$start,$tuition,$fee,$cap,$course){
-            $values=[$course,str_replace('T',' ',$start).':00',$cap,$tuition,$fee];
-            if($id){
-                $c=row('SELECT * FROM classes WHERE id=? FOR UPDATE',[$id]);
-                check($c && $c['course']===$course && $c['revision']===(int)getText('rev') && $cap>=$c['capacity']-available($c),'changed');
-                sql('UPDATE classes SET course=?,starts=?,capacity=?,tuition=?,fee=?,revision=revision+1 WHERE id=?',[...$values,$id]);
-            }else sql('INSERT INTO classes(course,starts,capacity,tuition,fee) VALUES(?,?,?,?,?)',$values);
-            audit('class',(string)$id);
-        });return;
+        $fields=[];
+        foreach(['id','rev','course','starts','tuition','fee','capacity','venue','instructor','weeks','omit','cutoff','offer_from','offer_until','offer_cents'] as $key){
+            $fields[$key]=getText($key,500,false);
+        }
+        try {
+            saveClasses($fields);
+        } catch(PDOException $e) {
+            if(($e->errorInfo[1]??null)===1062)throw new DomainException('duplicate-class');
+            throw $e;
+        }
+        return;
     case 'media':
         need('content');
         $f=$_FILES['photo']??null;
