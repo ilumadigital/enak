@@ -15,13 +15,18 @@ function privateWrite(string $path,#[SensitiveParameter] string $bytes): void {
 }
 function ask(string $label,bool $hide=false): string {
     $tty=stream_isatty(STDIN);
-    if ($tty) fwrite(STDERR,$label.'  ');
     if ($tty && $hide) {
-        if (!function_exists('exec')) throw new RuntimeException('terminal');
-        exec('stty -echo',$ignored,$status);
-        if ($status!==0) throw new RuntimeException('terminal');
+        if (!function_exists('exec')) throw new RuntimeException('echo');
+        exec('stty -echo 2>/dev/null',$ignored,$status);
+        if ($status!==0) throw new RuntimeException('echo');
     }
     try {
+        // Only fixed prompt labels travel back to the Bash reader. Normal stdin stays unchanged.
+        if ($tty) fwrite(STDERR,$label.'  ');
+        elseif (getenv('ILUMADMIN_BASH')==='1') {
+            fwrite(STDOUT,($hide?'@secret ':'@text ').$label."\n");
+            fflush(STDOUT);
+        }
         $line=fgets(STDIN);
         if ($line===false) throw new RuntimeException('terminal');
         return rtrim($line,"\r\n");
@@ -101,7 +106,8 @@ try {
         'key'=>'Απαιτείται επαναφορά του αρχικού mfa.key από ιδιωτικό αντίγραφο.',
         'schema','conflict'=>'Μη συμβατή έκδοση ή σύγκρουση πινάκων. Σταμάτησε την εγκατάσταση.',
         'identity','owner'=>'Έλεγξε όνομα, ρόλο και email λογαριασμού.',
-        'terminal'=>'Απαιτείται ιδιωτικό τερματικό με stty ή ασφαλές stdin.',
+        'echo'=>'Η PHP δεν μπορεί να κρύψει τον κωδικό. Σε ιδιωτικό SSH εκτέλεσε bash console.sh αντί για php console.php με τα ίδια ορίσματα.',
+        'terminal'=>'Η ανάγνωση διακόπηκε. Χρησιμοποίησε ιδιωτικό τερματικό ή ασφαλές stdin.',
         'password'=>'Ο κωδικός πρέπει να ταιριάζει και να έχει 15–128 χαρακτήρες.',
         'usage'=>'status | setup | staff ROLE EMAIL NAME | reset EMAIL',
         default=>'Αποτυχία ελέγχου. Έλεγξε JSON, PHP, σύνδεση, δικαιώματα MySQL και τυχόν διπλές εγγραφές.'
