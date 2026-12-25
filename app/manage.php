@@ -42,20 +42,23 @@ function manage(string $action): void {
         if(!is_dir(STORE.'/media'))mkdir(STORE.'/media',0700);
         check(move_uploaded_file($f['tmp_name'],STORE.'/media/'.$name));
         audit('media',$name);return;
+    case 'new-story':newStory();
     case 'content':
         need('content');
         $id=getText('page');$locale=getText('locale');
         check(($id==='home'||isset($pages[$id])) && in_array($locale,['el','en'],true));
         if(str_starts_with($id,'stories/'))check(isset(archivePages($locale,true)[$id]));
-        tx(function()use($id,$locale){
+        tx(function()use($id,$locale,$pages){
             sql('INSERT INTO pages VALUES(?,?,0,NULL) ON DUPLICATE KEY UPDATE slug=slug',[$id,$locale]);
             $p=row('SELECT * FROM pages WHERE slug=? AND locale=? FOR UPDATE',[$id,$locale]);
             check($p['revision']===(int)getText('rev'),'changed');
             $mode=getText('mode');
+            check(in_array($mode,['draft','restore','publish'],true));
             if($mode==='restore'){
                 $data=pageData($id,$locale,(int)getText('old'));check((bool)$data);
             }else{
                 $data=['title'=>getText('title',240,false),'summary'=>getText('summary',3500,false),'alt'=>getText('alt',240,false),'video'=>getText('video',11,false)];
+                $data+=readEditorial($id,$pages);
                 if(str_starts_with($id,'stories/')){
                     check($data['title']!=='');
                     $data['article']=getText('article',56000);

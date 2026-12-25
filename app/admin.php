@@ -1,24 +1,29 @@
 <?php
 if(!isset($_SESSION['staff'])): ?>
-<section><h1>Σύνδεση</h1>
+<section class="signin"><div class="eyebrow"><em></em>ENAK / ILUMADMIN</div><h1>Σύνδεση</h1><p>Χρησιμοποίησε τον λογαριασμό της σχολής και τον εξαψήφιο κωδικό της εφαρμογής σου.</p>
 <?php form('login');field('login','Όνομα χρήστη');field('password','Κωδικός','','password');field('code','Κωδικός εφαρμογής MFA');submit('Είσοδος'); ?>
 </section>
 <?php return;endif;
-$tabs=['today'=>'Σήμερα','schedule'=>'Τμήματα','rates'=>'Τιμές','orders'=>'Παραγγελίες','students'=>'Εγγραφές','requests'=>'Αιτήματα','content'=>'Περιεχόμενο','mail'=>'Δοκιμαστική αλληλογραφία','history'=>'Ιστορικό'];
+$tabs=['today'=>'Σήμερα','schedule'=>'Τμήματα','rates'=>'Τιμές','orders'=>'Παραγγελίες','students'=>'Εγγραφές','requests'=>'Αιτήματα','content'=>'Σελίδες','media'=>'Πολυμέσα','articles'=>'Άρθρα','mail'=>'Δοκιμαστική αλληλογραφία','history'=>'Ιστορικό'];
 $tab=$_GET['tab']??'today';
 check(isset($tabs[$tab]));
-$can=fn($id)=>($id==='rates' && allowed('schedule'))||$id==='today'||allowed($id)||($id==='schedule'&&allowed('schedule-read'));
+$can=fn($id)=>(in_array($id,['media','articles'],true) && allowed('content'))||($id==='rates' && allowed('schedule'))||$id==='today'||allowed($id)||($id==='schedule'&&allowed('schedule-read'));
 check($can($tab),'denied');
 $q=trim((string)($_GET['q']??''));$page=min(10000,max(1,(int)($_GET['p']??1)));$offset=($page-1)*15;
 $match='%'.$q.'%';
 ?>
-<section><div class="filters"><?php foreach($tabs as $k=>$label)if($can($k))echo '<a class="'.($tab===$k?'active':'').'" href="?tab='.$k.'">'.$label.'</a>'; ?></div>
+<section class="desk"><div class="side"><small>ILUMADMIN</small><?php foreach($tabs as $k=>$label)if($can($k))echo '<a class="'.($tab===$k?'active':'').'" href="?tab='.$k.'">'.$label.'</a>'; ?></div>
+<div class="workspace"><div class="eyebrow"><em></em>ΕΝΑΚ / <?=h($_SESSION['staff'])?></div>
 <h1><?=$tabs[$tab]?></h1>
-<?php if($tab==='today'):
+<?php if($tab==='today'):echo '<div class="stats">';
 foreach(['orders'=>['Προς έλεγχο',"SELECT COUNT(*) FROM purchases WHERE state='review'",'review'],'students'=>['Φάκελοι σε αναμονή',"SELECT COUNT(*) FROM students WHERE dossier='pending'",'pending'],'requests'=>['Νέα αιτήματα',"SELECT COUNT(*) FROM requests WHERE phase='new'",'new'],'schedule'=>['Επόμενα τμήματα',"SELECT COUNT(*) FROM classes WHERE active=1 AND starts>?",'']] as $id=>[$label,$query,$filter])if($can($id)): ?>
-<a class="line" href="?tab=<?=$id?>&amp;q=<?=$filter?>"><strong><?=sql($query,$id==='schedule'?[date('Y-m-d H:i:s')]:[])->fetchColumn()?></strong> · <?=$label?> →</a>
-<?php endif;endif;
-if(in_array($tab,['orders','students','requests','schedule'],true)): ?>
+<a class="line" href="?tab=<?=$id?>&amp;q=<?=$filter?>"><strong><?=sql($query,$id==='schedule'?[date('Y-m-d H:i:s')]:[])->fetchColumn()?></strong><?=$label?> →</a>
+<?php endif;
+echo '</div>';
+if(allowed('content'))echo '<a class="line" href="?tab=content">Επεξεργασία αρχικής →</a><a class="line" href="?tab=articles">Νέο άρθρο →</a>';
+if(allowed('requests'))foreach(['business'=>'Εταιρικά','career'=>'Καριέρα','feedback'=>'Αξιολόγηση','contact'=>'Επικοινωνία','waitlist'=>'Αναμονή'] as $kind=>$label)echo '<a class="line" href="?tab=requests&amp;q='.$kind.'">'.$label.' →</a>';
+endif;
+if(in_array($tab,['orders','students','requests','schedule','media'],true)): ?>
 <form><?php hidden('tab',$tab);field('q','Αναζήτηση με κωδικό ή κατάσταση',$q,'search',false); ?><button class="btn">Αναζήτηση</button></form>
 <?php endif;
 if($tab==='rates'):require ROOT.'/app/rates.php';
@@ -82,22 +87,50 @@ if(empty($offer['accepted']) || $r['phase']==='failed'):
 if($offer && !$offer['accepted'] && $offer['expires']>time())echo '<a class="line" href="/offer/?offer='.$offer['id'].'">Ιδιωτική προσφορά →</a>';
 form('offer');hidden('id',$r['id']);field('detail','Αντικείμενο');field('cents','Ποσό σε λεπτά','','number');field('expires','Λήξη','','datetime-local');submit('Έκδοση προσφοράς');endif;endif; ?>
 </article><?php endforeach;
+elseif($tab==='media'):require ROOT.'/app/media-library.php';
+elseif($tab==='articles'):
+    $locale=($_GET['locale']??'el')==='en'?'en':'el';
+    echo '<div class="filters"><a href="?tab=articles&amp;locale=el">Ελληνικά</a><a href="?tab=articles&amp;locale=en">Αγγλικά</a></div>';
+    form('new-story');hidden('locale',$locale);field('title','Τίτλος · '.strtoupper($locale));field('slug','Διαδρομή με λατινικά πεζά, ψηφία και παύλες');submit('Δημιουργία προσχεδίου');
+    $published=archivePages($locale);
+    foreach(archivePages($locale,true) as $slugId=>$heading){
+        echo '<a class="line" href="?tab=content&amp;locale='.$locale.'&amp;page='.h($slugId).'">'.h($heading).' · '.(isset($published[$slugId])?'Δημοσιευμένο':'Προσχέδιο').' →</a>';
+    }
 elseif($tab==='content'):
 $id=$_GET['page']??'home';$locale=($_GET['locale']??'el')==='en'?'en':'el';
 check(isset($pages[$id])||$id==='home');
 $p=row('SELECT * FROM pages WHERE slug=? AND locale=?',[$id,$locale]);
 $rev=$p['revision']??0;$v=pageData($id,$locale,$rev);
-echo '<div class="filters">';
+echo '<div class="filters page-links">';
 foreach($pages as $s=>$label)echo '<a href="?tab=content&amp;locale='.$locale.'&amp;page='.($s?:'home').'">'.h($label).'</a>';
-echo '</div><h3>'.h($id).' · '.$locale.' · v'.$rev.'</h3>';
+echo '</div><h3>'.h($id==='home'?'Αρχική':$pages[$id]).' · '.strtoupper($locale).'</h3>';
+echo '<p>Έκδοση '.$rev.' · '.(!empty($p['published'])?'Δημοσιευμένη έκδοση '.$p['published']:'Χωρίς δημοσιευμένες αλλαγές').'</p>';
 foreach(['el','en'] as $l)if(!str_starts_with($id,'stories/') || isset(archivePages($l,true)[$id]))echo '<a href="?tab=content&amp;locale='.$l.'&amp;page='.h($id).'">'.strtoupper($l).' </a>';
 if($rev)echo '<a class="line" href="'.($locale==='en'?'/en':'').'/'.($id==='home'?'':$id.'/').'?preview='.$rev.'">Προεπισκόπηση →</a>';
 form('content');hidden('rev',$rev);hidden('locale',$locale);hidden('page',$id);
 field('title','Τίτλος',$v['title']??'','text',false); ?>
 <label>Κείμενο<textarea name="summary"><?=h($v['summary']??'')?></textarea></label>
 <?php
-if(str_starts_with($id,'stories/')){
-    echo '<label>Άρθρο · Χώρισε παραγράφους με κενή γραμμή. Για τίτλο βάλε ## και κενό.<textarea class="long" name="article" required>'.h($v['article']??'').'</textarea></label>';
+$story=str_starts_with($id,'stories/');
+echo '<label>Κυρίως κείμενο · Χώρισε παραγράφους με κενή γραμμή. Για τίτλο βάλε ## και κενό.<textarea class="long" name="article" '.($story?'required':'').'>'.h($v['article']??'').'</textarea></label>';
+foreach(editorFields($id) as $name=>$label){
+    if(in_array($name,['answer','footer','notice'],true)){
+        echo '<label>'.h($label).'<textarea name="'.$name.'">'.h($v[$name]??'').'</textarea></label>';
+    }else field($name,$label,$v[$name]??'','text',false);
+    if($name==='cta'){
+        echo '<label>Προορισμός κουμπιού<select name="destination"><option value="">Επίλεξε σελίδα</option>';
+        foreach($pages as $path=>$caption)if($path && !str_contains($path,'/'))echo '<option value="'.h($path).'" '.(($v['destination']??'')===$path?'selected':'').'>'.h($caption).'</option>';
+        echo '</select></label>';
+    }
+}
+if($id==='home'){
+    $slugs=array_filter(array_keys($pages),fn($s)=>$s && !str_contains($s,'/'));
+    echo '<label>Σειρά μενού · ένα αναγνωριστικό ανά γραμμή<textarea name="menu">'.h(implode("\n",$v['menu']??$slugs)).'</textarea></label>';
+    echo '<small>Οι υπόλοιπες σελίδες ακολουθούν. Διαθέσιμες επιλογές · '.h(implode(', ',$slugs)).'</small>';
+}
+if($id==='gallery'){
+    field('video','YouTube ID πρώτης ταινίας',$v['video']??'','text',false);
+    field('secondVideo','YouTube ID δεύτερης ταινίας',$v['secondVideo']??'','text',false);
 }
 $files=glob(STORE.'/media/*.{jpg,png,webp}',GLOB_BRACE);
 foreach($id==='team'?['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5']:['photo'] as $key){
@@ -126,5 +159,5 @@ if(isset($rows)){
     if(!$rows)echo '<p>Δεν υπάρχουν εγγραφές.</p>';
     foreach([-1=>'Προηγούμενη',1=>'Επόμενη'] as $d=>$name)if($d===1?count($rows)>15:$page>1)echo '<a class="line" href="?'.h(http_build_query(['tab'=>$tab,'q'=>$q,'p'=>$page+$d])).'">'.$name.'</a>';
 }
-form('logout');submit('Έξοδος'); ?>
+form('logout');submit('Έξοδος'); ?></div>
 </section>

@@ -2,8 +2,12 @@
 <html lang="<?=$lang?>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?=h($title)?> · ENAK</title>
-<meta name="description" content="<?=h(($copy['summary']??'')?:$title)?>">
+<meta name="description" content="<?=h(($copy['meta']??'')?:(($copy['summary']??'')?:$title))?>">
 <?php
+$identity=$admin?[]:($slug===''?$copy:pageData('home',$lang));
+$navigation=array_intersect_key(array_flip($identity['menu']??[]),$pages);
+foreach($navigation as $id=>$pos)$navigation[$id]=$pages[$id];
+$navigation+=$pages;
 $isArticle=str_starts_with($slug,'stories/');
 $translated=!$isArticle || isset(archivePages(t('en','el'))[$slug]);
 if(isset($pages[$slug])): ?>
@@ -20,14 +24,14 @@ if(isset($pages[$slug])): ?>
 <?php if($admin): ?><b>ILUMADMIN</b><a href="/">ΕΝΑΚ</a>
 <?php else: ?>
 <details class="nav"><summary><i></i><?=t('Μενού','Menu')?></summary><nav>
-<?php foreach($pages as $id=>$text)if($id && !str_starts_with($id,'stories/'))echo linkTo($id,$text); ?>
+<?php foreach($navigation as $id=>$text)if($id && !str_starts_with($id,'stories/'))echo linkTo($id,$text); ?>
 </nav></details>
 <div class="quick"><?=linkTo('courses',t('Σχολές','Courses')).linkTo('business',t('Υπηρεσίες','Services')).linkTo('e-class','eClass')?></div>
 <a class="locale" lang="<?=t('en','el')?>" href="<?=h(t('/en','').urlForSwitch($translated?$slug:'stories'))?>"><?=t('EN','EL')?></a>
 <a class="btn" href="<?=url('schedule')?>"><?=t('Εγγραφή','Register')?><span>→</span></a>
 <?php endif ?></header>
 <main id="main"><?=$body?></main>
-<footer><div><b>ΕΝΑΚ</b><p><?=t('Ελληνική Ναυαγοσωστική Ακαδημία','Hellenic Lifeguard Academy')?></p><p>210 9575 470<br>info@enak.gr</p></div>
+<footer><div><b>ΕΝΑΚ</b><p><?=t('Ελληνική Ναυαγοσωστική Ακαδημία','Hellenic Lifeguard Academy')?></p><p><?=nl2br(h(($identity['footer']??'')?:"210 9575 470\ninfo@enak.gr"))?></p></div>
 <?php if(!$admin): ?><div><?php foreach(array_slice($pages,1,7,true) as $k=>$v)echo linkTo($k,$v); ?></div>
 <div><?php foreach(array_slice($pages,8,7,true) as $k=>$v)echo linkTo($k,$v); ?><a href="https://shop.enak.gr/">eShop →</a></div><?php endif ?>
 <small><?=t('Δοκιμαστικό περιβάλλον · Χωρίς πραγματικές χρεώσεις','Test environment · No real charges')?></small></footer>

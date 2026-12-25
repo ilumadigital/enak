@@ -63,6 +63,7 @@ require ROOT.'/app/documents.php';
 require ROOT.'/app/entitlements.php';
 require ROOT.'/app/archive.php';
 $admin=$slug==='ilumadmin';
+if($admin)require ROOT.'/app/editor.php';
 if($admin && $lang==='en'){header('Location: /ilumadmin/',true,308);exit;}
 if(isIluma() && in_array($slug,['checkout','order','review','offer'],true))jump(url('schedule'));
 $archive=($slug==='stories' || $slug==='search' || str_starts_with($slug,'stories/'))?archivePages($lang):[];

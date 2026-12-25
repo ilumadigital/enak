@@ -9,17 +9,17 @@ $note=t('Δοκιμή · Οι ώρες, οι θέσεις και οι τιμές
 $poster=($copy['photo']??'')?:($programs[$key][2]??'a-89.jpg');
 $film=($copy['video']??'')?:'hVqfCD4jgxM';
 if($slug===''): ?>
-<div class="hero"><img class="poster" fetchpriority="high" src="<?=media($poster)?>" alt="">
+<div class="hero"><img class="poster" fetchpriority="high" src="<?=media($poster)?>" alt="<?=h($copy['alt']??'')?>">
 <?php if(!empty($copy['loop'])): ?><video muted playsinline loop preload="none" aria-hidden="true" data-loop="<?=media($copy['loop'])?>"></video><button class="pause" hidden><?=t('Παύση','Pause')?></button><?php endif ?>
 <div class="heroText"><div class="eyebrow"><em></em><?=h($title)?></div>
 <h1><?=h(($copy['summary']??'')?:t('Γίνε ναυαγοσώστης.','Become a lifeguard.'))?></h1>
-<div class="actions"><a class="btn" href="#dates"><?=t('Δες τα τμήματα','View dates')?> <span>↓</span></a>
+<div class="actions"><a class="btn" href="#dates"><?=h(($copy['headline']??'')?:t('Δες τα τμήματα','View dates'))?> <span>↓</span></a>
 <a class="film" data-film="<?=h($film)?>" href="https://www.youtube.com/watch?v=<?=h($film)?>"><i aria-hidden="true"></i><?=t('Δες την ταινία','Watch film')?></a></div>
 </div><small class="edge">ENAK &nbsp; / &nbsp; <?=t('ΑΠΟ ΤΟ','EST.')?> 1996</small></div>
 <?php elseif($key): $n=$next[$key]??null; ?>
 <section class="school"><div><div class="eyebrow"><em></em><?=h($programs[$key][1])?> · <?=$city?></div><h1><?=h($title)?></h1>
 <p><?=h(($copy['summary']??'')?:$programs[$key][4])?></p></div>
-<img class="schoolpic" src="<?=media($poster)?>" alt="">
+<img class="schoolpic" src="<?=media($poster)?>" alt="<?=h($copy['alt']??'')?>">
 <?php if($n): ?><aside><b><?=when($n['starts'])?></b><strong><?=money($n['tuition']+$n['fee'])?></strong><a class="btn" href="#dates"><?=t('Δες τα τμήματα','View classes')?> ↓</a></aside><?php endif ?>
 </section>
 <?php else: ?>
@@ -27,9 +27,8 @@ if($slug===''): ?>
 <?php if(!empty($copy['photo'])): ?><img class="wide" src="<?=media($poster)?>" alt="<?=h($copy['alt']??'')?>"><?php endif ?>
 <?php if(!empty($copy['summary'])): ?><p><?=nl2br(h($copy['summary']))?></p><?php endif ?></section>
 <?php endif ?>
-<?php if(str_starts_with($slug,'stories/') && isset($copy['article'])): ?>
-<section><?php articleBlocks($copy['article']);echo linkTo('stories',t('Όλες οι ιστορίες','All stories'),'line'); ?></section>
-<?php elseif($slug==='stories' && $archive): ?><section><?php foreach($archive as $s=>$heading)echo linkTo($s,$heading,'line'); ?></section>
+<?php require ROOT.'/app/sections.php';
+if($slug==='stories' && $archive): ?><section><?php foreach($archive as $s=>$heading)echo linkTo($s,$heading,'line'); ?></section>
 <?php endif ?>
 <?php if(in_array($slug,['','courses'],true)): ?>
 <section class="finder"><div><div class="eyebrow"><em></em><?=t('Εκπαίδευση','Training')?></div>
@@ -52,7 +51,10 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <?php if($c['cutoff']): ?><small><?=t('Έως ','Until ').date('d.m H:i',$c['cutoff'])?></small><?php endif ?></div>
 <strong><?=money($c['tuition']+$c['fee'])?><?php if(isset($c['offer_until'])): ?><small><?=t('Προσφορά έως ','Offer until ').date('d.m H:i',$c['offer_until'])?></small><?php endif ?></strong>
 <?php if(isIluma()):echo linkTo('contact',t('Γραμματεία','Contact us'),'btn');else: ?><a class="btn" href="<?=url($seats?'checkout':'contact')?>?id=<?=$c['id']?>"><?=$seats?t('Κλείσε θέση','Book a place'):t('Αναμονή','Join waitlist')?> →</a><?php endif ?></div>
-<?php endforeach;if(!$count)echo '<p>'.t('Δεν υπάρχει διαθέσιμη έναρξη.','No start dates available.').'</p>'; ?>
+<?php endforeach;if(!$count): ?>
+<p><?=t('Για τις επόμενες ημερομηνίες και τα δίδακτρα, επικοινώνησε με τη γραμματεία.','Contact the academy for upcoming dates and tuition fees.')?></p>
+<?=linkTo('contact',t('Επικοινωνία','Contact us'),'btn')?>
+<?php endif ?>
 <details><summary><?=t('Ακτή ή πισίνα;','Beach or pool?')?></summary><p><?=t('Για εργασία στη θάλασσα ξεκίνα με την Ακτή. Για εκπαίδευση αποκλειστικά σε πισίνα δες το τετραήμερο πρόγραμμα.','Choose Beach to train for open water. For pool work, explore the four-day Pool course.')?></p></details>
 </section>
 <?php endif ?>
@@ -75,12 +77,14 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <?=linkTo('contact',t('Κολύμβηση και Care for Children','Swimming and Care for Children'),'line').linkTo('business',t('Εταιρική εκπαίδευση','Corporate training'),'line')?></section><?php endif ?>
 <?php if($slug==='team'): ?><section class="people">
 <?php foreach($people as $i=>[$el,$en,$r,$e,$pic]):$pic=$copy['portrait'.$i]??$pic; ?>
-<article><?php if($pic): ?><img src="<?=media($pic)?>" alt=""><?php endif ?><h3><?=h(t($el,$en))?></h3><?=h(t($r,$e))?></article>
+<article><?php if($pic): ?><img src="<?=media($pic)?>" alt=""><?php endif ?><h3><?=h(($copy['person'.$i]??'')?:t($el,$en))?></h3><?=h(($copy['role'.$i]??'')?:t($r,$e))?></article>
 <?php endforeach ?></section><?php endif ?>
-<?php if(in_array($slug,['gallery','stories',''],true)): ?><section><h2>Lifeguard Stories</h2>
+<?php if(in_array($slug,['gallery','stories',''],true)):
+$first=$slug==='gallery'?$film:'hVqfCD4jgxM';
+$second=($copy['secondVideo']??'')?:'zLHk1GcO2io'; ?><section><h2>Lifeguard Stories</h2>
 <p><?=t('Η Κατερίνα Τσιομίδου μιλά για την επιλογή του επαγγέλματος και τη στιγμή της διάσωσης.','Katerina Tsiomidou talks about choosing her profession and the experience of a rescue.')?></p>
-<a class="line" data-film="hVqfCD4jgxM" href="https://www.youtube.com/watch?v=hVqfCD4jgxM">01 / <?=t('Κατερίνα Τσιομίδου','Katerina Tsiomidou')?> →</a>
-<?php if($slug==='gallery'): ?><a class="line" data-film="zLHk1GcO2io" href="https://www.youtube.com/watch?v=zLHk1GcO2io">02 / <?=t('Επίδειξη ναυαγοσωστικής','Lifeguarding demonstration')?> →</a><?php endif ?></section><?php endif ?>
+<a class="line" data-film="<?=h($first)?>" href="https://www.youtube.com/watch?v=<?=h($first)?>">01 / <?=h(($copy['firstFilm']??'')?:t('Κατερίνα Τσιομίδου','Katerina Tsiomidou'))?> →</a>
+<?php if($slug==='gallery'): ?><a class="line" data-film="<?=h($second)?>" href="https://www.youtube.com/watch?v=<?=h($second)?>">02 / <?=h(($copy['secondFilm']??'')?:t('Επίδειξη ναυαγοσωστικής','Lifeguarding demonstration'))?> →</a><?php endif ?></section><?php endif ?>
 <?php if($slug==='e-class'): ?><section><h2><?=t('Τα μαθήματά σου','Your lessons')?></h2>
 <p><?=t('Η γραμματεία εγκρίνει την πρόσβαση μετά την εγγραφή. Κάθε μάθημα κλείνει με τεστ δέκα ερωτήσεων. Οι υπάρχοντες μαθητές συνεχίζουν στην τρέχουσα πλατφόρμα.','The office approves access after enrolment. Each lesson ends with a ten-question test. Current students continue on the existing platform.')?></p>
 <p><?=t('Ακτή 21 ημέρες · Πισίνα 4 · Ταχύπλοο 10 · Πρώτες Βοήθειες ή EFR 1','Beach 21 days · Pool 4 · Speedboat 10 · First Aid or EFR 1')?></p>
@@ -96,7 +100,7 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <?php if(!isIluma())foreach(sql('SELECT * FROM books WHERE active=1') as $b)if(is_file(STORE.'/books/'.$b['asset'])): ?><a class="line" href="<?=url('checkout')?>?book=<?=h($b['sku'])?>"><?=h($b['title']).' · '.money($b['cents'])?></a><?php endif ?>
 <a class="line" href="https://enak.gr/enak-books/"><?=t('Κατάλογος εκδότη','Publisher catalogue')?> →</a></section><?php endif ?>
 <?php if(in_array($slug,['career','business','contact','feedback'],true)): ?><section class="split"><div>
-<?php if($slug==='contact'): ?><h2><?=t('Γραμματεία','Office')?></h2><p><?=t('Μαντζαγριωτάκη 72, Καλλιθέα','72 Mantzagriotaki St, Kallithea')?> 17672<br><?=t('Δευτέρα – Παρασκευή','Monday – Friday')?> · 10:00–18:00</p>
+<?php if($slug==='contact'): ?><h2><?=t('Γραμματεία','Office')?></h2><p><?=h(($copy['office']??'')?:t('Μαντζαγριωτάκη 72, Καλλιθέα 17672','72 Mantzagriotaki St, Kallithea 17672'))?><br><?=h(($copy['hours']??'')?:t('Δευτέρα – Παρασκευή · 10:00–18:00','Monday – Friday · 10:00–18:00'))?></p>
 <a class="line" href="https://www.google.com/maps/search/?api=1&amp;query=ENAK+Kallithea"><?=t('Χάρτης','Map')?> →</a>
 <?php elseif($slug==='business'): ?><p><?=t('Για δήμους, ξενοδοχεία και επιχειρήσεις. Ζήτησε προσφορά για κάλυψη ακτής, πισίνας ή εκπαίδευση προσωπικού.','For municipalities, hotels and businesses. Request a quote for beach or pool cover, or staff training.')?></p>
 <?php elseif($slug==='career'): ?><p><?=t('Δήλωσε ενδιαφέρον για θέση στην ακτή, στην πισίνα ή στην εκπαίδευση.','Register interest in beach, pool or teaching work.')?></p><?php endif ?>

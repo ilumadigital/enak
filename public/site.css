@@ -60,3 +60,21 @@ form{display:grid;gap:18px;max-width:720px;margin-block:20px}form .btn{justify-s
 @media(max-width:800px){.gear{display:block}}
 img[src$="/pool.jpg"]{filter:saturate(.22)}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.pause{position:absolute;right:var(--g);top:120px;padding:12px;background:var(--ink);color:white}
 .article-text{max-width:68ch;margin:auto;overflow-wrap:anywhere}.article-text h2{font-size:clamp(28px,3vw,44px);margin:1.6em 0 .7em}.article-text p{max-width:none;line-height:1.72}.admin textarea.long{min-height:22rem}
+.admin .signin{max-width:620px;margin:6vh auto;background:white;border-top:4px solid var(--red);padding:clamp(22px,4vw,56px)}
+.signin h1,.workspace h1{margin:20px 0 34px}
+.admin .desk{display:grid;grid-template-columns:235px minmax(0,1fr);padding:0;min-height:75vh}
+.side{background:var(--ink);color:white;padding:36px 0}
+.side small{padding:0 24px 24px;letter-spacing:.14em;color:#e3e3df}
+.side a{display:block;font-size:16px;padding:12px 24px;overflow-wrap:anywhere;border-left:4px solid transparent}
+.side a:hover,.side .active{color:white;background:#343431;border-left-color:#f13a47;border-bottom:0}
+.workspace{padding:clamp(22px,4vw,60px);min-width:0}
+.workspace form,.workspace label,.workspace fieldset,.workspace input,.workspace textarea,.workspace select{min-width:0;max-width:100%}
+.workspace form{max-width:780px}
+.workspace .page-links{font-size:15px;gap:12px 20px;align-items:start;padding:22px;background:#fff;overflow-wrap:anywhere}
+.stats,.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin:24px 0 40px}
+.stats .line{padding:20px;background:#fff;border-top:3px solid var(--red);font-size:16px}
+.stats strong{display:block;font-size:48px;margin-bottom:12px}
+.media-grid img{width:100%;aspect-ratio:4/3}.media-grid article h3{font-size:18px}
+.editorial{max-width:1200px;margin:auto}.editorial details{border-top:1px solid var(--rule);padding:18px 0}
+.notice{background:var(--red);color:white;padding-block:22px;font-weight:550}
+@media(max-width:850px){.admin .desk{display:block}.side{display:flex;flex-wrap:wrap;padding:12px}.side small{display:none}.side a{padding:7px 10px;font-size:14px}.admin .workspace article{padding:16px}.admin .signin{margin:16px}.admin header{justify-content:space-between}.workspace h1{font-size:clamp(30px,7vw,50px)}}

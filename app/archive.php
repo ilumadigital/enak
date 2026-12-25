@@ -5,10 +5,10 @@ function archivePages(string $lang, bool $drafts=false): array
 {
     if(isCatalogueOnly())return [];
     $version=$drafts?'p.revision':'p.published';
-    $rows=sql("SELECT a.slug, JSON_UNQUOTE(JSON_EXTRACT(v.body,'$.title')) AS title FROM archive_entries a
-        JOIN pages p ON p.slug=a.slug AND p.locale=a.locale
+    $rows=sql("SELECT p.slug, JSON_UNQUOTE(JSON_EXTRACT(v.body,'$.title')) AS title FROM pages p
+        LEFT JOIN archive_entries a ON p.slug=a.slug AND p.locale=a.locale
         JOIN versions v ON v.slug=p.slug AND v.locale=p.locale AND v.revision=$version
-        WHERE a.locale=? ORDER BY a.imported_at DESC,a.source_id DESC",[$lang]);
+        WHERE p.locale=? AND p.slug LIKE 'stories/%' ORDER BY a.imported_at DESC,p.slug",[$lang]);
     $labels=[];
     foreach($rows as $item)$labels[$item['slug']]=$item['title'];
     return $labels;
