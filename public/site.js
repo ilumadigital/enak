@@ -31,7 +31,7 @@ for(const film of document.querySelectorAll('[data-film]')){
     const alt=document.createElement('a');
     alt.href=film.href;
     alt.className='line';
-    alt.textContent=el?'Άνοιγμα στο YouTube ↗':'Open on YouTube ↗';
+    alt.textContent=el?'Άνοιγμα στο YouTube →':'Open on YouTube →';
     play.onclick=()=>{
       const video=document.createElement('iframe');
       video.title=film.textContent;

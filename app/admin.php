@@ -1,0 +1,105 @@
+<?php
+if(!isset($_SESSION['staff'])): ?>
+<section><h1>Σύνδεση</h1>
+<?php form('login');field('login','Όνομα χρήστη');field('password','Κωδικός','','password');field('code','Κωδικός εφαρμογής MFA');submit('Είσοδος'); ?>
+</section>
+<?php return;endif;
+$tabs=['today'=>'Σήμερα','schedule'=>'Τμήματα','orders'=>'Παραγγελίες','students'=>'Εγγραφές','requests'=>'Αιτήματα','content'=>'Περιεχόμενο','mail'=>'Δοκιμαστική αλληλογραφία','history'=>'Ιστορικό'];
+$tab=$_GET['tab']??'today';
+check(isset($tabs[$tab]));
+$can=fn($id)=>$id==='today'||allowed($id)||($id==='schedule'&&allowed('schedule-read'));
+check($can($tab),'denied');
+$q=trim((string)($_GET['q']??''));$page=min(10000,max(1,(int)($_GET['p']??1)));$offset=($page-1)*15;
+$match='%'.$q.'%';
+?>
+<section><div class="filters"><?php foreach($tabs as $k=>$label)if($can($k))echo '<a class="'.($tab===$k?'active':'').'" href="?tab='.$k.'">'.$label.'</a>'; ?></div>
+<h1><?=$tabs[$tab]?></h1>
+<?php if($tab==='today'):
+foreach(['orders'=>['Προς έλεγχο',"SELECT COUNT(*) FROM purchases WHERE state='review'",'review'],'students'=>['Φάκελοι σε αναμονή',"SELECT COUNT(*) FROM students WHERE dossier='pending'",'pending'],'requests'=>['Νέα αιτήματα',"SELECT COUNT(*) FROM requests WHERE phase='new'",'new'],'schedule'=>['Επόμενα τμήματα',"SELECT COUNT(*) FROM classes WHERE active=1 AND starts>?",'']] as $id=>[$label,$query,$filter])if($can($id)): ?>
+<a class="line" href="?tab=<?=$id?>&amp;q=<?=$filter?>"><strong><?=sql($query,$id==='schedule'?[date('Y-m-d H:i:s')]:[])->fetchColumn()?></strong> · <?=$label?> →</a>
+<?php endif;endif;
+if(in_array($tab,['orders','students','requests','schedule'],true)): ?>
+<form><?php hidden('tab',$tab);field('q','Αναζήτηση με κωδικό ή κατάσταση',$q,'search',false); ?><button class="btn">Αναζήτηση</button></form>
+<?php endif;
+if($tab==='schedule'):
+$rows=sql("SELECT * FROM classes WHERE active=1 AND starts>? AND (course LIKE ? OR CAST(id AS CHAR)=?) ORDER BY starts LIMIT 16 OFFSET $offset",[date('Y-m-d H:i:s'),$match,$q])->fetchAll();
+foreach([...array_slice($rows,0,15),null] as $c):
+if(!$c&&!allowed('schedule'))continue; ?>
+<article><h3><?=$c?$programs[$c['course']][0].' · '.when($c['starts']):'Νέο τμήμα'?></h3>
+<?php if($c)echo 'Ελεύθερες θέσεις '.available($c).' / '.$c['capacity'];
+if(allowed('schedule')): ?><details><summary>Επεξεργασία</summary>
+<?php form('class');hidden('id',$c['id']??0);hidden('rev',$c['revision']??0);
+if($c)hidden('course',$c['course']);else echo '<label>Σχολή<select name="course"><option value="beach">Ακτή</option><option value="pool">Πισίνα</option><option value="aid">Πρώτες Βοήθειες</option></select></label>';
+field('starts','Έναρξη · Ελλάδα',$c?date('Y-m-d\TH:i',strtotime($c['starts'])):'','datetime-local');
+field('capacity','Θέσεις',$c['capacity']??'','number');
+field('tuition','Δίδακτρα σε λεπτά του ευρώ',$c['tuition']??'','number');
+field('fee','Εξέταση σε λεπτά του ευρώ',$c['fee']??0,'number');submit('Αποθήκευση'); ?>
+</details><?php endif ?></article>
+<?php endforeach;
+elseif(in_array($tab,['orders','students'])):
+$students=$tab==='students';
+$join=$students?'JOIN students s ON s.ref=p.ref':'LEFT JOIN students s ON s.ref=p.ref';
+$status=$students?'s.dossier':'p.state';
+$rows=sql("SELECT p.*,s.dossier,a.txn FROM purchases p $join JOIN attempts a ON a.ref=p.ref WHERE p.ref LIKE ? OR a.txn LIKE ? OR $status=? ORDER BY p.created DESC LIMIT 16 OFFSET $offset",[$match,$match,$q])->fetchAll();
+foreach(array_slice($rows,0,15) as $p):
+$cart=json_decode($p['snapshot'],true); ?>
+<article><strong><?=h(substr($p['ref'],0,12))?></strong> · <?=h($students?$p['dossier']:$p['state'])?>
+<?php foreach($cart['lines'] as $l)echo '<p>'.$programs[$l['course']][0].' · '.when($l['starts']).'</p>';
+if($students):
+audit('record-read',$p['ref']);$person=json_decode(unseal($p['customer']),true);echo h($person['name'].' · '.$person['email']);
+if($p['dossier']==='pending'){form('approve');hidden('ref',$p['ref']);submit('Έγκριση δοκιμαστικού φακέλου');};
+else: ?>
+<p><?=money($p['cents'])?> · <?=h($p['txn']??'—')?> · <?=h($cart['book']??$cart['offer']??'')?></p>
+<?php if(in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
+</article><?php endforeach;
+elseif($tab==='requests'):
+$rows=sql("SELECT * FROM requests WHERE kind LIKE ? OR phase=? OR id LIKE ? ORDER BY created DESC LIMIT 16 OFFSET $offset",[$match,$q,$match])->fetchAll();
+foreach(array_slice($rows,0,15) as $r):audit('request-read',$r['id']); ?>
+<article><b><?=h($r['kind'].' · '.$r['phase'])?></b><p><?=h(implode(' · ',json_decode(unseal($r['body']),true)))?></p>
+<?php if($r['kind']==='business'):
+$offer=row('SELECT * FROM offers WHERE request_id=? AND revision=?',[$r['id'],$r['version']]);
+if($offer)echo '<p>v'.$offer['revision'].' · '.money($offer['cents']).' · '.h($offer['detail']).'</p>';
+if(empty($offer['accepted'])):
+if($offer && $offer['expires']>time())echo '<a class="line" href="/offer/?offer='.$offer['id'].'">Ιδιωτική προσφορά →</a>';
+form('offer');hidden('id',$r['id']);field('detail','Αντικείμενο');field('cents','Ποσό σε λεπτά','','number');field('expires','Λήξη','','datetime-local');submit('Έκδοση προσφοράς');endif;endif; ?>
+</article><?php endforeach;
+elseif($tab==='content'):
+$id=$_GET['page']??'home';$locale=($_GET['locale']??'el')==='en'?'en':'el';
+check(isset($pages[$id])||$id==='home');
+$p=row('SELECT * FROM pages WHERE slug=? AND locale=?',[$id,$locale]);
+$rev=$p['revision']??0;$v=pageData($id,$locale,$rev);
+echo '<div class="filters">';
+foreach($pages as $s=>$label)echo '<a href="?tab=content&amp;locale='.$locale.'&amp;page='.($s?:'home').'">'.h($label).'</a>';
+echo '</div><h3>'.h($id).' · '.$locale.' · v'.$rev.'</h3>';
+foreach(['el','en'] as $l)echo '<a href="?tab=content&amp;locale='.$l.'&amp;page='.h($id).'">'.strtoupper($l).' </a>';
+if($rev)echo '<a class="line" href="'.($locale==='en'?'/en':'').'/'.($id==='home'?'':$id.'/').'?preview='.$rev.'">Προεπισκόπηση →</a>';
+form('content');hidden('rev',$rev);hidden('locale',$locale);hidden('page',$id);
+field('title','Τίτλος',$v['title']??'','text',false); ?>
+<label>Κείμενο<textarea name="summary"><?=h($v['summary']??'')?></textarea></label>
+<?php
+$files=glob(STORE.'/media/*.{jpg,png,webp}',GLOB_BRACE);
+foreach($id==='team'?['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5']:['photo'] as $key){
+    echo '<label>'.($key==='photo'?'Εικόνα':$people[(int)substr($key,-1)][0]).'<select name="'.$key.'"><option value="">Προεπιλογή</option>';
+    foreach($files as $file){$name=basename($file);echo '<option '.(($v[$key]??'')===$name?'selected':'').'>'.h($name).'</option>';}
+    echo '</select></label>';
+}
+field('alt','Εναλλακτικό κείμενο',$v['alt']??'','text',false);
+if($id==='home')field('video','YouTube ID',$v['video']??'','text',false); ?>
+<button class="btn" name="mode" value="draft">Προσχέδιο</button><button class="btn" name="mode" value="publish">Δημοσίευση</button>
+<?php if($rev){field('old','Αριθμός έκδοσης',$rev,'number');echo '<button name="mode" value="restore">Επαναφορά σε προσχέδιο</button>';} ?>
+</form>
+<?php form('media'); ?><label>Εγκεκριμένη δημόσια εικόνα<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<?php submit('Μεταφόρτωση');
+elseif($tab==='mail'):
+$rows=sql("SELECT ref,kind,status FROM outbox ORDER BY ref LIMIT 16 OFFSET $offset")->fetchAll();
+foreach(array_slice($rows,0,15) as $m)echo '<article>'.h(implode(' · ',$m)).'</article>';
+elseif($tab==='history'):
+$rows=sql("SELECT * FROM history ORDER BY id DESC LIMIT 16 OFFSET $offset")->fetchAll();
+foreach(array_slice($rows,0,15) as $m)echo '<article>'.h(implode(' · ',$m)).'</article>';
+endif;
+if(isset($rows)){
+    if(!$rows)echo '<p>Δεν υπάρχουν εγγραφές.</p>';
+    foreach([-1=>'Προηγούμενη',1=>'Επόμενη'] as $d=>$name)if($d===1?count($rows)>15:$page>1)echo '<a class="line" href="?'.h(http_build_query(['tab'=>$tab,'q'=>$q,'p'=>$page+$d])).'">'.$name.'</a>';
+}
+form('logout');submit('Έξοδος'); ?>
+</section>

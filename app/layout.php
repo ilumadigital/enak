@@ -20,12 +20,12 @@
 </nav></details>
 <div class="quick"><?=linkTo('courses',t('Σχολές','Courses')).linkTo('business',t('Υπηρεσίες','Services')).linkTo('e-class','eClass')?></div>
 <a class="locale" lang="<?=t('en','el')?>" href="<?=h(t('/en','').urlForSwitch($slug))?>"><?=t('EN','EL')?></a>
-<a class="btn" href="<?=url('schedule')?>"><?=t('Εγγραφή','Register')?><span>↗︎</span></a>
+<a class="btn" href="<?=url('schedule')?>"><?=t('Εγγραφή','Register')?><span>→</span></a>
 <?php endif ?></header>
 <main id="main"><?=$body?></main>
 <footer><div><b>ΕΝΑΚ</b><p><?=t('Ελληνική Ναυαγοσωστική Ακαδημία','Hellenic Lifeguard Academy')?></p><p>210 9575 470<br>info@enak.gr</p></div>
 <?php if(!$admin): ?><div><?php foreach(array_slice($pages,1,7,true) as $k=>$v)echo linkTo($k,$v); ?></div>
-<div><?php foreach(array_slice($pages,8,7,true) as $k=>$v)echo linkTo($k,$v); ?><a href="https://shop.enak.gr/">eShop ↗︎</a></div><?php endif ?>
+<div><?php foreach(array_slice($pages,8,7,true) as $k=>$v)echo linkTo($k,$v); ?><a href="https://shop.enak.gr/">eShop →</a></div><?php endif ?>
 <small><?=t('Δοκιμαστικό περιβάλλον · Χωρίς πραγματικές χρεώσεις','Test environment · No real charges')?></small></footer>
 </body></html>
 <?php function urlForSwitch($slug){

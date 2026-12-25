@@ -19,6 +19,7 @@ function summaryPanel(array $cart){
 <?php if($slug==='checkout'||$slug==='offer'):
     $id=(int)($_GET['id']??0);
     $prior=$_SESSION['review']??[];
+    if(!$id || ($prior["source"]["id"]??0)!==$id)$prior=[];
     $details=$prior['details']??[];
     if(isset($_GET['offer']))$cart=quotePrice((string)$_GET['offer']);
     elseif(isset($_GET['book']))$cart=bookPrice((string)$_GET['book']);

@@ -11,5 +11,5 @@ if (is_file(ROOT.'/vendor/autoload.php')){
     $totp->setLabel($name);
     $secret=seal($totp->getSecret());
     fwrite(STDERR,"Enroll locally: ".$totp->getProvisioningUri()."\n");
-} else check(getenv('ENAK_TEST_NO_MFA')==='1','install Composer packages');
+} else check(false,'install Composer packages');
 sql('INSERT INTO staff(login,digest,role_name,otp) VALUES(?,?,?,?)',[$name,password_hash($password,PASSWORD_ARGON2ID),$role,$secret]);
