@@ -63,6 +63,7 @@ require ROOT.'/app/documents.php';
 require ROOT.'/app/entitlements.php';
 require ROOT.'/app/archive.php';
 $admin=$slug==='ilumadmin';
+if($admin)require ROOT.'/app/editor.php';
 if($admin && $lang==='en'){header('Location: /ilumadmin/',true,308);exit;}
 if(isIluma() && in_array($slug,['checkout','order','review','offer'],true))jump(url('schedule'));
 $archive=($slug==='stories' || $slug==='search' || str_starts_with($slug,'stories/'))?archivePages($lang):[];
@@ -92,10 +93,21 @@ if($path==='/sitemap.xml'){
     exit('</urlset>');
 }
 if($_GET['lang']??false){
-    $redirect=['coast-lifeguard'=>'beach-lifeguard','contact-us'=>'contact','enak-rescue-team'=>'rescue','e-class-en'=>'e-class','student-registration'=>'schedule','i-omada-mas'=>'team','video-gallery'=>'gallery'];
+    $redirect=['become-an-enak-instructor'=>'instructors','job-application-beach-lifeguard'=>'career',
+        'required-documents-for-coast-lifeguard-training'=>'beach-documents','how-to-become-a-lifeguard-in-greece'=>'beach-lifeguard',
+        'privacy-policy'=>'policies','product-delivery-policy'=>'policies','coast-lifeguard'=>'beach-lifeguard','contact-us'=>'contact','enak-rescue-team'=>'rescue','e-class-en'=>'e-class','student-registration'=>'schedule','i-omada-mas'=>'team','video-gallery'=>'gallery'];
     if($_GET['lang']==='en'&&isset($pages[$redirect[$slug]??$slug])){header('Location: /en/'.($slug?($redirect[$slug]??$slug).'/':''),true,301);exit;}
 }
 $legacy=['registration'=>'schedule','i-omada-mas'=>'team','enak-rescue-team'=>'rescue','enak-lifeguard-services'=>'business','video-gallery'=>'gallery','hiring-application'=>'career','αίτηση-πρόσληψης'=>'career','axiologisi-sxolis'=>'feedback','ereuna-enak'=>'feedback','ευκαιρίες-καριέρας'=>'career','sxoles-navagosostikis'=>'courses','επικοινωνία'=>'contact','σχολή-ναυαγοσωστικής'=>'courses'];
+$legacy+=[
+    'enak'=>'academy','photo-gallery'=>'photos','swim-learning'=>'swimming','gine-ekpaideftis-enak'=>'instructors',
+    'zitao-ergasia-navagosostis-aktis'=>'career','zitao-ergasia-navagosostis-pisinas'=>'career',
+    'απαιτούμενα-δικαιολογητικά-ακτής-2'=>'beach-documents','απαιτούμενα-δικαιολογητικά-ακτής'=>'beach-documents',
+    'απαιτούμενα-δικαιολογητικά-πισίνας'=>'pool-documents','category/enak-blog'=>'stories',
+    'τεστ-ακτής'=>'exams','τεστ-πισίνας'=>'exams','τεστ-χειρισμού-ταχυπλόου-σκάφους'=>'exams',
+    'lead-form'=>'contact','oroi-xrisis'=>'policies','gdpr-γκππδ'=>'policies','pliromes'=>'policies',
+    'epistrofes'=>'policies','politiki-paradosis'=>'policies'
+];
 if(isset($legacy[rawurldecode($slug)])){header('Location: '.url($legacy[rawurldecode($slug)]),true,301);exit;}
 $special=['checkout'=>t('Εγγραφή','Registration'),'review'=>t('Έλεγχος','Review'),'order'=>t('Η παραγγελία μου','My order'),'offer'=>t('Προσφορά','Quotation'),'ilumadmin'=>'ILUMADMIN'];
 if(!isset($pages[$slug])&&!isset($special[$slug])){http_response_code(404);$slug='404';}

@@ -204,3 +204,34 @@ with sync_playwright() as pw:
         p.set_viewport_size(dict(width=w,height=850))
         snap('article')
     print('Draft isolation / publication / legacy 301 / sitemap / article layouts OK')
+    p.goto(base+'/ilumadmin/?tab=articles&locale=en')
+    p.fill('[name=title]','Training log')
+    p.fill('[name=slug]','training-log')
+    p.click('form .btn')
+    assert guest.request.get(base+'/en/stories/training-log/').status==404
+    p.fill('[name=article]','## First session\n\nPractice report')
+    p.fill('[name=meta]','New meta description')
+    p.fill('[name=cta]','Join today')
+    p.select_option('[name=destination]','courses')
+    p.fill('[name=question]','Next dates?')
+    p.fill('[name=answer]','Ask the office.')
+    p.click('[value=publish]')
+    guest.goto(base+'/en/stories/training-log/')
+    assert guest.locator('.editorial a.btn').get_attribute('href')=='/en/courses/'
+    assert guest.locator('meta[name=description]').get_attribute('content')=='New meta description'
+    assert 'Next dates?' in guest.inner_text('main')
+    assert guest.request.get(base+'/stories/training-log/').status==404
+    for tab in ['content','media','articles','rates','schedule','requests','students','orders','mail','history','today']:
+        assert p.goto(base+'/ilumadmin/?tab='+tab).status==200
+        for w in [320,390,768,1440,1920]:
+            p.set_viewport_size(dict(width=w,height=880))
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'),(tab,w)
+    print('Native articles, CTA, FAQ, metadata, 11 ILUMADMIN tabs at 5 widths OK')
+    paths=re.findall(r'<loc>https://enak.gr([^<]+)</loc>',guest.request.get(base+'/sitemap.xml').text())
+    for path in paths:
+        assert guest.goto(base+path).status==200,path
+        assert guest.locator('main h1').count()==1,path
+        for w in [320,1440]:
+            guest.set_viewport_size(dict(width=w,height=880))
+            assert guest.evaluate('document.documentElement.scrollWidth <= innerWidth'),(path,w)
+    print('EL/EN public pages and articles at 320 and 1440 OK',len(paths))

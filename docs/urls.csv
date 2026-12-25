@@ -1,10 +1,10 @@
 source,locale,title_or_label,type,content,function,assets,SEO,target,HTTP_plan,migration,evidence
 https://enak.gr/,el,Σχολές Ναυαγοσωστικής Αθήνα | ΕΝΑΚ Καλλιθέα – Ακτής & Πισίνας,page,partial,review,media.csv,Σχολές Ναυαγοσωστικής Αθήνα | ΕΝΑΚ Καλλιθέα – Ακτής & Πισίνας,/,200,partial,HTML 200
 https://enak.gr/?lang=en,en,English,page,partial,review,media.csv,pending,/en/,301,partial,homepage link
-https://enak.gr/axiologisi-sxolis/,el,Αξιολόγηση Σχολής,page,link,review,pending,pending,,pending,review,homepage link
+https://enak.gr/axiologisi-sxolis/,el,Αξιολόγηση Σχολής,page,link,review,pending,pending,/feedback/,301,partial,homepage link
 https://enak.gr/beach-lifeguard/,el,Εκπαίδευση Ναυαγοσώστη Ακτής | ΕΝΑΚ Καλλιθέα,page,partial,booking,media.csv,pending,/beach-lifeguard/,200,partial,indexed extract
-https://enak.gr/become-an-enak-instructor/?lang=en,en,Become an ENAK Instructor – Teaching Careers at ENAK,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/category/enak-blog/,el,Άρθρα,archive,link,review,pending,pending,,pending,review,homepage link
+https://enak.gr/become-an-enak-instructor/?lang=en,en,Become an ENAK Instructor – Teaching Careers at ENAK,page,partial,review,pending,pending,/en/instructors/,301,partial,indexed extract
+https://enak.gr/category/enak-blog/,el,Άρθρα,archive,link,review,pending,pending,/stories/,301,partial,homepage link
 https://enak.gr/category/enak-blog/news-events/,el,News – Events,archive,link,review,pending,pending,,pending,review,homepage link
 https://enak.gr/category/enak-blog/training/,el,Εκπαίδευση,archive,link,review,pending,pending,,pending,review,homepage link
 https://enak.gr/category/enak-blog/γενικά-άρθρα/,el,Γενικά Άρθρα Αρχεία • ΕΝΑΚ,archive,partial,review,pending,pending,,pending,review,indexed extract
@@ -18,33 +18,33 @@ https://enak.gr/enak-books/?lang=en,en,ENAK BOOKS – Digital Guides | ENAK,page
 https://enak.gr/enak-lifeguard-services/,el,Ναυαγοσωστική Κάλυψη,page,link,quote,pending,pending,/business/,301,partial,homepage link
 https://enak.gr/enak-rescue-team/,el,ENAK Rescue Team | Ελληνική Ναυαγοσωστική Ακαδημία,page,partial,review,media.csv,pending,/rescue/,301,partial,indexed extract
 https://enak.gr/enak-rescue-team/?lang=en,en,ENAK Rescue Team | Hellenic Lifeguard Academy,page,partial,review,media.csv,pending,/en/rescue/,301,partial,indexed extract
-https://enak.gr/enak/,el,Προφίλ ΕΝΑΚ • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/epistrofes/,el,Πολιτική Επιστροφών/Ακυρώσεων,page,link,review,pending,pending,,pending,review,homepage link
-https://enak.gr/ereuna-enak/,el,Έρευνα Ικανοποίησης ΕΝΑΚ,page,link,review,pending,pending,,pending,review,homepage link
+https://enak.gr/enak/,el,Προφίλ ΕΝΑΚ • ΕΝΑΚ,page,partial,review,pending,pending,/academy/,301,partial,indexed extract
+https://enak.gr/epistrofes/,el,Πολιτική Επιστροφών/Ακυρώσεων,page,link,review,pending,pending,/policies/,301,partial,homepage link
+https://enak.gr/ereuna-enak/,el,Έρευνα Ικανοποίησης ΕΝΑΚ,page,link,review,pending,pending,/feedback/,301,partial,homepage link
 https://enak.gr/first-aid/,el,Σχολή Πρώτων Βοηθειών | Ελληνική Ναυαγοσωστική Ακαδημία,page,partial,booking,pending,pending,/first-aid/,200,partial,indexed extract
 https://enak.gr/first-aid/#workplace-first-aid,el,Εταιρική εκπαίδευση Πρώτων Βοηθειών,page,link,quote,pending,pending,/business/,301,partial,homepage link
-https://enak.gr/gdpr-γκππδ/,el,GDPR/Γ.Κ.Π.Π.Δ.,page,link,review,pending,pending,,pending,review,homepage link
-https://enak.gr/gine-ekpaideftis-enak/,el,Γίνε εκπαιδευτής/τρια της ΕΝΑΚ – Καριέρα στην εκπαίδευση,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/gdpr-γκππδ/,el,GDPR/Γ.Κ.Π.Π.Δ.,page,link,review,pending,pending,/policies/,301,partial,homepage link
+https://enak.gr/gine-ekpaideftis-enak/,el,Γίνε εκπαιδευτής/τρια της ΕΝΑΚ – Καριέρα στην εκπαίδευση,page,partial,review,pending,pending,/instructors/,301,partial,indexed extract
 https://enak.gr/hiring-application/,el,Αίτηση Πρόσληψης,page,link,application,pending,pending,/career/,301,partial,homepage link
-https://enak.gr/how-to-become-a-lifeguard-in-greece/?lang=en,en,How to Become a Lifeguard in Greece: Step by Step | ENAK,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/how-to-become-a-lifeguard-in-greece/?lang=en,en,How to Become a Lifeguard in Greece: Step by Step | ENAK,page,partial,review,pending,pending,/en/beach-lifeguard/,301,partial,indexed extract
 https://enak.gr/i-omada-mas/,el,Η ΟΜΑΔΑ ΜΑΣ • ΕΝΑΚ,page,partial,portraits,media.csv,pending,/team/,301,partial,indexed extract
-https://enak.gr/job-application-beach-lifeguard/?lang=en,en,Beach Lifeguard – Job Application • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/lead-form/,el,Φόρμα Ενδιαφέροντος • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/job-application-beach-lifeguard/?lang=en,en,Beach Lifeguard – Job Application • ΕΝΑΚ,page,partial,review,pending,pending,/en/career/,301,partial,indexed extract
+https://enak.gr/lead-form/,el,Φόρμα Ενδιαφέροντος • ΕΝΑΚ,page,partial,review,pending,pending,/contact/,301,partial,indexed extract
 https://enak.gr/login/,el,Σύνδεση • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/oroi-xrisis/,el,Όροι Χρήσης E-Shop • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/photo-gallery/,el,Photo Gallery,page,link,review,pending,pending,,pending,review,homepage link
-https://enak.gr/pliromes/,el,Τρόποι Πληρωμής,page,link,review,pending,pending,,pending,review,homepage link
-https://enak.gr/politiki-paradosis/,el,Πολιτική Παράδοσης Προϊόντων • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/oroi-xrisis/,el,Όροι Χρήσης E-Shop • ΕΝΑΚ,page,partial,review,pending,pending,/policies/,301,partial,indexed extract
+https://enak.gr/photo-gallery/,el,Photo Gallery,page,link,review,pending,pending,/photos/,301,partial,homepage link
+https://enak.gr/pliromes/,el,Τρόποι Πληρωμής,page,link,review,pending,pending,/policies/,301,partial,homepage link
+https://enak.gr/politiki-paradosis/,el,Πολιτική Παράδοσης Προϊόντων • ΕΝΑΚ,page,partial,review,pending,pending,/policies/,301,partial,indexed extract
 https://enak.gr/pool-lifeguard/,el,Εκπαίδευση Ναυαγοσώστη Πισίνας | ΕΝΑΚ Καλλιθέα,page,partial,booking,media.csv,pending,/pool-lifeguard/,200,partial,indexed extract
-https://enak.gr/privacy-policy/?lang=en,en,Privacy Policy | ENAK,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/product-delivery-policy/?lang=en,en,Product Delivery Policy | ENAK e-shop,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/privacy-policy/?lang=en,en,Privacy Policy | ENAK,page,partial,review,pending,pending,/en/policies/,301,partial,indexed extract
+https://enak.gr/product-delivery-policy/?lang=en,en,Product Delivery Policy | ENAK e-shop,page,partial,review,pending,pending,/en/policies/,301,partial,indexed extract
 https://enak.gr/profile/,el,Προφίλ ΕΝΑΚ • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
 https://enak.gr/registration/,el,Online Εγγραφή Μαθητή | Ελληνική Ναυαγοσωστική Ακαδημία,page,partial,registration,pending,pending,/schedule/,301,partial,indexed extract
-https://enak.gr/required-documents-for-coast-lifeguard-training/?lang=en,en,Required Documents for Coast Lifeguard Training • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/required-documents-for-coast-lifeguard-training/?lang=en,en,Required Documents for Coast Lifeguard Training • ΕΝΑΚ,page,partial,review,pending,pending,/en/beach-documents/,301,partial,indexed extract
 https://enak.gr/sitemap_index.xml,el,Χάρτης Ιστοσελίδας Χάρτης Ιστοσελίδας,page,link,review,pending,pending,,pending,review,homepage link
 https://enak.gr/student-registration/?lang=en,en,Online Registration | Hellenic Lifeguard Academy,page,partial,registration,pending,pending,/en/schedule/,301,partial,indexed extract
-https://enak.gr/swim-learning/,el,Εκμάθηση Κολύμβησης • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/sxoles-navagosostikis/,el,Σχολές Ναυαγοσωστικής • ΕΝΑΚ Καλλιθέα,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/swim-learning/,el,Εκμάθηση Κολύμβησης • ΕΝΑΚ,page,partial,review,pending,pending,/swimming/,301,partial,indexed extract
+https://enak.gr/sxoles-navagosostikis/,el,Σχολές Ναυαγοσωστικής • ΕΝΑΚ Καλλιθέα,page,partial,review,pending,pending,/courses/,301,partial,indexed extract
 https://enak.gr/video-gallery/,el,Video Gallery,page,link,video,media.csv,pending,/gallery/,301,partial,homepage link
 https://enak.gr/worldwide-education/,el,Παγκόσμια Ναυαγοσωστική • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
 https://enak.gr/wp-content/uploads/2022/02/ΠΔ-71-2020.pdf,el,Π.Δ. 71/2020 Νόμος Ακτής,PDF,link,review,pending,pending,,pending,review,homepage link
@@ -53,18 +53,18 @@ https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO14001_2015_CertInspect.pdf,el
 https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO22301_2019_AxiaCert_GR.pdf,el,ENAK,PDF,link,review,pending,pending,,pending,review,homepage link
 https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO45001_2018_CertInspect.pdf,el,ENAK,PDF,link,review,pending,pending,,pending,review,homepage link
 https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO9001_2015_CertInspect.pdf,el,ENAK,PDF,link,review,pending,pending,,pending,review,homepage link
-https://enak.gr/zitao-ergasia-navagosostis-aktis/,el,Ναυαγοσώστης Ακτής,page,link,review,pending,pending,,pending,review,homepage link
-https://enak.gr/zitao-ergasia-navagosostis-pisinas/,el,Ναυαγοσώστης Πισίνας – Ζητάω εργασία • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/αίτηση-πρόσληψης/,el,Αίτηση Πρόσληψης • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/απαιτούμενα-δικαιολογητικά-ακτής-2/,el,Απαιτούμενα Δικαιολογητικά Ακτής • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/απαιτούμενα-δικαιολογητικά-ακτής/,el,Απαιτούμενα Δικαιολογητικά Ακτής • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/απαιτούμενα-δικαιολογητικά-πισίνας/,el,Απαιτούμενα Δικαιολογητικά Πισίνας • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/zitao-ergasia-navagosostis-aktis/,el,Ναυαγοσώστης Ακτής,page,link,review,pending,pending,/career/,301,partial,homepage link
+https://enak.gr/zitao-ergasia-navagosostis-pisinas/,el,Ναυαγοσώστης Πισίνας – Ζητάω εργασία • ΕΝΑΚ,page,partial,review,pending,pending,/career/,301,partial,indexed extract
+https://enak.gr/αίτηση-πρόσληψης/,el,Αίτηση Πρόσληψης • ΕΝΑΚ,page,partial,review,pending,pending,/career/,301,partial,indexed extract
+https://enak.gr/απαιτούμενα-δικαιολογητικά-ακτής-2/,el,Απαιτούμενα Δικαιολογητικά Ακτής • ΕΝΑΚ,page,partial,review,pending,pending,/beach-documents/,301,partial,indexed extract
+https://enak.gr/απαιτούμενα-δικαιολογητικά-ακτής/,el,Απαιτούμενα Δικαιολογητικά Ακτής • ΕΝΑΚ,page,partial,review,pending,pending,/beach-documents/,301,partial,indexed extract
+https://enak.gr/απαιτούμενα-δικαιολογητικά-πισίνας/,el,Απαιτούμενα Δικαιολογητικά Πισίνας • ΕΝΑΚ,page,partial,review,pending,pending,/pool-documents/,301,partial,indexed extract
 https://enak.gr/επικοινωνία/,el,Επικοινωνία • ΕΝΑΚ,page,partial,contact,pending,pending,/contact/,301,partial,indexed extract
-https://enak.gr/ευκαιρίες-καριέρας/,el,Ζητάω Εργασία • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/ευκαιρίες-καριέρας/,el,Ζητάω Εργασία • ΕΝΑΚ,page,partial,review,pending,pending,/career/,301,partial,indexed extract
 https://enak.gr/σχολή-ναυαγοσωστικής/,el,Σχολή Ναυαγοσωστικής Αθήνα – Ακτής & Πισίνας | ΕΝΑΚ Καλλιθέα,page,partial,review,pending,pending,/courses/,301,partial,indexed extract
-https://enak.gr/τεστ-ακτής/,el,Τεστ Ακτής • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/τεστ-πισίνας/,el,Τεστ εξάσκησης ναυαγοσώστη πισίνας | ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
-https://enak.gr/τεστ-χειρισμού-ταχυπλόου-σκάφους/,el,Τεστ Χειρισμού Ταχυπλόου Σκάφους • ΕΝΑΚ,page,partial,review,pending,pending,,pending,review,indexed extract
+https://enak.gr/τεστ-ακτής/,el,Τεστ Ακτής • ΕΝΑΚ,page,partial,review,pending,pending,/exams/,301,partial,indexed extract
+https://enak.gr/τεστ-πισίνας/,el,Τεστ εξάσκησης ναυαγοσώστη πισίνας | ΕΝΑΚ,page,partial,review,pending,pending,/exams/,301,partial,indexed extract
+https://enak.gr/τεστ-χειρισμού-ταχυπλόου-σκάφους/,el,Τεστ Χειρισμού Ταχυπλόου Σκάφους • ΕΝΑΚ,page,partial,review,pending,pending,/exams/,301,partial,indexed extract
 https://lifeguards.hcg.gr/,el,Εξετάσεις Λιμεναρχείου,external,partial,review,media.csv,Σχολές Ναυαγοσωστικής Αθήνα | ΕΝΑΚ Καλλιθέα – Ακτής & Πισίνας,https://lifeguards.hcg.gr/,external,review,homepage link
 https://shop.enak.gr/,el,eShop,external,partial,review,media.csv,Σχολές Ναυαγοσωστικής Αθήνα | ΕΝΑΚ Καλλιθέα – Ακτής & Πισίνας,https://shop.enak.gr/,external,review,homepage link
 https://shop.enak.gr/wp-content/themes/enak-shop-iluma/assets/pdf/catalogue26.pdf,el,Προϊόντα Ναυαγοσώστη Πισίνας,external,link,review,pending,pending,https://shop.enak.gr/wp-content/themes/enak-shop-iluma/assets/pdf/catalogue26.pdf,external,review,homepage link

@@ -24,7 +24,7 @@ assert b'Google Sans' in get('/site.css')
 assert b'document' in get('/site.js')
 assert get('/fonts/google-sans-greek-wght-normal.woff2').startswith(b'wOF2')
 routes=re.findall(r'<loc>https://enak.gr([^<]+)</loc>',get('/sitemap.xml').decode())
-assert len(routes)>=34 and len(routes)==len(set(routes))
+assert len(routes)>=56 and len(routes)==len(set(routes))
 for path in routes:
     html=get(path).decode()
     assert '<h1>' in html and '<main id="main">' in html and 'ENAK · 500' not in html,path
