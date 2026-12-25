@@ -1,0 +1,189 @@
+// Run from the checkout with jsdom 26 available. No network or external scripts.
+const { JSDOM, VirtualConsole } = require('jsdom'),
+  assert = require('node:assert/strict'),
+  fs = require('fs'),
+  path = require('path');
+const errors = [],
+  vc = new VirtualConsole();
+vc.on('jsdomError', (e) => {
+  errors.push(e.message);
+  console.error(String(e.message).slice(0, 200), e.detail?.stack?.slice(0, 500));
+});
+const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
+const { window: w } = new JSDOM(html, {
+  url: 'https://demo.invalid/',
+  virtualConsole: vc,
+  runScripts: 'dangerously',
+  beforeParse(w) {
+    w.matchMedia = () => ({ matches: true });
+    w.scrollTo = () => {};
+    w.Element.prototype.getAnimations = () => [];
+    w.HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
+    w.HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+    };
+  },
+});
+const doc = w.document,
+  $ = (s) => doc.querySelector(s),
+  all = (s) => [...doc.querySelectorAll(s)],
+  run = (s) => w.eval(s);
+const click = (s) => {
+    assert($(s), 'missing ' + s);
+    $(s).click();
+  },
+  action = (a) => click('[data-act="' + a + '"]');
+const submit = () => click('dialog form button:not([type])');
+function change(sel, value) {
+  const input = $(sel);
+  assert(input, sel);
+  input.value = value;
+  for (const name of ['input', 'change']) input.dispatchEvent(new w.Event(name, { bubbles: true }));
+}
+const go = (route = '') => {
+  w.history.replaceState(null, '', '#/' + route);
+  w.render();
+};
+async function test() {
+  assert.equal($('h1').textContent, 'Γίνεναυαγοσώστης.');
+  assert.equal(run('stories.length'), 46);
+  assert.equal(run('new Set(filmIds).size'), 40);
+  assert.equal(run('filmNames.length'), 41);
+  const ids = run(
+    'Object.keys(labels).filter(x=>!["error","shop"].includes(x)).concat(stories.map((_,i)=>"post/"+i))',
+  );
+  ids.push(...['hotels', 'municipal', 'coverage', 'business', 'services'].map((s) => 'quote/' + s));
+  const links = new Set();
+  for (const lang of ['', 'en/'])
+    for (const id of ids) {
+      go(lang + id);
+      assert($('main h1'), id);
+      assert(!/404|undefined|\[object Object\]/.test($('main').textContent), lang + id);
+      for (const a of all('a[href^="#/"]')) links.add(a.hash.replace(/^#\/(en\/)?/, ''));
+      assert.equal(new Set(all('[id]').map((x) => x.id)).size, all('[id]').length);
+    }
+  for (const ref of links) assert(!ref || ids.includes(ref), ref);
+  console.log('Routes', ids.length * 2, 'destinations', links.size);
+  for (const [old, id] of Object.entries(run('legacy'))) {
+    go(old + '/');
+    assert.equal(run('page+(part?"/"+part:"")'), id, old);
+  }
+  go('student-registration/?lang=en');
+  assert.equal(doc.documentElement.lang, 'en');
+  assert.equal(run('page'), 'registration');
+  assert.equal(run('money(34000)'), '€340');
+  assert.equal(run('money(790)'), '€7.90');
+  console.log('Legacy aliases', run('Object.keys(legacy).length'));
+  go();
+  action('mega:schools');
+  assert.equal(all('.fly img').length, 5);
+  action('menu');
+  action('close');
+  action('pick:pool');
+  assert($('#picked').textContent.includes('410'));
+  go('team');
+  assert.equal(all('.person').length, 12);
+  action('person:5');
+  action('close');
+  go('gallery');
+  assert.equal(all('.photos img').length, 84);
+  action('filter:1');
+  assert.equal(all('.photos img').length, 10);
+  action('photo:0');
+  action('photo:1');
+  action('close');
+  go('videos');
+  assert.equal(all('.story').length, 41);
+  action('film:18');
+  assert(!$('iframe'));
+  action('stream:18');
+  assert($('iframe').src.includes('GXgtQBJr2hg'));
+  action('close');
+  go('news');
+  assert.equal(all('.story').length, 46);
+  change('#query', 'πισινα');
+  assert(all('.story').length > 0);
+  go('pool');
+  click('.fixedbuy button');
+  change('[data-change="discount:0"]', 'student');
+  assert.equal(run('total()'), 30200);
+  submit();
+  submit();
+  assert.equal(run('step'), 1);
+  action('example');
+  submit();
+  assert.equal(run('step'), 2);
+  action('example');
+  change('[name=invoice]', 'yes');
+  assert($('[name=company]'));
+  change('[name=invoice]', 'no');
+  change('[name=level]', 'sports');
+  assert($('[name=sport]').required);
+  change('[name=sport]', 'test');
+  click('[name=fit]');
+  click('[name=terms]');
+  submit();
+  assert.equal(run('step'), 3);
+  action('step:2');
+  assert($('[name=fit]').checked);
+  submit();
+  click('[name=confirm]');
+  submit();
+  action('fail');
+  action('retry');
+  action('cancel');
+  action('retry');
+  action('pay');
+  await new Promise((r) => setTimeout(r, 950));
+  assert.equal(run('receipt.amount'), 30200);
+  assert.equal(run('basket.length'), 0);
+  action('close');
+  go('profile');
+  action('forget');
+  assert.equal(run('receipt'), null);
+  for (const lang of ['', 'en/'])
+    for (const id of run('schoolIds')) {
+      go(lang + id);
+      for (const key of run('schools[page].options')) {
+        change('#offer', key);
+        change('#slot', '2');
+        click('.fixedbuy button');
+        assert.equal(run('basket[0].k'), key);
+        assert.equal(run('basket[0].n'), 2);
+        assert.equal(run('total()'), run('price(selectedOffer)'));
+        action('remove:0');
+        action('close');
+      }
+    }
+  go('en/aid');
+  change('#offer', 'double');
+  click('.fixedbuy button');
+  assert.equal(run('total()'), 14000);
+  action('close');
+  go('beach');
+  click('.fixedbuy button');
+  assert.equal(run('total()'), 48000);
+  change('[data-change="k:1"]', 'full');
+  assert(run('clashes()'));
+  assert($('dialog form button:not([type])').disabled);
+  go('books');
+  action('bookLang:both');
+  action('book:0');
+  assert.equal(run('quickOrder.amount'), 1027);
+  action('close');
+  go('search');
+  change('#query', 'ναυαγοσωστης');
+  assert($('.linkrows a'));
+  assert.equal(w.localStorage.length, 0);
+  assert.equal(w.sessionStorage.length, 0);
+  assert.deepEqual(errors, []);
+  console.log('PASS metadata, links, forms, payment states, all packages, controls');
+}
+test()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => w.close());

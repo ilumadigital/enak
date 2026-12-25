@@ -1,0 +1,20 @@
+// Build the same static entry for both supported document roots. Node is only needed for development.
+import { readFileSync as read, writeFileSync as write, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const source = (file) => read(join(root, 'src', file), 'utf8');
+const fonts = source('fonts.css').replaceAll(
+  /url\(\/fonts\/([^)]+)\)/g,
+  (_, name) => 'url(data:font/woff2;base64,' + read(join(root, 'src', 'fonts', name)).toString('base64') + ')',
+);
+const js = ['tube', 'media', 'catalog', 'news', 'common', 'schools', 'pages', 'checkout', 'main']
+  .map((key) => (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
+  .join('\n');
+const html = source('shell.html')
+  .replace('/*STYLES*/', () => fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('style.css'))
+  .replace('/*MODULES*/', () => js);
+
+mkdirSync(join(root, 'public'), { recursive: true });
+for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
