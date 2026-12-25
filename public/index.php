@@ -12,9 +12,24 @@ set_exception_handler(function(Throwable $e){
     error_log('Preview failure '.get_class($e).' '.basename($e->getFile()).' '.$e->getLine());
     echo 'ENAK · 500';
 });
+require_once dirname(__DIR__).'/app/iluma.php';
+ilumaMode();
+if(isIluma()){
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' https://enak.gr; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'");
+}
 require dirname(__DIR__).'/app/core.php';
 $path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
 if(!is_string($path)||!str_starts_with($path,'/')){http_response_code(400);exit;}
+if($path==='/ilumadmin' || $path==='/en'){
+    header('Location: '.$path.'/'.(empty($_SERVER['QUERY_STRING'])?'':'?'.$_SERVER['QUERY_STRING']),true,308);exit;
+}
+if(isIluma()){
+    if(str_starts_with($path,'/payment/')){http_response_code(404);exit;}
+    if(!in_array($_SERVER['REQUEST_METHOD'],['GET','HEAD'],true) &&
+        (isCatalogueOnly() || $path!=='/ilumadmin/' || $_SERVER['REQUEST_METHOD']!=='POST')){
+        http_response_code(405);header('Allow: GET, HEAD');exit;
+    }
+}
 if($path==='/payment/notify/'){
     require ROOT.'/app/commerce.php';
     require ROOT.'/app/notification.php';
@@ -23,19 +38,22 @@ if(PHP_SAPI==='cli-server' && preg_match('~^/(?:[a-z.-]+\.(?:css|js|svg)|fonts/[
 if($path==='/sample.txt'){header('Content-Type: text/plain');header('Content-Disposition: attachment; filename=sample.txt');readfile(__DIR__.'/sample.txt');exit;}
 if($path==='/robots.txt'){header('Content-Type: text/plain');exit("User-agent: *\nDisallow: /\n");}
 if(preg_match('~^/media/([a-z0-9_-]+\.(?:jpg|webp|png|mp4))$~iD',$path,$m)){
+    if(isCatalogueOnly()){http_response_code(404);exit;}
     $file=STORE.$path;
     if(!is_file($file)){http_response_code(404);exit;}
     header('Content-Type: '.(new finfo(FILEINFO_MIME_TYPE))->file($file));
     readfile($file);exit;
 }
-session_save_path(STORE);
-session_name('ENAK_'.strtoupper(getenv('ENAK_ENV')));
-ini_set('session.use_strict_mode','1');
-session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>isset($_SERVER['HTTPS'])]);
-session_start();
-if(($_SESSION['last']??0)<time()-1800)$_SESSION=[];
-$_SESSION['last']=time();
-$_SESSION['csrf']??=token();
+if(!isCatalogueOnly()){
+    session_save_path(STORE);
+    session_name('ENAK_'.strtoupper(getenv('ENAK_ENV')));
+    ini_set('session.use_strict_mode','1');
+    session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>isset($_SERVER['HTTPS'])]);
+    session_start();
+    if(($_SESSION['last']??0)<time()-1800)$_SESSION=[];
+    $_SESSION['last']=time();
+    $_SESSION['csrf']??=token();
+}else $_SESSION=[];
 $lang=str_starts_with($path,'/en/')?'en':'el';
 $slug=trim(substr($path,$lang==='en'?4:1),'/');
 require ROOT.'/app/content.php';
@@ -45,6 +63,8 @@ require ROOT.'/app/documents.php';
 require ROOT.'/app/entitlements.php';
 require ROOT.'/app/archive.php';
 $admin=$slug==='ilumadmin';
+if($admin && $lang==='en'){header('Location: /ilumadmin/',true,308);exit;}
+if(isIluma() && in_array($slug,['checkout','order','review','offer'],true))jump(url('schedule'));
 $archive=($slug==='stories' || $slug==='search' || str_starts_with($slug,'stories/'))?archivePages($lang):[];
 $pages+=$archive;
 if($admin && allowed('content')){
@@ -53,7 +73,7 @@ if($admin && allowed('content')){
 if(isset($_GET['preview']) && allowed('content') && str_starts_with($slug,'stories/')){
     $pages+=archivePages($lang,true);
 }
-if(!isset($pages[$slug]) && $_SERVER['REQUEST_METHOD']==='GET'){
+if(!isCatalogueOnly() && !isset($pages[$slug]) && $_SERVER['REQUEST_METHOD']==='GET'){
     $old=archivedTarget(rawurldecode($path),($_GET['lang']??'')==='en'?'en':$lang);
     if($old && $old!==$path){header('Location: '.$old,true,301);exit;}
 }
@@ -87,7 +107,8 @@ try{
     }
     $copy=isset($pages[$slug])?pageData($slug?:'home',$lang,allowed('content')?(int)($_GET['preview']??0):null):[];
     $title=($copy['title']??'')?:($pages[$slug]??$special[$slug]??'404');
-    if($admin)require ROOT.'/app/admin.php';
+    if($admin && isCatalogueOnly())require ROOT.'/app/pending.php';
+    elseif($admin)require ROOT.'/app/admin.php';
     elseif(isset($special[$slug]))require ROOT.'/app/checkout.php';
     else require ROOT.'/app/site.php';
 } catch(DomainException $e){

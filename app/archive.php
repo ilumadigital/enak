@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 function archivePages(string $lang, bool $drafts=false): array
 {
+    if(isCatalogueOnly())return [];
     $version=$drafts?'p.revision':'p.published';
     $rows=sql("SELECT a.slug, JSON_UNQUOTE(JSON_EXTRACT(v.body,'$.title')) AS title FROM archive_entries a
         JOIN pages p ON p.slug=a.slug AND p.locale=a.locale

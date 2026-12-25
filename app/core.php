@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 date_default_timezone_set('Europe/Athens');
 const ROOT = __DIR__.'/..';
+require_once __DIR__.'/iluma.php';
+if(isCatalogueOnly())return;
 require_once __DIR__.'/environment.php';
 if (!preg_match('/^[a-f0-9]{64}$/D',(string)getenv('ENAK_KEY'))) throw new LogicException('ENAK_KEY');
 define('STORE',realpath((string)getenv('ENAK_STORAGE')));

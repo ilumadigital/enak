@@ -14,7 +14,11 @@ function unavailable(): never
 function guardRuntime(): void
 {
     $env=getenv('ENAK_ENV');
-    if(PHP_VERSION_ID<80300 || !in_array($env,['local','staging'],true))unavailable();
+    if(PHP_VERSION_ID<80300 || !in_array($env,['local','staging','iluma'],true))unavailable();
+    if($env==='iluma'){
+        if((PHP_SAPI!=='cli' && !isIluma()) || getenv('ENAK_PAYMENTS'))unavailable();
+        return;
+    }
     if(PHP_SAPI==='cli')return;
     if($env==='local'){
         if(PHP_SAPI!=='cli-server'||!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true))unavailable();

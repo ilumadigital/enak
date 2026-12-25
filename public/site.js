@@ -77,3 +77,20 @@ if(movie && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
   new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;control();}).observe(movie.parentElement);
   document.addEventListener('visibilitychange',control);
 }
+
+// The catalogue can run before the private media import has taken place.
+function recoverImage(image) {
+  if (image.closest('.brand')) {
+    const name = document.createElement('strong');
+    name.textContent = 'ENAK';
+    image.replaceWith(name);
+  } else if (image.closest('.people')) {
+    image.remove();
+  } else if (!image.src.endsWith('/rescue.svg')) {
+    image.src = '/rescue.svg';
+  }
+}
+for (const image of document.images) {
+  image.addEventListener('error', () => recoverImage(image));
+  if (image.complete && !image.naturalWidth) recoverImage(image);
+}
