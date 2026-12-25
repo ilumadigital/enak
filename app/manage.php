@@ -55,6 +55,11 @@ function manage(string $action): void {
                 $data=pageData($id,$locale,(int)getText('old'));check((bool)$data);
             }else{
                 $data=['title'=>getText('title',240,false),'summary'=>getText('summary',3500,false),'alt'=>getText('alt',240,false),'video'=>getText('video',11,false)];
+                $loop=getText('loop',80,false);
+                if($loop){
+                    check(preg_match('/^[a-zA-Z0-9_-]+\.mp4$/D',$loop)===1 && is_file(STORE.'/media/'.$loop));
+                    $data['loop']=$loop;
+                }
                 check(!$data['video'] || preg_match('/^[a-zA-Z0-9_-]{11}$/D',$data['video'])===1);
                 foreach(['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5'] as $name){
                     $asset=getText($name,80,false);
@@ -72,12 +77,13 @@ function manage(string $action): void {
     case 'offer':
         need('requests');
         issueOffer(getText('id'),getText('detail',1500),(int)getText('cents'),(int)strtotime(getText('expires')));return;
+    case 'read-sample':downloadSample(getText('id'));
     case 'approve':
         need('students');
         $ref=getText('ref');
         tx(function()use($ref){
             $p=row("SELECT * FROM purchases WHERE ref=? AND state='paid' FOR UPDATE",[$ref]);
-            check($p && sql("UPDATE students SET dossier='approved' WHERE ref=? AND dossier='pending'",[$ref])->rowCount()===1);
+            check($p && row('SELECT id FROM documents WHERE ref=?',[$ref]) && sql("UPDATE students SET dossier='approved' WHERE ref=? AND dossier='pending'",[$ref])->rowCount()===1);
             foreach(json_decode($p['snapshot'],true)['lines'] as $line){
                 $days=['beach'=>21,'pool'=>4,'aid'=>1][$line['course']];
                 sql('INSERT INTO grants_private VALUES(?,?,?,0)',[$ref,'course-'.$line['course'],strtotime('+'.$days.' days',max(time(),strtotime($line['starts'])))]);

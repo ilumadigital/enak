@@ -47,7 +47,9 @@ $cart=json_decode($p['snapshot'],true); ?>
 <?php foreach($cart['lines'] as $l)echo '<p>'.$programs[$l['course']][0].' · '.when($l['starts']).'</p>';
 if($students):
 audit('record-read',$p['ref']);$person=json_decode(unseal($p['customer']),true);echo h($person['name'].' · '.$person['email']);
-if($p['dossier']==='pending'){form('approve');hidden('ref',$p['ref']);submit('Έγκριση δοκιμαστικού φακέλου');};
+$doc=row('SELECT id FROM documents WHERE ref=?',[$p['ref']]);
+if($doc){form('read-sample');hidden('id',$doc['id']);submit('Λήψη δείγματος');}
+if($doc && $p['dossier']==='pending'){form('approve');hidden('ref',$p['ref']);submit('Έγκριση δοκιμαστικού φακέλου');};
 else: ?>
 <p><?=money($p['cents'])?> · <?=h($p['txn']??'—')?> · <?=h($cart['book']??$cart['offer']??'')?></p>
 <?php if(in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
@@ -84,7 +86,10 @@ foreach($id==='team'?['photo','portrait0','portrait1','portrait2','portrait3','p
     echo '</select></label>';
 }
 field('alt','Εναλλακτικό κείμενο',$v['alt']??'','text',false);
-if($id==='home')field('video','YouTube ID',$v['video']??'','text',false); ?>
+if($id==='home'){
+    field('video','YouTube ID',$v['video']??'','text',false);
+    field('loop','Εγκεκριμένο αρχείο MP4 στο media',$v['loop']??'','text',false);
+} ?>
 <button class="btn" name="mode" value="draft">Προσχέδιο</button><button class="btn" name="mode" value="publish">Δημοσίευση</button>
 <?php if($rev){field('old','Αριθμός έκδοσης',$rev,'number');echo '<button name="mode" value="restore">Επαναφορά σε προσχέδιο</button>';} ?>
 </form>

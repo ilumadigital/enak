@@ -63,6 +63,9 @@ with sync_playwright() as pw:
     for w in [320,390,768,1440,1920]:
         p.set_viewport_size({'width':w,'height':844})
         snap('payment')
+    p.set_input_files('[name=sample]','public/sample.txt')
+    p.click('form .btn')
+    assert 'Παραλαβή δείγματος' in p.inner_text('main')
     buy(p,'pool-lifeguard','302 €','/en')
     buy(p,'first-aid','140 €')
     assert b.new_page().goto(student).status==403
@@ -76,7 +79,7 @@ with sync_playwright() as pw:
         snap('admin')
     p.goto(base+'/ilumadmin/?tab=students')
     assert p.locator('article').count()==3
-    p.locator('article button').first.click()
+    p.get_by_text('Έγκριση δοκιμαστικού φακέλου').first.click()
     assert 'approved' in p.inner_text('main')
     p.goto(base+'/ilumadmin/?tab=schedule&q=beach')
     p.locator('article summary').first.click()

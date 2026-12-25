@@ -78,6 +78,13 @@ form('simulate');hidden('ref',$ref); ?>
 if($cart['lines']): $student=row('SELECT dossier FROM students WHERE ref=?',[$ref]); ?>
 <p><?=t('Η θέση σου έχει κλείσει. Η γραμματεία ελέγχει χωριστά τον φάκελό σου. Η επιβεβαίωση δεν είναι φορολογικό παραστατικό ή τίτλος σπουδών.','Your place is booked. The office reviews your documents separately. This confirmation is neither a tax receipt nor a qualification.')?></p>
 <p><?=t('Φάκελος','File')?> · <?=$student['dossier']==='approved'?t('Εγκεκριμένος','Approved'):t('Σε αναμονή','Pending')?></p>
+<?php if($student['dossier']==='pending' && !row('SELECT id FROM documents WHERE ref=?',[$ref])): ?>
+<a href="/sample.txt" class="line" download><?=t('Λήψη δοκιμαστικού εγγράφου','Download sample document')?></a>
+<?php form('sample');hidden('ref',$ref); ?>
+<label><?=t('Ανεβάστε μόνο το δείγμα, χωρίς προσωπικά στοιχεία.','Upload the sample only. No personal data.')?><input name="sample" type="file" accept=".txt" required></label>
+<?php submit(t('Προσθήκη στον φάκελο','Add to file'));else: ?>
+<p><?=t('Παραλαβή δείγματος','Sample received')?></p>
+<?php endif ?>
 <?=linkTo('contact',t('Οδηγίες και χάρτης','Directions and map'),'line').linkTo('e-class','eClass','line')?>
 <a href="?ref=<?=h($ref)?>&amp;calendar=1" class="line"><?=t('Προσθήκη στο ημερολόγιο','Add to calendar')?></a>
 <?php if(isset($_GET['calendar'])){

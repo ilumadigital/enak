@@ -10,6 +10,7 @@ $poster=($copy['photo']??'')?:($programs[$key][2]??'a-89.jpg');
 $film=($copy['video']??'')?:'hVqfCD4jgxM';
 if($slug===''): ?>
 <div class="hero"><img class="poster" fetchpriority="high" src="<?=media($poster)?>" alt="">
+<?php if(!empty($copy['loop'])): ?><video muted playsinline loop preload="none" aria-hidden="true" data-loop="<?=media($copy['loop'])?>"></video><button class="pause" hidden><?=t('Παύση','Pause')?></button><?php endif ?>
 <div class="heroText"><div class="eyebrow"><em></em><?=h($title)?></div>
 <h1><?=h(($copy['summary']??'')?:t('Γίνε ναυαγοσώστης.','Become a lifeguard.'))?></h1>
 <div class="actions"><a class="btn" href="#dates"><?=t('Δες τα τμήματα','View dates')?> <span>↓</span></a>
@@ -50,6 +51,7 @@ $p=$programs[$c['course']];$seats=available($c);$count++; ?>
 </section>
 <?php endif ?>
 <?php if($key): ?>
+<?php if($key==='aid'): ?><section id="workplace-first-aid"><?=linkTo('business',t('Πρώτες Βοήθειες για την ομάδα σου','First Aid for your team'),'line')?></section><?php endif ?>
 <section class="split"><div><h2><?=t('Πρακτική και εξετάσεις','Training and exams')?></h2><p><?=h($programs[$key][5])?></p><p><?=h($programs[$key][6])?></p></div>
 <div><h3><?=t('Πριν ξεκινήσεις','Before you start')?></h3><p><?=t('Επιβεβαίωσε τα απαιτούμενα δικαιολογητικά με τη γραμματεία πριν από το πρώτο μάθημα.','Confirm the documents you need with the office before the first lesson.')?></p>
 <?=linkTo('team',t('Γνώρισε την ομάδα','Meet the team'),'line')?><?=linkTo('contact',t('Γραμματεία','Office'),'line')?>

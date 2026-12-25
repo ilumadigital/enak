@@ -58,3 +58,22 @@ if(tube && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mot
   });
   loader.observe(tube);
 }
+const movie=document.querySelector('[data-loop]');
+if(movie && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData){
+  const button=document.querySelector('.pause');
+  let onscreen=false, paused=false;
+  const control=()=>{
+    if(onscreen && !paused && !document.hidden){
+      if(!movie.src) movie.src=movie.dataset.loop;
+      movie.play().catch(()=>{movie.hidden=true; button.hidden=true;});
+    }else movie.pause();
+  };
+  movie.onplaying=()=>{button.hidden=false;movie.hidden=false;};
+  button.onclick=()=>{
+    paused=!paused;
+    button.textContent=document.documentElement.lang==='el'?(paused?'Συνέχεια':'Παύση'):(paused?'Resume':'Pause');
+    control();
+  };
+  new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;control();}).observe(movie.parentElement);
+  document.addEventListener('visibilitychange',control);
+}

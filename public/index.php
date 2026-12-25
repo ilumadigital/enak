@@ -15,6 +15,7 @@ set_exception_handler(function(Throwable $e){
 require dirname(__DIR__).'/app/core.php';
 $path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
 if(PHP_SAPI==='cli-server' && preg_match('~^/(?:[a-z.-]+\.(?:css|js|svg)|fonts/[a-z.-]+\.woff2)$~D',$path) && is_file(__DIR__.$path))return false;
+if($path==='/sample.txt'){header('Content-Type: text/plain');header('Content-Disposition: attachment; filename=sample.txt');readfile(__DIR__.'/sample.txt');exit;}
 if($path==='/robots.txt'){header('Content-Type: text/plain');exit("User-agent: *\nDisallow: /\n");}
 if(preg_match('~^/media/([a-z0-9_-]+\.(?:jpg|webp|png|mp4))$~iD',$path,$m)){
     $file=STORE.$path;
@@ -34,6 +35,7 @@ $slug=trim(substr($path,$lang==='en'?4:1),'/');
 require ROOT.'/app/content.php';
 require ROOT.'/app/commerce.php';
 require ROOT.'/app/actions.php';
+require ROOT.'/app/documents.php';
 $admin=$slug==='ilumadmin';
 if($path==='/sitemap.xml'){
     header('Content-Type: application/xml');

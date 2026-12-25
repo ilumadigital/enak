@@ -58,3 +58,4 @@ form{display:grid;gap:18px;max-width:720px;margin-block:20px}form .btn{justify-s
 @media(max-width:620px){.poster{object-position:91% 40%}.hero h1{font-size:11.4vw}}
 .gear{display:grid;grid-template-columns:2fr 3fr;gap:4vw;align-items:center}.gear figure{margin:0;position:relative}.gear canvas,.gear svg{width:100%;display:block;aspect-ratio:2;height:auto}.gear canvas{position:absolute;inset:0}.painted+svg{visibility:hidden}
 @media(max-width:800px){.gear{display:block}}
+img[src$="/pool.jpg"]{filter:saturate(.22)}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.pause{position:absolute;right:var(--g);top:120px;padding:12px;background:var(--ink);color:white}

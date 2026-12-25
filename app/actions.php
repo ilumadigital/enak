@@ -10,6 +10,8 @@ function handle(string $action):never{
         jump('/ilumadmin/?'.http_build_query(array_intersect_key($_GET,array_flip(['tab','q','p','page','locale']))));
     }
     switch($action){
+    case 'sample':
+        $ref=getText('ref');submitSample($ref);jump(url('order').'?ref='.$ref);
     case 'request':
         $kind=getText('kind');
         check(in_array($kind,['waitlist','business','career','feedback','contact'],true));
