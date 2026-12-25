@@ -125,6 +125,7 @@ function startSession(): void {
     ini_set('session.use_only_cookies','1');
     ini_set('session.use_trans_sid','0');
     ini_set('session.gc_maxlifetime','1800');
+    ini_set('session.save_handler','files');
     session_name('__Host-ENAKadmin');
     session_save_path($dir);
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','domain'=>'','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);

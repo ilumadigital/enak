@@ -1,7 +1,9 @@
-# Static entry point. Keep previous private directories inaccessible on shared hosting.
+# Public front end and allowlisted staff entry points.
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^\.well-known/ - [L]
+RewriteRule ^ilumadmin/?$ ilumadmin/index.php [L]
+RewriteRule ^ilumadmin/(?:index\.php|app\.css|app\.js)$ - [L]
 RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
 RewriteRule ^(?:index\.html|app\.webmanifest)$ - [L]
 RewriteRule ^ - [F]

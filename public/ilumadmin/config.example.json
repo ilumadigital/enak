@@ -1,0 +1,8 @@
+{
+    "safe_mode": true,
+    "db_host": "localhost",
+    "db_port": 3306,
+    "db_name": "",
+    "db_user": "",
+    "db_password": ""
+}
