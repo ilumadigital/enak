@@ -16,6 +16,8 @@ const js = [
   'media',
   'catalog',
   'news',
+  'content',
+  'formatter',
   'common',
   'schools',
   'pages',
@@ -25,7 +27,7 @@ const js = [
   'student',
   'main',
 ]
-  .map((key) => (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
+  .map((key) => key === 'formatter' ? read(join(root,'editor.js'),'utf8').split('function enableEditor(')[0] : (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
   .join('\n');
 const html = source('shell.html')
   .replace(
@@ -47,12 +49,16 @@ mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
 // Build two independently installable applications. No private folders or Composer output.
 write(join(root, 'public', '.htaccess'), read(join(root, '.htaccess')));
+for (const path of ['content.php','editor.js']) write(join(root,'public',path),read(join(root,path)));
 const base = fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('admin.css');
 const adminFiles = [
   'config.example.json',
   'composer.json',
   'composer.lock',
   'actions.php',
+  'editor.php',
+  'content.php',
+  'import.php',
   'core.php',
   'views.php',
   'console.php',

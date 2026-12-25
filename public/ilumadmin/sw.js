@@ -2,7 +2,7 @@
 // Deliberately cache only public visual assets. No navigations, account data or POST requests.
 const root = self.registration.scope;
 const prefix = 'enak-' + new URL(root).pathname;
-const version = prefix + '00e7f71c4f501f99';
+const version = prefix + 'd1a2622b892c5b0e';
 const assets = ['app.css', 'app.js', 'icon-192.png', 'icon-512.png', 'app.webmanifest'].map(
   (path) => new URL(path, root).href,
 );

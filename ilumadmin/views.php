@@ -242,6 +242,7 @@ function auditView(PDO $db,int $offset): string {
 function renderAdmin(PDO $db,array $u,array $nav,string $page,array $modules,string $error): void {
     $offset=min(10000000,getId('from'));
     $panel=match($page) {
+        'articles','media'=>cmsPanel($db,$page,$offset,$error),
         'home'=>dashboard($db,$u,$nav),
         'leads'=>leadsView($db,$offset),
         'students'=>studentsView($db,$u,$nav,$offset),

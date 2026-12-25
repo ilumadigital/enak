@@ -6,11 +6,11 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://enak.gr data: blob: 'self'; media-src data:; manifest-src 'none'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://enak.gr data: blob: 'self'; media-src data:; manifest-src 'none'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#161616">
 <title>ΕΝΑΚ — Ελληνική Ναυαγοσωστική Ακαδημία</title>
-<link rel="icon" href="https://enak.gr/wp-content/uploads/2024/03/ENAK.png">
-<link rel="preload" as="image" href="https://enak.gr/wp-content/uploads/2021/12/a-89.jpg">
+<link rel="icon" href="data:,">
+
 <style>@font-face {
   font-family: 'Google Sans';
   font-style: normal;
@@ -3363,7 +3363,13 @@ html:has(#intro:not([hidden])) {
     top: 0;
   }
 }
-</style>
+
+.native-copy { min-width:0; overflow-wrap:anywhere; line-height:1.75; }
+.native-copy img { display:block; width:100%; height:auto; margin:1.6em 0; }
+.native-copy a { text-decoration:underline; text-underline-offset:.2em; }
+.native-copy h2,.native-copy h3 { margin:1.6em 0 .65em; font-size:clamp(1.35rem,2vw,2rem); line-height:1.2; letter-spacing:-.025em; }
+.native-copy li { margin:.6em 0; list-style:disc; }
+.native-copy ul { padding-left:1.4em; }</style>
 </head>
 <body>
 <div id="intro" hidden data-act="skip" role="button" tabindex="0"></div>
@@ -3388,7 +3394,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
 <header id="header"></header>
 <main id="content" tabindex="-1">
-<section class="hero"><img class="background" src="https://enak.gr/wp-content/uploads/2021/12/a-89.jpg" alt="">
+<section class="hero"><noscript><img class="background" src="https://enak.gr/wp-content/uploads/2021/12/a-89.jpg" alt=""></noscript>
 <div class="hero-copy"><div class="eyebrow">Ελληνική Ναυαγοσωστική Ακαδημία</div><h1>Γίνε<br>ναυαγοσώστης.</h1>
 <noscript><a href="https://enak.gr/" class="btn">ΕΝΑΚ</a></noscript></div></section>
 </main>
@@ -4194,9 +4200,10 @@ function newsGrid(ids) {
     '<div class="cards">' +
     join(ids, (i) => {
       const s = stories[i];
+      if (!s) return '';
       return link(
-        'post/' + i,
-        img(s.pic) + `<small>${L(s.cat)}　 /　${s.date}</small><h3>${tr(s.name)}</h3>`,
+        storyPath(s,i),
+        img(s.pic) + `<small>${L(s.cat)}　 /　${s.date}</small><h3>${esc(tr(s.name))}</h3>`,
         'story',
       );
     }) +
@@ -4364,7 +4371,7 @@ function mediaGrid() {
   }
   const ids = stories
     .map((_, i) => i)
-    .filter((i) => (filter === 'all' || filter === stories[i].cat) && matches(tr(stories[i].name)));
+    .filter((i) => (filter === 'all' || filter === stories[i].cat) && matches([tr(stories[i].name),stories[i].tags,stories[i].excerpt].join(' ')));
   return ids.length ? newsGrid(ids) : noResult();
 }
 function noResult() {
@@ -4430,6 +4437,113 @@ const archiveLeads =
     .split('\n')
     .map((s) => s.split('|'));
 
+// The static preview remains usable without the PHP installation.
+const cmsFiles = new Map(), cmsPaths = new Map(), cmsStories = new Map(), cmsIntros = new Map();
+const sampleStories = stories.slice();
+const fileUrl = id => '/content.php?media=' + Number(id);
+const localAsset = url => cmsPaths.get(url) || url;
+const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || fallback);
+const storyPath = (s,i) => 'post/' + (s.id ? 'wp-' + s.id : i);
+function selectStories() {
+  const list = [...cmsStories.values()].filter(s => s.lang === (en ? 'en' : 'el'));
+  stories.splice(0, stories.length, ...(cmsStories.size ? list : sampleStories));
+}
+function currentStory(key) {
+  const translated = s => {
+    if (!s || s.lang === (en ? 'en' : 'el')) return s;
+    return cmsStories.get(s.peer) || s;
+  };
+  if (key.startsWith('wp-')) return translated(cmsStories.get(Number(key.slice(3))));
+  if (!/^\d+$/.test(key)) return null;
+  if (!cmsStories.size) return sampleStories[Number(key)];
+  const url = sampleStories[Number(key)]?.url;
+  return translated([...cmsStories.values()].find(s => s.original === url));
+}
+function nativeArticle(s) {
+  const others = stories.map((item,i) => i).filter(i => stories[i].id !== s.id).slice(0,3);
+  return cover(L(s.cat),esc(s.name),s.pic,s.date) +
+    '<article class="wrap reading pad"><div class="native-copy" aria-live="polite">' +
+    t('Φόρτωση άρθρου…','Loading article…') + '</div>' + rowLinks([s.cat,'news']) + '</article>' +
+    (others.length ? '<section class="wrap pad">' + head(mark(),t('Διάβασε επίσης','More stories')) + newsGrid(others) + '</section>' : '');
+}
+async function loadBody(s,box) {
+  try {
+    const r = await fetch('/content.php?entry=' + s.id,{signal:AbortSignal.timeout(12000)});
+    if (!r.ok) throw Error();
+    const doc = await r.json();
+    if (!box.isConnected || Number(doc.id) !== s.id) return;
+    box.innerHTML = formatArticle(doc.body,(id,safe) => {
+      const m = cmsFiles.get(id);
+      if (!m) return '';
+      return m.mime.startsWith('image/') ? img(fileUrl(id),m.alt || m.title) :
+        '<a href="' + fileUrl(id) + '" download>' + safe(m.title) + '</a>';
+    });
+    const description = document.createElement('meta');
+    description.name = 'description'; description.content = doc.seo || s.excerpt;
+    description.dataset.article = 'true'; document.head.append(description);
+  } catch {
+    box.innerHTML = '<p>' + t('Το άρθρο δεν φορτώθηκε.','Unable to load this article.') + '</p>' +
+      link('post/wp-' + s.id,t('Δοκίμασε ξανά','Try again'),'line');
+  }
+}
+async function loadContent() {
+  try {
+    const response = await fetch('/content.php',{signal:AbortSignal.timeout(3000)});
+    if (!response.ok) return;
+    const data = await response.json();
+    for (const m of data.media) {
+      cmsFiles.set(Number(m.id),m);
+      for (const path of [m.path,m.alias]) if (path) cmsPaths.set(uploads + path,fileUrl(m.id));
+    }
+    for (const d of data.entries) {
+      if (d.kind === 'page') cmsIntros.set(d.lang + '/' + d.target,d.intro);
+      if (d.kind !== 'article' || !newsCategories.includes(d.target)) continue;
+      const coverId = Number(d.cover);
+      cmsStories.set(Number(d.id),{
+        id:Number(d.id), peer:Number(d.peer), lang:d.lang, name:d.title, cat:d.target, date:d.posted.split('-').reverse().join('/'),
+        pic:cmsFiles.has(coverId) ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
+      });
+    }
+    const favicon = document.querySelector('link[rel=icon]');
+    if (favicon) favicon.href = localAsset(logo);
+  } catch { /* Use the original build if the CMS is unavailable. */ }
+}
+
+'use strict';
+// The same restricted formatter is used by the staff preview and the public article.
+function formatArticle(text, media) {
+  const safe = (value) => String(value).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function inline(line) {
+    const tokens = /\{\{media:([1-9]\d{0,9})\}\}|\[([^\]\n]{1,600})\]\(((?:https?:\/\/|#\/|tel:|mailto:)[^\s()<>]{1,2000})\)|\*\*([^*\n]{1,2000})\*\*|\*([^*\n]{1,2000})\*/gi;
+    let result = '', offset = 0;
+    for (const match of line.matchAll(tokens)) {
+      result += safe(line.slice(offset, match.index));
+      const [raw, id, label, url, bold, italic] = match;
+      if (id) result += media(Number(id), safe);
+      else if (url) result += '<a rel="noopener noreferrer" href="' + safe(url) + '">' + safe(label.replaceAll('**','')) + '</a>';
+      else result += bold ? '<strong>' + safe(bold) + '</strong>' : '<em>' + safe(italic) + '</em>';
+      offset = match.index + raw.length;
+    }
+    return result + safe(line.slice(offset));
+  }
+  let out = '', list = false;
+  for (const line of text.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+    if (line.startsWith('- ')) {
+      if (!list) out += '<ul>';
+      list = true;
+      out += '<li>' + inline(line.slice(2)) + '</li>';
+      continue;
+    }
+    if (list) out += '</ul>';
+    list = false;
+    const h = /^(##|###) (.+)/.exec(line);
+    out += h ? '<h' + h[1].length + '>' + inline(h[2]) + '</h' + h[1].length + '>' : '<p>' + inline(line) + '</p>';
+  }
+  return out + (list ? '</ul>' : '');
+}
+
+
 const $ = (s, root = document) => root.querySelector(s),
   $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const esc = (s) =>
@@ -4453,7 +4567,7 @@ const panel = $('#panel'),
 const mobile = matchMedia('(max-width:760px)'),
   reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const img = (n, alt = '', cls = '', priority = false) =>
-  `<img class="${cls}" alt="${esc(alt)}" src="${images[n] ? uploads + images[n] : n}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img class="${cls}" alt="${esc(alt)}" src="${esc(localAsset(images[n] ? uploads + images[n] : n))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const icons = {
   user: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
   lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
@@ -4485,7 +4599,7 @@ const link = (id, txt = L(id), cls = '') =>
       ? ext('https://shop.enak.gr/', txt, cls)
       : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
 const ext = (url, txt, cls = 'line') =>
-  `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
+  `<a href="${esc(localAsset(url))}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
 const source = (path, txt = t('Στην ΕΝΑΚ', 'Open ENAK')) => ext('https://enak.gr/' + path + '/', txt);
 const eye = (s) => `<div class="eyebrow">${s}</div>`;
 const head = (k, h, p = '') =>
@@ -4744,7 +4858,7 @@ function comparePage() {
     pageTitle(L('compare'), L('schools')) +
     `<section class="wrap pad">${note()}<div class="split">${join(['beach', 'pool'], (id) => {
       const s = schools[id];
-      return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${tr(s.intro)}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
+      return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${introText(id,tr(s.intro))}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
     })}</div></section>`
   );
 }
@@ -4790,7 +4904,7 @@ function schoolPage(id) {
   slot = 0;
   const docs = id === 'beach' ? 'shoreDocs' : id === 'pool' ? 'poolDocs' : 'documents',
     test = { beach: 'testBeach', pool: 'testPool', boat: 'testBoat' }[id];
-  return `<div class="school-top school-${id}">${cover(L('schools'), L(id), s.img, tr(s.intro), `<div class="actions">${buy(id)}${play(s.film, t('Δες το βίντεο', 'Watch video'))}</div>`)}
+  return `<div class="school-top school-${id}">${cover(L('schools'), L(id), s.img, introText(id,tr(s.intro)), `<div class="actions">${buy(id)}${play(s.film, t('Δες το βίντεο', 'Watch video'))}</div>`)}
  <div class="facts wrap">${join(
    [
      [t('Διάρκεια', 'Duration'), tr(s.duration)],
@@ -5070,7 +5184,7 @@ function infoPage(id) {
   if (id === 'rescue') extra = play(22, 'Ocean Heroes');
   return (
     cover(mark(), L(id), n) +
-    `<section class="wrap reading pad"><div><p class="lead">${t(el, eng)}</p>${extra}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
+    `<section class="wrap reading pad"><div><p class="lead">${introText(id,t(el, eng))}</p>${extra}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
   );
 }
 function bookPage() {
@@ -5232,7 +5346,7 @@ function submitOther(form) {
 function siteResults() {
   const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(L(id)));
   const articleLinks = join(stories, (s, i) =>
-    matches(tr(s.name)) ? link('post/' + i, tr(s.name) + icon('right')) : '',
+    matches([tr(s.name),s.tags,s.excerpt].join(' ')) ? link(storyPath(s,i), esc(tr(s.name)) + icon('right')) : '',
   );
   return pages.length || articleLinks
     ? rowLinks(pages) + '<div class="linkrows">' + articleLinks + '</div>'
@@ -5254,7 +5368,10 @@ function otherPage(id) {
   if (id === 'eclass') return eclass();
   if (id === 'login' || id === 'profile') return studentPage();
   if (id === 'team') return teamPage();
-  if (id === 'post') return postPage(+part);
+  if (id === 'post') {
+    const s = currentStory(part);
+    return !s ? missing() : s.id ? nativeArticle(s) : postPage(+part);
+  }
   if (id === 'search' || id === 'sitemap')
     return (
       pageTitle(L(id)) +
@@ -6278,9 +6395,11 @@ function render() {
   }
   part = bits[1] || '';
   if (!Object.hasOwn(labels, page) && page !== 'post') page = 'error';
+  selectStories();
+  document.querySelector('meta[data-article]')?.remove();
   document.documentElement.lang = en ? 'en' : 'el';
   document.title =
-    (page === 'home' ? title() : page === 'post' ? tr(stories[+part]?.name || '404') : L(page)) +
+    (page === 'home' ? title() : page === 'post' ? tr(currentStory(part)?.name || '404') : L(page)) +
     ' — ' +
     mark();
   $('.skip').textContent = t('Μετάβαση στο περιεχόμενο', 'Skip to content');
@@ -6299,6 +6418,8 @@ function render() {
             : schools[page]
               ? schoolPage(page)
               : otherPage(page);
+  const copy = document.querySelector('.native-copy');
+  if (copy) loadBody(currentStory(part),copy);
   scrollTo({ top: 0, behavior: 'instant' });
   if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
   if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
@@ -6595,7 +6716,7 @@ document.addEventListener(
     }
     if (!im.dataset.alt) {
       im.dataset.alt = '1';
-      im.src = im.src === heroImg ? uploads + images[44] : heroImg;
+      im.src = localAsset(im.src === heroImg ? uploads + images[44] : heroImg);
     } else im.style.visibility = 'hidden';
   },
   true,
@@ -6608,10 +6729,16 @@ reduce.addEventListener?.('change', () => {
     unmount = disposeMotion = null;
   } else disposeMotion = mountMotion();
 });
-render();
-if (!panel.open) modalIntro();
-else skipIntro();
-window.enakReady = true;
+function startWebsite() {
+  const iconLink = document.querySelector('link[rel=icon]');
+  if (iconLink) iconLink.href = localAsset(logo);
+  render();
+  if (!panel.open) modalIntro();
+  else skipIntro();
+  window.enakReady = true;
+}
+if (hosted) loadContent().then(startWebsite);
+else startWebsite();
 
 // Preserve keyboard focus cues without drawing a ring on every touch or click.
 document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer-mode'), true);

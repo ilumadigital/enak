@@ -253,7 +253,7 @@ function infoPage(id) {
   if (id === 'rescue') extra = play(22, 'Ocean Heroes');
   return (
     cover(mark(), L(id), n) +
-    `<section class="wrap reading pad"><div><p class="lead">${t(el, eng)}</p>${extra}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
+    `<section class="wrap reading pad"><div><p class="lead">${introText(id,t(el, eng))}</p>${extra}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
   );
 }
 function bookPage() {
@@ -415,7 +415,7 @@ function submitOther(form) {
 function siteResults() {
   const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(L(id)));
   const articleLinks = join(stories, (s, i) =>
-    matches(tr(s.name)) ? link('post/' + i, tr(s.name) + icon('right')) : '',
+    matches([tr(s.name),s.tags,s.excerpt].join(' ')) ? link(storyPath(s,i), esc(tr(s.name)) + icon('right')) : '',
   );
   return pages.length || articleLinks
     ? rowLinks(pages) + '<div class="linkrows">' + articleLinks + '</div>'
@@ -437,7 +437,10 @@ function otherPage(id) {
   if (id === 'eclass') return eclass();
   if (id === 'login' || id === 'profile') return studentPage();
   if (id === 'team') return teamPage();
-  if (id === 'post') return postPage(+part);
+  if (id === 'post') {
+    const s = currentStory(part);
+    return !s ? missing() : s.id ? nativeArticle(s) : postPage(+part);
+  }
   if (id === 'search' || id === 'sitemap')
     return (
       pageTitle(L(id)) +

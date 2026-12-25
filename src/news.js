@@ -62,9 +62,10 @@ function newsGrid(ids) {
     '<div class="cards">' +
     join(ids, (i) => {
       const s = stories[i];
+      if (!s) return '';
       return link(
-        'post/' + i,
-        img(s.pic) + `<small>${L(s.cat)}　 /　${s.date}</small><h3>${tr(s.name)}</h3>`,
+        storyPath(s,i),
+        img(s.pic) + `<small>${L(s.cat)}　 /　${s.date}</small><h3>${esc(tr(s.name))}</h3>`,
         'story',
       );
     }) +
@@ -232,7 +233,7 @@ function mediaGrid() {
   }
   const ids = stories
     .map((_, i) => i)
-    .filter((i) => (filter === 'all' || filter === stories[i].cat) && matches(tr(stories[i].name)));
+    .filter((i) => (filter === 'all' || filter === stories[i].cat) && matches([tr(stories[i].name),stories[i].tags,stories[i].excerpt].join(' ')));
   return ids.length ? newsGrid(ids) : noResult();
 }
 function noResult() {

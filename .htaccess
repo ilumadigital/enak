@@ -6,6 +6,7 @@ RewriteRule ^(ilumadmin|myenak)$ /$1/ [R=308,L]
 RewriteRule ^(ilumadmin|myenak)/$ $1/index.php [L]
 RewriteRule ^(ilumadmin|myenak)/(?:index\.php|app\.(?:css|js|webmanifest)|sw\.js|icon-(?:192|512)\.png)$ - [L]
 RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
+RewriteRule ^(?:content\.php|editor\.js)$ - [L]
 RewriteRule ^index\.html$ - [L]
 RewriteRule ^ - [F]
 </IfModule>

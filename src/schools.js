@@ -85,7 +85,7 @@ function comparePage() {
     pageTitle(L('compare'), L('schools')) +
     `<section class="wrap pad">${note()}<div class="split">${join(['beach', 'pool'], (id) => {
       const s = schools[id];
-      return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${tr(s.intro)}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
+      return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${introText(id,tr(s.intro))}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
     })}</div></section>`
   );
 }
@@ -131,7 +131,7 @@ function schoolPage(id) {
   slot = 0;
   const docs = id === 'beach' ? 'shoreDocs' : id === 'pool' ? 'poolDocs' : 'documents',
     test = { beach: 'testBeach', pool: 'testPool', boat: 'testBoat' }[id];
-  return `<div class="school-top school-${id}">${cover(L('schools'), L(id), s.img, tr(s.intro), `<div class="actions">${buy(id)}${play(s.film, t('Δες το βίντεο', 'Watch video'))}</div>`)}
+  return `<div class="school-top school-${id}">${cover(L('schools'), L(id), s.img, introText(id,tr(s.intro)), `<div class="actions">${buy(id)}${play(s.film, t('Δες το βίντεο', 'Watch video'))}</div>`)}
  <div class="facts wrap">${join(
    [
      [t('Διάρκεια', 'Duration'), tr(s.duration)],
