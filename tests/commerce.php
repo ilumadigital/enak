@@ -59,3 +59,21 @@ $q=token();sql("INSERT INTO requests(id,kind,phase) VALUES(?,'business','new')",
 $id=issueOffer($q,'Test',15000,time()+900);
 sql('UPDATE offers SET expires=0 WHERE id=?',[$id]);rejects(fn()=>quotePrice($id));
 echo "Bundle, stale price and expired offer OK\n";
+require ROOT.'/app/XPayGreece.php';
+$operation=['operationType'=>'CAPTURE','operationResult'=>'EXECUTED','orderId'=>'TEST01','operationId'=>'TX1','operationCurrency'=>'EUR','operationAmount'=>'30200'];
+$transport=function($method,$url,$uuid,$body)use(&$operation){
+    expect(str_starts_with($url,'https://xpaysandbox.nexigroup.com/') && strlen($uuid)===36);
+    if($method==='POST'){
+        expect($body['paymentSession']['amount']==='30200' && $body['order']['currency']==='EUR');
+        return ['securityToken'=>'example','hostedPage'=>'https://example.test/'];
+    }
+    return ['orderStatus'=>['capturedAmount'=>'30200','order'=>['orderId'=>'TEST01','amount'=>'30200','currency'=>'EUR']],'operations'=>[$operation]];
+};
+$xpay=new XPayGreece($transport,'https://merchant.example.test');
+$xpay->begin('TEST01',30200,'el');
+rejects(fn()=>$xpay->inspect('TEST01',30200,'example','invalid'));
+rejects(fn()=>$xpay->inspect('TEST01',30199,'example','example'));
+expect($xpay->inspect('TEST01',30200,'example','example')==='TX1');
+$operation['operationResult']='AUTHORIZED';
+expect($xpay->inspect('TEST01',30200,'example','example')===null);
+echo "Offline XPay Greece fixtures OK\n";
