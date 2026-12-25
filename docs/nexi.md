@@ -6,7 +6,7 @@
 - [Περιβάλλοντα και ειδοποιήσεις](https://developer.nexigroup.com/xpaygreece/en-EU/api/)
 - [Payment API v1](https://developer.nexigroup.com/xpaygreece/en-EU/api/payment-api-v1/)
 
-Η υλοποίηση στο feat/platform συνδέει το checkout με το περιβάλλον δοκιμών XPay Greece HPP. Στις 25/12/2026 πέρασαν σενάρια με συνθετικές αποκρίσεις μέσω tests/gateway.php και tests/commerce.php. Δεν έγινε δικτυακή συναλλαγή με Nexi και δεν έχει επαληθευτεί τερματικό της ΕΝΑΚ.
+Η εφαρμογή συνδέει το checkout με το περιβάλλον δοκιμών XPay Greece HPP. Στις 25/12/2026 πέρασαν σενάρια με συνθετικές αποκρίσεις μέσω tests/gateway.php και tests/commerce.php. Δεν έγινε δικτυακή συναλλαγή με Nexi και δεν έχει επαληθευτεί τερματικό της ΕΝΑΚ.
 
 ## Ενεργοποίηση μόνο σε απομονωμένο staging
 

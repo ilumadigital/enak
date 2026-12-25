@@ -10,9 +10,10 @@
 
 ## Παραγωγή υποψήφιας έκδοσης
 
-Σε έμπιστο Linux με Git, Composer 2 και PHP χρησιμοποίησε ελεγμένο πλήρες commit SHA από το feat/platform. Το RELEASE_ROOT είναι υπάρχων ιδιωτικός κατάλογος εκτός checkout. Το COMPOSER_BIN μπορεί να δείχνει σε εκτελέσιμο Composer. Το script απαιτεί νέο προορισμό. Αποτυχημένη κατασκευή δεν προωθείται.
+Σε έμπιστο Linux με Git, Composer 2 και PHP χρησιμοποίησε ελεγμένο πλήρες commit SHA από το main. Μετά το pull, έλεγξε ότι το HEAD ταυτίζεται με την έκδοση που παρέλαβες. Το RELEASE_ROOT είναι υπάρχων ιδιωτικός κατάλογος εκτός checkout. Το COMPOSER_BIN μπορεί να δείχνει σε εκτελέσιμο Composer. Το script απαιτεί νέο προορισμό. Αποτυχημένη κατασκευή δεν προωθείται.
 
 ```bash
+REVISION=$(git rev-parse --verify HEAD)
 candidate="$RELEASE_ROOT/$REVISION"
 bash bin/release.sh "$REVISION" "$candidate"
 cd "$candidate"
