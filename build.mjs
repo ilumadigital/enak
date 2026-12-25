@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Build the same static entry for both supported document roots. Node is only needed for development.
 import { readFileSync as read, writeFileSync as write, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -44,17 +45,10 @@ const html = source('shell.html')
 
 mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
-for (const path of ['app.webmanifest', 'public/app.webmanifest'])
-  write(join(root, path), source('app.webmanifest'));
-
-// Whitelist admin files. Never copy a private config, vendor tree or session directory.
-write(
-  join(root, 'ilumadmin', 'app.css'),
-  fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('admin.css'),
-);
-mkdirSync(join(root, 'public', 'ilumadmin'), { recursive: true });
-for (const f of [
-  '.htaccess',
+// Build two independently installable applications. No private folders or Composer output.
+write(join(root, 'public', '.htaccess'), read(join(root, '.htaccess')));
+const base = fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('admin.css');
+const adminFiles = [
   'config.example.json',
   'composer.json',
   'composer.lock',
@@ -63,10 +57,52 @@ for (const f of [
   'views.php',
   'console.php',
   'console.sh',
-  'index.php',
   'schema.php',
-  'app.css',
-  'app.js',
-]) {
-  write(join(root, 'public', 'ilumadmin', f), read(join(root, 'ilumadmin', f)));
+  'auth.php',
+  'screens.php',
+  'portal.php',
+  'school.php',
+  'wallet.php',
+];
+for (const app of ['ilumadmin', 'myenak']) {
+  const student = app === 'myenak';
+  const here = join(root, app);
+  const scope = '/' + app + '/';
+  const out = join(root, 'public', app);
+  mkdirSync(out, { recursive: true });
+  const name = student ? 'MyENAK' : 'ILUMADMIN';
+  const manifest = {
+    id: scope,
+    name,
+    short_name: name,
+    lang: 'el',
+    start_url: scope,
+    scope,
+    display: 'standalone',
+    background_color: '#f6f6f4',
+    theme_color: student ? '#12333d' : '#bf1e2e',
+    icons: [192, 512].map((size) => ({
+      src: 'icon-' + size + '.png',
+      type: 'image/png',
+      sizes: size + 'x' + size,
+      purpose: 'any maskable',
+    })),
+  };
+  write(join(here, 'app.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
+  write(join(here, 'app.css'), base + (student ? '\n' + source('portal.css') : ''));
+  if (student)
+    for (const f of ['app.js', '.htaccess']) write(join(here, f), read(join(root, 'ilumadmin', f)));
+  const files = ['app.css', 'app.js', 'app.webmanifest', 'icon-192.png', 'icon-512.png'];
+  const hash = createHash('sha256');
+  for (const f of files) hash.update(read(join(here, f)));
+  write(join(here, 'sw.js'), source('sw.js').replace('ASSET_DIGEST', hash.digest('hex').slice(0, 16)));
+  for (const f of [
+    ...files,
+    'sw.js',
+    'index.php',
+    '.htaccess',
+    ...(student ? ['icon.png', 'icon@2x.png', 'icon@3x.png'] : adminFiles),
+  ]) {
+    write(join(out, f), read(join(here, f)));
+  }
 }

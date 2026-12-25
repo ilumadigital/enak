@@ -13,3 +13,6 @@ var/
 .DS_Store
 config.json
 mfa.key
+*.p12
+wallet-google.json
+*.pkpass
