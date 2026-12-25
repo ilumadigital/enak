@@ -104,6 +104,12 @@ const errors = [],
       [41, 40, 84, 12, 46],
     );
     console.log('metadata ok');
+    await require('./interactions.cjs')({ p, go, click, act, shot });
+    if (process.env.FEATURES_ONLY) {
+      assert.deepEqual(errors, []);
+      assert.deepEqual(unexpected, []);
+      return;
+    }
     const client = await p.context().newCDPSession(p);
     await client.send('DOM.enable');
     await client.send('CSS.enable');

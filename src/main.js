@@ -74,6 +74,12 @@ function perform(a) {
     case 'menu':
       menuView();
       break;
+    case 'section':
+      showCategory(v);
+      break;
+    case 'backMenu':
+      backToMenu();
+      break;
     case 'mega':
       mega(v);
       break;
@@ -297,6 +303,9 @@ addEventListener('hashchange', render);
 addEventListener('scroll', scrollHeader, { passive: true });
 addEventListener('resize', () => {
   if (activeMenu && mobile.matches) mega();
+  if (panel.open && $('.categories') && !$('.sublevel')) {
+    showCategory('schools', false);
+  }
 });
 document.addEventListener(
   'error',
