@@ -62,6 +62,7 @@ for (const f of [
   'core.php',
   'views.php',
   'console.php',
+  'console.sh',
   'index.php',
   'schema.php',
   'app.css',

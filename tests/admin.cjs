@@ -51,6 +51,7 @@ async function test() {
         for (const file of [
           'core.php',
           'console.php',
+          'console.sh',
           'composer.lock',
           'vendor/autoload.php',
           'config.example.json',

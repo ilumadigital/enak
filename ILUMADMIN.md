@@ -13,10 +13,18 @@
 cd ilumadmin
 composer install --no-dev --no-plugins --no-scripts --prefer-dist --optimize-autoloader
 composer check-platform-reqs --no-dev
-php console.php setup
+bash console.sh setup
 ```
 
-Το `setup` ζητά τοπικό host, όνομα βάσης, χρήστη και κωδικό MySQL αν λείπει το αρχείο. Η απόκρυψη κωδικών στο τερματικό χρειάζεται λειτουργικό `stty` και `exec` στο CLI. Σε περιορισμένο πακέτο χρησιμοποίησε ασφαλές ιδιωτικό περιβάλλον CLI που διαθέτει τις προϋποθέσεις. Μην ανοίξεις web installer. Αν το πακέτο δεν έχει Composer, εκτέλεσε την ίδια εγκατάσταση εξαρτήσεων σε συμβατό ιδιωτικό περιβάλλον build και μετάφερε το παραγόμενο `vendor/` στον ενεργό φάκελο `ilumadmin/`. Το CLI χρειάζεται και για την αρχική δημιουργία χρηστών.
+Η εντολή `bash console.sh setup` χρειάζεται ιδιωτικό διαδραστικό τερματικό και Bash 4.1 ή νεότερο. Η Bash κρύβει την πληκτρολόγηση κωδικών και απαντά στα αιτήματα της PHP μέσω pipe. Άφησε τους περιορισμούς εκτέλεσης εντολών της PHP όπως είναι. Το `php console.php setup` παραμένει διαθέσιμο όπου το PHP CLI μπορεί να εκτελέσει το `stty` ή για αυτοματισμούς με ασφαλές stdin.
+
+Το `setup` ζητά host, όνομα βάσης, χρήστη και κωδικό MySQL μόνο αν λείπει το ιδιωτικό αρχείο ρυθμίσεων. Αν το πακέτο δεν έχει Composer, εκτέλεσε την ίδια εγκατάσταση εξαρτήσεων σε συμβατό ιδιωτικό περιβάλλον build και μετάφερε το παραγόμενο `vendor/` στον ενεργό φάκελο `ilumadmin/`. Το CLI χρειάζεται και για την αρχική δημιουργία χρηστών.
+
+## Αν η εγκατάσταση σταμάτησε στο stty
+
+Αν έφτασες στο «Νέος κωδικός του λογαριασμού» και εμφανίστηκε μήνυμα για `stty`, κράτησε το `safe_mode` σε `true`. Από τον ίδιο φάκελο `ilumadmin` εκτέλεσε `bash console.sh setup`. Διατήρησε τα `config.json` και `mfa.key`. Το βήμα ζητά νέο συνθηματικό για το `support@iluma.gr`. Μόλις ολοκληρωθεί, ακολούθησε τα βήματα στην [Ενεργοποίηση](#ενεργοποίηση).
+
+Η σελίδα 503 είναι αναμενόμενη όσο ισχύει το safe mode. Αν επιμένει μετά την ενεργοποίηση, έλεγξε πρώτα το `php console.php status` και στη συνέχεια την έκδοση της web PHP και τα δικαιώματά της στον ιδιωτικό φάκελο. Μην κοινοποιήσεις το κλειδί TOTP ή το αρχείο ρυθμίσεων.
 
 ## Το αρχείο των credentials
 
@@ -43,10 +51,10 @@ php console.php setup
 Εκτέλεσε από το ίδιο ιδιωτικό CLI όποια ενέργεια χρειάζεται, με το πραγματικό εταιρικό email και όνομα του μέλους αντί για τα παραδείγματα. Κάθε λογαριασμός έχει δικό του συνθηματικό και Authenticator.
 
 ```sh
-php console.php staff office office@example.invalid "Γραμματεία"
-php console.php staff instructor trainer@example.invalid "Εκπαιδευτής"
-php console.php staff director director@example.invalid "Διοίκηση"
-php console.php reset trainer@example.invalid
+bash console.sh staff office office@example.invalid "Γραμματεία"
+bash console.sh staff instructor trainer@example.invalid "Εκπαιδευτής"
+bash console.sh staff director director@example.invalid "Διοίκηση"
+bash console.sh reset trainer@example.invalid
 ```
 
 Το `reset` αντικαθιστά και τους δύο παράγοντες και ακυρώνει τις συνεδρίες του μέλους. Παράδωσε διαπιστευτήρια μόνο στον επαληθευμένο κάτοχο, από ιδιωτικό κανάλι. Η δημιουργία λογαριασμών και το reset ανήκουν αποκλειστικά στο ιδιωτικό CLI.
