@@ -16,6 +16,7 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
     [1024, 600],
     [1440, 900],
     [1920, 1080],
+    [1901, 889],
   ];
   const bad = [];
   for (const lang of ['', 'en/']) {
@@ -98,6 +99,22 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
         document.querySelector('.home-guide').getBoundingClientRect().bottom <=
         document.querySelector('footer').getBoundingClientRect().top + 1,
     ),
+  );
+  const progress = await p.evaluate(async () => {
+    const line = document.querySelector('.guide-leg i');
+    const values = [];
+    for (const y of [5, 100, 200, 350, 490, 300, 0]) {
+      scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      values.push(line.getBoundingClientRect().height);
+    }
+    return values;
+  });
+  assert(
+    progress[0] > 0 &&
+      progress.slice(1, 5).every((v, i) => v > progress[i]) &&
+      progress[5] < progress[4] &&
+      progress[6] === 0,
   );
   for (const selector of ['.choose', '.water', '.gear']) {
     await p.evaluate(

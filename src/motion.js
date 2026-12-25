@@ -228,8 +228,9 @@ function mountGuide() {
       const length = reduce.matches ? g.height : Math.min(g.height, Math.max(0, progress - g.top));
       if (g.prev === length) continue;
       g.prev = length;
-      const show = length > g.size + 32;
-      const end = show ? length - g.size - 28 : length;
+      // Draw to a point just before the label. Never shrink the stroke as the label appears.
+      const show = length > 1;
+      const end = Math.min(length, Math.max(0, g.height - g.size - 28));
       g.line.style.transform = 'scaleY(' + end / Math.max(1, g.height) + ')';
       g.label.style.visibility = show ? 'visible' : 'hidden';
       g.label.style.top = end + 14 + 'px';
