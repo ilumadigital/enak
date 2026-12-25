@@ -46,7 +46,7 @@ if(preg_match('~^/media/([a-z0-9_-]+\.(?:jpg|webp|png|mp4))$~iD',$path,$m)){
 }
 if(!isCatalogueOnly()){
     session_save_path(STORE);
-    session_name('ENAK_'.strtoupper(getenv('ENAK_ENV')));
+    session_name('ENAK_'.strtoupper(enakSetting('ENAK_ENV')));
     ini_set('session.use_strict_mode','1');
     session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>isset($_SERVER['HTTPS'])]);
     session_start();

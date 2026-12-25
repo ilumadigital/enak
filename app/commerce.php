@@ -13,7 +13,7 @@ function available(array $class): int {
 }
 
 function price(array $ids,string $option='',bool $discount=false,bool $lock=false): array {
-    check(!$discount || getenv('ENAK_ENV')==='local','denied');
+    check(!$discount || enakSetting('ENAK_ENV')==='local','denied');
     $ids=array_unique(array_map('intval',$ids));
     sort($ids);
     check(count($ids)>0 && count($ids)<=3);
@@ -56,10 +56,10 @@ function reserve(string $key,array $review,array $person,string $lang): string {
         else $cart=price(array_column($review['lines'],'id'),$review['option'],array_sum(array_column($review['lines'],'discount'))>0,true);
         check($cart===$review && $cart['total']>0,'changed');
         $ref=token();
-        $expires=time()+60*max(1,min(60,(int)(getenv('ENAK_HOLD_MINUTES')?:15)));
+        $expires=time()+60*max(1,min(60,(int)(enakSetting('ENAK_HOLD_MINUTES')?:15)));
         sql("INSERT INTO purchases VALUES(?,?,?,?,?,'pending',?,?,?)",[$ref,$key,seal(encode($person)),encode($cart),$cart['total'],time(),$lang,'preview-1']);
         $attempt=token();
-        $provider=getenv('ENAK_ENV')==='local'?'local':'xpay-test';
+        $provider=enakSetting('ENAK_ENV')==='local'?'local':'xpay-test';
         sql("INSERT INTO attempts VALUES(?,?,?,'pending',NULL)",[$attempt,$ref,$provider]);
         if($provider==='xpay-test')prepareGateway($attempt,sandboxAccount());
         foreach($cart['lines'] as $line)
@@ -88,13 +88,13 @@ function notifyLocal(string $ref,string $kind,array $info): void {
 
 // Only local synthetic events.
 function settleLocal(string $attempt,string $event,string $outcome,int $cents,string $currency='EUR',string $merchant='local'): string {
-    check(getenv('ENAK_ENV')==='local' && $currency==='EUR' && $merchant==='local');
+    check(enakSetting('ENAK_ENV')==='local' && $currency==='EUR' && $merchant==='local');
     check(in_array($outcome,['paid','cancelled','failed','refunded','timeout','expired'],true));
     return recordDecision('local',$attempt,$event,$outcome,$cents,'SIM-'.$attempt);
 }
 
 function recordDecision(string $provider,string $attempt,string $event,string $outcome,int $cents,string $transaction): string {
-    check(($provider==='local' && getenv('ENAK_ENV')==='local') || ($provider==='xpay-test' && $outcome==='paid'));
+    check(($provider==='local' && enakSetting('ENAK_ENV')==='local') || ($provider==='xpay-test' && $outcome==='paid'));
     return tx(function()use($provider,$attempt,$event,$outcome,$cents,$transaction){
         $a=row("SELECT * FROM attempts WHERE id=? AND provider=? FOR UPDATE",[$attempt,$provider]);
         check((bool)$a);

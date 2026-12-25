@@ -1,10 +1,8 @@
-# Shared hosting checkout. Route every non-asset request to one entry point.
-Options -Indexes -MultiViews
-DirectoryIndex index.php
+# FileInfo overrides only. Route directories too, without relying on DirectoryIndex.
 RewriteEngine On
 RewriteRule (^|/)\. - [F,NC]
 RewriteRule ^(?:app|bin|vendor|tests?|docs|migrations|private|var|storage|node_modules|public|test-results)(?:/|$) - [F,NC]
 RewriteRule ^(?:composer\..*|.*\.(?:md|sql|log|ini|json|lock|bak|csv|sh|pem|sqlite3?))$ - [F,NC]
 RewriteRule ^index\.php$ - [L]
-RewriteRule ^(site\.css|site\.js|tube\.js|fonts/google-sans-[a-z-]+\.woff2|rescue\.svg)$ public/$1 [END]
-RewriteRule ^ index.php [END,QSA]
+RewriteRule ^(site\.css|site\.js|tube\.js|fonts/google-sans-[a-z-]+\.woff2|rescue\.svg)$ public/$1 [L]
+RewriteRule ^ index.php [L,QSA]

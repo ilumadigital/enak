@@ -5,7 +5,7 @@ function currentRate(string $course, bool $lock=false): array
 {
     $rate = row('SELECT revision,discount_percent,upgrade_cents FROM course_rates WHERE course=? ORDER BY revision DESC LIMIT 1'.($lock?' FOR UPDATE':''), [$course]);
     if ($rate) return $rate;
-    $demo = getenv('ENAK_ENV') === 'local';
+    $demo = enakSetting('ENAK_ENV') === 'local';
     return [
         'revision'=>0,
         'discount_percent'=>$demo && $course==='pool' ? 30 : 0,
@@ -19,7 +19,7 @@ function saveRate(string $course, int $revision, int $value): void
     check(in_array($course,['pool','aid'],true) && $value>=0 && $value<=($course==='pool'?99:999999));
     tx(function() use ($course,$revision,$value) {
         sql('INSERT INTO course_rates VALUES(?,0,?,?,?) ON DUPLICATE KEY UPDATE course=course',
-            [$course,$course==='pool' && getenv('ENAK_ENV')==='local'?30:0,$course==='aid' && getenv('ENAK_ENV')==='local'?6000:0,time()]);
+            [$course,$course==='pool' && enakSetting('ENAK_ENV')==='local'?30:0,$course==='aid' && enakSetting('ENAK_ENV')==='local'?6000:0,time()]);
         $rate=currentRate($course,true);
         check($rate['revision']===$revision,'changed');
         sql('INSERT INTO course_rates VALUES(?,?,?,?,?)',[$course,$revision+1,$course==='pool'?$value:0,$course==='aid'?$value:0,time()]);

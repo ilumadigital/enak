@@ -7,7 +7,7 @@ if ((int)sql("SELECT GET_LOCK('enak_reconciliation',0)")->fetchColumn()!==1)exit
 $errors=0;
 try {
     sql('DELETE FROM limits_log WHERE until_time<?',[time()]);
-    if(getenv('ENAK_ENV')==='local'){
+    if(enakSetting('ENAK_ENV')==='local'){
         echo 'Released local holds: '.expireLocalHolds().PHP_EOL;
     } elseif (sandboxEnabled()) {
         $queue=sql("SELECT p.ref,g.attempt_id FROM gateway_orders g JOIN attempts a ON a.id=g.attempt_id
