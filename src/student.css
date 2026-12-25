@@ -1,0 +1,481 @@
+.sign-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+  align-items: stretch;
+  padding-block: clamp(2rem, 4vw, 6rem);
+}
+.sign-photo {
+  position: relative;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sign-photo img,
+.sign-photo:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+}
+.sign-photo img {
+  object-position: 55% center;
+}
+.sign-photo:after {
+  content: '';
+  background: linear-gradient(transparent 46%, #090807bc);
+}
+.sign-photo > div {
+  padding: 3vw;
+}
+.sign-photo .eyebrow {
+  margin-bottom: 1rem;
+}
+.sign-photo strong {
+  font-size: clamp(3rem, 7.3vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.sign-panel {
+  max-width: 560px;
+  align-self: center;
+  padding: 1.55rem 0;
+}
+.sign-panel .eyebrow,
+.student-top .eyebrow {
+  margin-bottom: 1rem;
+}
+.sign-panel h1,
+.student-top h1 {
+  font-size: clamp(2.7rem, 4.2vw, 5.4rem);
+}
+.sign-panel p,
+.access-summary p {
+  font-size: 1.04rem;
+  line-height: 1.48;
+}
+.sign-panel label {
+  margin: 1rem 0;
+}
+.sign-panel form .btn {
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.sign-links,
+.demo-identity,
+.student-top,
+.student-row,
+.progress-label,
+.text-link,
+.access-state,
+.tabs,
+.tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.sign-links,
+.demo-identity {
+  flex-wrap: wrap;
+}
+.sign-links {
+  margin-top: 1.1rem;
+  gap: 0.45rem 1.25rem;
+  font-size: 0.95rem;
+}
+.demo-identity {
+  background: var(--light);
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--red);
+  font-size: 0.92rem;
+  gap: 0.25rem 0.6rem;
+}
+.demo-identity small {
+  font-weight: 550;
+  color: var(--ink);
+}
+.text-link {
+  gap: 0.44em;
+  color: var(--red);
+  font-weight: 550;
+  min-height: 42px;
+}
+.text-link:hover {
+  color: var(--ink);
+}
+.demo-identity button {
+  min-height: 34px;
+}
+.demo-identity svg {
+  width: 1em;
+}
+#login-error:not(:empty) {
+  font-size: 0.92rem;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+.enrol-login {
+  background: var(--light);
+  border-left: 3px solid var(--red);
+  padding: 1.35rem;
+  margin-top: 1.2rem;
+}
+.enrol-login p {
+  margin-block: 0.55em 1em;
+  font-size: 1rem;
+}
+.student-space {
+  padding-block: clamp(2rem, 4vw, 4.5rem) var(--space);
+}
+.student-top .text-link {
+  flex-shrink: 0;
+  color: var(--grey);
+}
+.student-top .text-link:hover {
+  color: var(--red);
+}
+.tabs {
+  justify-content: flex-start;
+  gap: 3vw;
+  border-bottom: 1px solid var(--rule);
+  margin: 2rem 0 2.4rem;
+}
+.tabs a {
+  font-size: clamp(1rem, 1.3vw, 1.35rem);
+  gap: 0.5em;
+  min-height: 58px;
+  font-weight: 550;
+  position: relative;
+}
+.tabs a.current {
+  color: var(--red);
+}
+.tabs a.current:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red);
+  animation: tracking 0.4s var(--ease);
+}
+.student-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(290px, 1fr);
+  gap: clamp(2rem, 5vw, 7rem);
+  align-items: start;
+}
+.student-columns aside {
+  padding: clamp(1.3rem, 2.35vw, 2.9rem);
+  background: var(--light);
+}
+.student-columns aside strong {
+  display: block;
+  font-size: clamp(1.12rem, 1.38vw, 1.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.identity strong {
+  margin: 0.4rem 0;
+}
+.access-summary {
+  border-top: 1px solid var(--rule);
+  margin: 1.35rem 0 1.1rem;
+  padding-top: 1.35rem;
+}
+.access-summary p {
+  margin: 0.72rem 0;
+}
+.access-summary .line {
+  color: var(--red);
+}
+.student-columns aside > .line {
+  margin-top: 1.3rem;
+}
+.student-body {
+  animation: subin 0.35s var(--ease);
+}
+.student-body h2 {
+  font-size: clamp(1.56rem, 2.15vw, 3rem);
+  letter-spacing: -0.036em;
+}
+.student-body h3 {
+  font-size: clamp(1.4rem, 1.85vw, 2.1rem);
+}
+.student-body > .btn,
+.student-body > .line,
+.office-preview > .btn {
+  margin-top: 1.45rem;
+}
+.student-highlight {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: clamp(1.4rem, 2.3vw, 3.8rem);
+  align-items: center;
+}
+.student-highlight img {
+  height: 100%;
+  max-height: 300px;
+  min-height: 225px;
+  object-position: center 25%;
+}
+.student-highlight .eyebrow {
+  margin-bottom: 0.8rem;
+  color: var(--grey);
+}
+.student-highlight p {
+  margin-block: 0.72rem;
+  font-size: 1.02rem;
+}
+.progress-label {
+  margin: 2.5rem 0 0.85rem;
+}
+.progress-label span {
+  color: var(--grey);
+  font-size: 0.94rem;
+}
+.student-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  background: var(--light);
+  height: 5px;
+  border: none;
+  margin-bottom: 0.85rem;
+}
+.student-progress::-webkit-progress-bar {
+  background: var(--light);
+}
+.student-progress::-webkit-progress-value {
+  background: var(--red);
+}
+.student-progress::-moz-progress-bar {
+  background: var(--red);
+}
+.student-row {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.student-row strong {
+  display: block;
+  font-size: clamp(1.1rem, 1.5vw, 1.53rem);
+  line-height: 1.2;
+  letter-spacing: -0.023em;
+}
+.student-row small {
+  margin-top: 0.34rem;
+}
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.access-state {
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  color: var(--grey);
+  gap: 0.4em;
+  font-weight: 550;
+}
+.access-state.active,
+.text-link[aria-pressed='true'] {
+  color: var(--red);
+}
+.library-course + .library-course {
+  margin-top: 1.25rem;
+}
+.library-course .student-row {
+  justify-content: flex-start;
+  border: 0;
+  padding: 0 0 1.2rem;
+}
+.library-course .student-row img {
+  width: clamp(72px, 8vw, 120px);
+  aspect-ratio: 1.2;
+  object-position: center 26%;
+}
+.library-course .access-state {
+  margin-left: auto;
+}
+.course-items .actions {
+  margin-top: 1rem;
+}
+.course-items p:first-child {
+  margin-top: 0;
+}
+.course-items .text-link {
+  font-size: 1rem;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  padding: 0.6em 1em;
+}
+.course-items .text-link:hover,
+.course-items .text-link[aria-pressed='true'] {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+.office-preview .chip {
+  flex: none;
+  gap: 0.35rem;
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .student-highlight {
+    grid-template-columns: 1fr;
+  }
+  .student-highlight img {
+    min-height: 0;
+    height: 168px;
+  }
+  .sign-in {
+    gap: 4vw;
+    grid-template-columns: 0.73fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .sign-in,
+  .student-columns {
+    grid-template-columns: 1fr;
+  }
+  .sign-panel {
+    padding: 0;
+    max-width: none;
+  }
+  .sign-photo {
+    display: none;
+  }
+  .sign-in {
+    padding-block: 2rem 3rem;
+  }
+  .sign-panel p,
+  .student-body p {
+    font-size: 1rem;
+  }
+  .sign-panel h1 {
+    font-size: clamp(2.05rem, 9vw, 3.25rem);
+  }
+  .sign-links {
+    font-size: 0.89rem;
+  }
+  .student-space {
+    padding-top: 1.6rem;
+  }
+  .student-top {
+    align-items: flex-start;
+    position: relative;
+  }
+  .student-top h1 {
+    font-size: clamp(1.8rem, 7.85vw, 3.5rem);
+  }
+  .student-top .text-link {
+    position: absolute;
+    right: 0;
+    top: -0.8rem;
+    font-size: 0.89rem;
+  }
+  .tabs {
+    gap: 0;
+    justify-content: space-between;
+    margin: 1.15rem 0 1.7rem;
+    position: sticky;
+    top: calc(var(--bar) - 1px);
+    background: white;
+    z-index: 5;
+  }
+  .tabs a {
+    min-width: 19%;
+    font-size: clamp(0.72rem, 3.35vw, 1rem);
+    padding-block: 0.8rem;
+    flex-direction: column;
+    gap: 0.38em;
+  }
+  .tabs a svg {
+    width: 21px;
+    height: 21px;
+  }
+  .student-highlight {
+    gap: 1rem;
+    grid-template-columns: 30% 1fr;
+  }
+  .student-highlight img {
+    height: 100%;
+    min-height: 160px;
+    max-height: 205px;
+  }
+  .student-highlight p,
+  .student-highlight .eyebrow {
+    font-size: 0.87rem;
+  }
+  .student-highlight h2,
+  .student-body h2 {
+    font-size: 1.32rem;
+  }
+  .student-highlight .line {
+    font-size: 0.9rem;
+  }
+  .enrol-login {
+    padding: 1rem;
+  }
+  .student-row {
+    gap: 0.7rem;
+  }
+  .student-row strong {
+    font-size: 1rem;
+  }
+  .student-row small,
+  .access-state {
+    font-size: 0.8rem;
+  }
+  .progress-label {
+    margin-top: 1.85rem;
+  }
+  .student-body > .btn,
+  .office-preview > .btn {
+    width: 100%;
+  }
+  .student-columns aside {
+    font-size: 0.96rem;
+  }
+  .student-columns aside p {
+    font-size: 0.95rem;
+  }
+  .library-course .student-row img {
+    width: 16vw;
+    aspect-ratio: 0.86;
+  }
+  .student-row .chip {
+    padding-inline: 0.6rem;
+    font-size: 0.85rem;
+  }
+  .library-course .access-state {
+    flex-direction: column;
+    font-size: 0.74rem;
+    gap: 0.15rem;
+  }
+  .course-items details {
+    scroll-margin-top: calc(var(--bar) + 77px);
+  }
+  .course-items p {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .student-highlight {
+    grid-template-columns: 1fr;
+  }
+  .student-highlight img {
+    height: 110px;
+    min-height: 0;
+  }
+}
+@media (max-height: 500px) {
+  .tabs {
+    position: relative;
+    top: 0;
+  }
+}

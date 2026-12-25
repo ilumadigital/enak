@@ -7,14 +7,42 @@ const root = dirname(fileURLToPath(import.meta.url));
 const source = (file) => read(join(root, 'src', file), 'utf8');
 const fonts = source('fonts.css').replaceAll(
   /url\(\/fonts\/([^)]+)\)/g,
-  (_, name) => 'url(data:font/woff2;base64,' + read(join(root, 'src', 'fonts', name)).toString('base64') + ')',
+  (_, name) =>
+    'url(data:font/woff2;base64,' + read(join(root, 'src', 'fonts', name)).toString('base64') + ')',
 );
-const js = ['tube', 'media', 'catalog', 'news', 'common', 'schools', 'pages', 'checkout', 'main']
+const js = [
+  'tube',
+  'media',
+  'catalog',
+  'news',
+  'common',
+  'schools',
+  'pages',
+  'checkout',
+  'navigation',
+  'motion',
+  'student',
+  'main',
+]
   .map((key) => (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
   .join('\n');
 const html = source('shell.html')
-  .replace('/*STYLES*/', () => fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('style.css'))
-  .replace('/*MODULES*/', () => js);
+  .replace(
+    '/*STYLES*/',
+    () =>
+      fonts +
+      '\n/*' +
+      source('fonts/OFL.txt').trimEnd() +
+      '*/\n' +
+      source('style.css') +
+      source('navigation.css') +
+      source('motion.css') +
+      source('student.css'),
+  )
+  .replace('/*MODULES*/', () => js)
+  .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
 
 mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
+for (const path of ['app.webmanifest', 'public/app.webmanifest'])
+  write(join(root, path), source('app.webmanifest'));

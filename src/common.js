@@ -23,6 +23,12 @@ const mobile = matchMedia('(max-width:760px)'),
 const img = (n, alt = '', cls = '', priority = false) =>
   `<img class="${cls}" alt="${esc(alt)}" src="${images[n] ? uploads + images[n] : n}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const icons = {
+  user: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
+  lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  document: 'M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6',
+  calendar: 'M3 5h18v16H3z M7 2v6 M17 2v6 M3 11h18 M7 15h4',
+  book: 'M12 6C9 4 5 4 2 4v14c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2v14',
+  logout: 'M10 3H4v18h6 M9 12h12m-5-5 5 5-5 5',
   right: 'M3 12h17m-6-6 6 6-6 6',
   down: 'M12 2v20m-5-5 5 5 5-5',
   close: 'M5 5l14 14m0-14L5 19',
@@ -116,7 +122,7 @@ function headerView() {
  ${btn('menu', icon('menu') + t('Μενού', 'Menu'), 'navitem menu', 'aria-haspopup="dialog"')}
  ${btn('mega:schools', L('schools'), 'navitem desktop', 'aria-expanded="false" aria-controls="mega"')}
  ${btn('mega:services', L('services'), 'navitem desktop', 'aria-expanded="false" aria-controls="mega"')}
- ${link('eclass', 'eClass', 'navitem desktop')}<div class="spacer"></div>
+ ${link('eclass', 'eClass', 'navitem desktop')}<div class="spacer"></div>${accountLink()}
  ${btn('lang', t('EN', 'EL'), 'navitem language', 'aria-label="' + t('English', 'Ελληνικά') + '"')}
  ${btn('cart', cartLabel(), 'btn join')}</nav><div id="mega" hidden></div>`;
   header.className = page === 'home' || schools[page] ? 'overlay' : 'flat';
@@ -148,20 +154,12 @@ function mega(type) {
     ids = school ? schoolIds : ['hotels', 'municipal', 'coverage', 'business'];
   box.innerHTML = `<div class="wrap fly">${join(ids, (id, i) => link(id, img(school ? schools[id].img : [59, 90, 94, 76][i], L(id), '', true) + shortName(id)))}<div class="flylinks">${more(type, t('Όλες οι ', 'All ') + L(type).toLowerCase())}${more(school ? 'classes' : 'quote')}</div></div>`;
 }
-function menuView() {
-  mega();
-  show(
-    `<div class="wrap">${bar(t('Μενού', 'Menu'))}<div class="phone-schools">${join(schoolIds.slice(0, 3), (id) => link(id, img(schools[id].img, shortName(id)) + shortName(id)))}</div><div class="menu-grid"><div>${join(['home', 'schools', 'classes', 'academy', 'services', 'career', 'contact'], (id) => link(id))}
- ${btn('search', icon('search') + L('search'), 'line')}</div><div class="menu-sub">${join(['schools', 'academy', 'office', 'explore', 'eclass', 'support'], (id) => `<div><strong>${link(id)}</strong>${allLink(groups[id].slice(0, 6))}</div>`)}</div></div></div>`,
-    'navigation',
-  );
-}
 function footerView() {
   $('#footer').innerHTML =
     `<div class="wrap"><div class="closing">${link('home', img(logo, mark(), 'brand'))}<h2>${t('Έτοιμος για το νερό;', 'Ready for the water?')}</h2>${btn('cart', L('registration') + icon('right'), 'btn')}</div>
  <div class="footgrid"><div><strong>${mark()}</strong><p>${officeAddress()}</p>${phone}${email}<p>${t('Δευτέρα – Παρασκευή', 'Monday – Friday')}<br>10:00 – 18:00</p>${officeMap()}</div>
  ${join(Object.entries(groups), ([id, ids]) => `<div><strong>${link(id)}</strong>${allLink(ids)}</div>`)}</div>
- <div class="bottom"><span>© 2026 ENAK</span>${btn('replay', t('Επανάληψη εισαγωγής', 'Replay intro'))}${ext('https://iluma.gr/', 'ILUMA Digital Agency', '')}</div></div>`;
+ <div class="bottom"><span>ENAK 1996 – 2026</span>${btn('replay', t('Επανάληψη εισαγωγής', 'Replay intro'))}${ext('https://iluma.gr/', 'ILUMA Digital Agency', '')}</div></div>`;
 }
 function cover(category, heading, n, sub = '', cta = '') {
   return `<section class="cover">${img(n, '', 'background', true)}<div class="wrap">${eye(category)}<h1>${heading}</h1>${sub ? '<p>' + sub + '</p>' : ''}${cta}</div></section>`;
@@ -207,7 +205,7 @@ function modalIntro() {
           { transform: 'none' },
           {
             transform: 'translate(' + x + 'px,' + y + 'px) scale(' + to.height / r.height + ')',
-            color: '#fff',
+            color: i === 0 ? '#bf1e2e' : '#171717',
           },
         ],
         { duration: 700, delay: 80, easing: ease, fill: 'forwards' },

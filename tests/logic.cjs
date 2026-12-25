@@ -51,6 +51,7 @@ async function test() {
   assert.equal(run('stories.length'), 46);
   assert.equal(run('new Set(filmIds).size'), 40);
   assert.equal(run('filmNames.length'), 41);
+  assert(!/[\p{Extended_Pictographic}\u2190-\u21ff\u2600-\u27ff\ufe0f]/u.test(html), 'Use SVG for icons');
   const ids = run(
     'Object.keys(labels).filter(x=>!["error","shop"].includes(x)).concat(stories.map((_,i)=>"post/"+i))',
   );
@@ -140,8 +141,46 @@ async function test() {
   assert.equal(run('receipt.amount'), 30200);
   assert.equal(run('basket.length'), 0);
   action('close');
-  go('profile');
+  go('profile/file');
+  assert($('#student-login'));
+  assert(!$('[data-act="forget"]'));
+  action('fillLogin');
+  assert.equal($('[name=studentCode]').value, run('receipt.code'));
+  assert.equal($('[name=studentEmail]').value, 'demo@example.invalid');
+  change('[name=studentCode]', 'wrong');
+  click('#student-login .btn');
+  assert(!run('signedIn'));
+  assert($('#login-error').textContent);
+  action('fillLogin');
+  click('#student-login .btn');
+  assert(run('signedIn'));
+  go('profile/library');
+  assert.equal(all('.library-course').length, 1);
+  assert(!$('.course-items'));
+  action('officePreview');
+  assert(!$('[data-act="access:beach"]'));
+  action('access:pool');
+  action('studentLibrary');
+  assert($('.course-items'));
+  action('complete:pool:0');
+  go('en/profile');
+  assert.equal($('.student-progress').value, 1);
+  action('officePreview');
+  action('access:pool');
+  action('close');
+  go('profile/library');
+  assert(!$('.course-items'));
+  go('profile/file');
   action('forget');
+  assert(!run('signedIn'));
+  assert(!$('#paper').innerHTML);
+  assert($('#student-login'));
+  for (const key of run('Object.keys(offers)')) {
+    const def = run('createStudent([{k:"' + key + '",n:1}],"demo@example.invalid","test")');
+    const included = run('offers["' + key + '"].slice(2)');
+    assert.deepEqual(Array.from(def.courses, (x) => x.id).sort(), Array.from(included).sort());
+    assert(def.courses.every((c) => !c.approved));
+  }
   assert.equal(run('receipt'), null);
   for (const lang of ['', 'en/'])
     for (const id of run('schoolIds')) {

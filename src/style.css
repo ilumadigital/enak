@@ -636,14 +636,6 @@ header nav {
 .painted + svg {
   display: none;
 }
-.feature {
-  margin-bottom: var(--space);
-}
-.feature img {
-  max-height: 620px;
-  object-position: top;
-  aspect-ratio: 1;
-}
 .cards,
 .people,
 .photos {
@@ -732,7 +724,7 @@ details[open] summary,
 summary:hover {
   color: var(--red);
 }
-details[open] svg {
+details[open] > summary svg {
   transform: rotate(45deg);
 }
 details > div {
@@ -770,8 +762,7 @@ footer {
   gap: 3rem 2vw;
   padding-block: 4rem;
 }
-.footgrid a,
-.menu-sub a {
+.footgrid a {
   display: block;
   width: fit-content;
   padding: 0.23em 0;
@@ -782,8 +773,7 @@ footer {
   color: #c7c7c7;
 }
 .footgrid strong a,
-.footgrid strong,
-.menu-sub strong {
+.footgrid strong {
   font-size: 1.06rem;
   color: white;
   display: block;
@@ -966,29 +956,6 @@ dialog.cinema {
   width: 100%;
   animation: enter 0.35s var(--ease);
 }
-.menu-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  padding-block: 4.5vw;
-  gap: 4vw;
-}
-.menu-grid > div:first-child > a {
-  display: block;
-  width: fit-content;
-  font-size: clamp(2rem, 4.4vw, 5.2rem);
-  line-height: 1.13;
-  letter-spacing: -0.055em;
-  font-weight: 550;
-  margin-bottom: 0.3em;
-}
-.menu-sub {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem 1.5rem;
-}
-.menu-sub strong {
-  color: var(--red);
-}
 .modalbar {
   position: sticky;
   top: 0;
@@ -1000,10 +967,6 @@ dialog.cinema {
 .modalbar h2 {
   font-size: clamp(1.25rem, 2vw, 2rem);
   letter-spacing: -0.035em;
-}
-.navigation .modalbar {
-  padding: 1.8rem 0;
-  background: white;
 }
 .cinema {
   background: #101010;
@@ -1260,8 +1223,8 @@ dt {
 #intro {
   position: fixed;
   inset: 0;
-  background: #101010;
-  color: white;
+  background: white;
+  color: #171717;
   display: grid;
   place-items: center;
   z-index: 100;
@@ -1275,7 +1238,7 @@ dt {
   font-weight: 550;
 }
 .edge button:hover {
-  color: #ff737c;
+  color: var(--red);
 }
 .edge button {
   padding: 0.65rem 0;
@@ -1308,7 +1271,7 @@ dt {
   font: inherit;
 }
 .phrase b {
-  color: #f13a4a;
+  color: var(--red);
   position: relative;
   z-index: 1;
 }
@@ -1368,9 +1331,6 @@ dt {
   }
   .footgrid {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .menu-sub {
-    grid-template-columns: repeat(2, 1fr);
   }
   .split,
   .reading {
@@ -1575,8 +1535,7 @@ dt {
   .cards,
   .cards.schools,
   .cards:not(.schools),
-  .staff,
-  .menu-grid {
+  .staff {
     grid-template-columns: 1fr;
     gap: 2.3rem;
   }
@@ -1728,11 +1687,7 @@ dt {
   .gear figure {
     order: -1;
   }
-  .feature img {
-    max-height: 400px;
-  }
-  .footgrid,
-  .menu-sub {
+  .footgrid {
     grid-template-columns: 1fr 1fr;
     gap: 1.8rem 1rem;
   }
@@ -1742,8 +1697,7 @@ dt {
   .footgrid {
     padding-block: 2.5rem;
   }
-  .footgrid a,
-  .menu-sub a {
+  .footgrid a {
     padding: 0.29rem 0;
     font-size: 0.92rem;
   }
@@ -1769,15 +1723,6 @@ dt {
   .steps,
   .sheetfoot {
     padding: 1rem var(--g);
-  }
-  .navigation .modalbar {
-    padding-block: 1rem;
-  }
-  .menu-grid {
-    padding-block: 2rem 4rem;
-  }
-  .menu-grid > div:first-child > a {
-    font-size: 2.1rem;
   }
   .steps {
     padding-bottom: 0.25rem;
@@ -1978,26 +1923,7 @@ dt {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-.phone-schools {
-  display: none;
-}
 @media (max-width: 760px) {
-  .phone-schools {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding-block: 20px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .phone-schools a {
-    font-size: 0.89rem;
-    font-weight: 550;
-    line-height: 1.15;
-  }
-  .phone-schools img {
-    aspect-ratio: 1.3;
-    margin-bottom: 0.6em;
-  }
   .hero .actions .btn {
     padding-right: 0.65em;
   }

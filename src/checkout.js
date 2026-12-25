@@ -64,7 +64,7 @@ function listStep() {
             ) +
             '</p>'
           : '')
-    : `<h3>${t('Διάλεξε σχολή', 'Choose a course')}</h3>${note()}${pickProgram()}${more('schools')}`;
+    : `<h3>${t('Διάλεξε σχολή', 'Choose a course')}</h3>${note()}${pickProgram()}<div class="actions">${more('schools')}${more(signedIn ? 'profile' : 'login')}</div>`;
 }
 
 function field(name, el, english, type = 'text', required = true, extra = '', placeholder = '') {
@@ -89,6 +89,7 @@ const telpattern = 'pattern="[+]?[0-9 ]{7,18}"';
 function studentStep() {
   const placeholder = t('ΚΕΦΑΛΑΙΑ ΕΛΛΗΝΙΚΑ', 'AS ON ID');
   return `${btn('example', t('Συμπλήρωση με δοκιμαστικά στοιχεία', 'Fill in sample details'), 'line')}
+ <p>${t('Το email σου θα χρησιμοποιηθεί και για τη δοκιμαστική είσοδο μαθητή.', 'Your email will also be used for the demo student login.')}</p>
  <h3>${t('Στοιχεία ταυτότητας', 'Identity details')}</h3>
  <div class="fields">
  ${field('sex', 'Φύλο', 'Sex', [
@@ -280,6 +281,7 @@ function simulate() {
       amount: total(),
       details: detailsView(),
     };
+    startStudent();
     basket = [];
     draft = {};
     photo = null;
@@ -298,7 +300,7 @@ function simulate() {
     );
   }, 850);
 }
-function confirmation() {
+function confirmation(inAccount = false) {
   if (!receipt)
     return (
       '<p>' +
@@ -306,7 +308,7 @@ function confirmation() {
       '</p>' +
       btn('cart', L('registration'), 'btn')
     );
-  return `<p>${receipt.code} · ${money(receipt.amount)}</p>${warning()}${join(receipt.items, (it) => '<h3>' + offerName(it.k) + '</h3><p>' + itemDates(it) + '</p>')}
+  return `${inAccount ? '' : '<div class="enrol-login"><strong>' + t('Κωδικός μαθητή', 'Student code') + ' · ' + esc(receipt.code) + '</strong><p>' + t('Συνδέσου με το email εγγραφής. Η γραμματεία θα ενεργοποιήσει το υλικό σου ανά τμήμα.', 'Sign in using your enrolment email. The office activates your materials for each course.') + '</p>' + link('login', L('login') + icon('right'), 'btn') + '</div>'}<p>${receipt.code} · ${money(receipt.amount)}</p>${warning()}${join(receipt.items, (it) => '<h3>' + offerName(it.k) + '</h3><p>' + itemDates(it) + '</p>')}
  <h3>${t('Υλικό εγγραφής', 'Enrolment documents')}</h3><p>${t('Προεπισκόπηση των εγγράφων που θα λαμβάνουν η γραμματεία και ο μαθητής. Επίλεξε «Αποθήκευση ως PDF» στην εκτύπωση.', 'Preview the documents for the office and student. Select Save as PDF when printing.')}</p>
  <div class="actions">${btn('print:form', t('Αίτηση PDF', 'Application PDF'), 'line')}${btn('print:plan', t('Πρόγραμμα PDF', 'Timetable PDF'), 'line')}${btn('calendar', t('Ημερολόγιο', 'Calendar'), 'line')}</div>
  <div class="actions">${more('documents')}${more('eclass')}${officeMap()}</div>${btn('forget', t('Διαγραφή δοκιμαστικής αίτησης', 'Clear demo application'), 'line')}`;

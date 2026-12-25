@@ -1,4 +1,6 @@
+let disposeMotion;
 function render() {
+  disposeMotion?.();
   if (unmount) {
     unmount();
     unmount = null;
@@ -53,6 +55,7 @@ function render() {
       tube.hidden = true;
     }
   }
+  disposeMotion = mountMotion();
   if (page === 'registration') checkout(0);
 }
 function visit(id) {
@@ -71,8 +74,17 @@ function perform(a) {
   const [action, v, k, n] = a.split(':');
   const i = +v;
   switch (action) {
+    case 'instructors':
+      moveFaculty(v);
+      break;
     case 'menu':
       menuView();
+      break;
+    case 'section':
+      showCategory(v);
+      break;
+    case 'backMenu':
+      backToMenu();
       break;
     case 'mega':
       mega(v);
@@ -158,10 +170,26 @@ function perform(a) {
       calendar();
       break;
     case 'forget':
-      receipt = null;
-      $('#paper').innerHTML = '';
+      clearStudent();
+      break;
+    case 'fillLogin':
+      fillLogin();
+      break;
+    case 'logout':
+      logoutStudent();
+      break;
+    case 'officePreview':
+      officePreview();
+      break;
+    case 'access':
+      toggleAccess(v);
+      break;
+    case 'studentLibrary':
       closePanel();
-      if (page === 'profile') render();
+      visit('profile/library');
+      break;
+    case 'complete':
+      toggleLesson(v, +k);
       break;
     case 'answer':
       $('#result').textContent = v === 'yes' ? t('Σωστά!', 'Correct!') : t('Δοκίμασε ξανά.', 'Try again.');
@@ -283,13 +311,13 @@ document.addEventListener('submit', (e) => {
     if (step < 3) checkout(step + 1);
     else if (step === 3) paymentView();
   }
+  if (e.target.id === 'student-login') loginStudent(e.target);
   if (e.target.id === 'other') submitOther(e.target);
 });
 panel.addEventListener('close', () => {
   if (!panel.open) {
     ++attempt;
     panel.replaceChildren();
-    if (page === 'profile') content.innerHTML = otherPage(page);
   }
 });
 addEventListener('afterprint', () => $('#paper').replaceChildren());
@@ -297,6 +325,9 @@ addEventListener('hashchange', render);
 addEventListener('scroll', scrollHeader, { passive: true });
 addEventListener('resize', () => {
   if (activeMenu && mobile.matches) mega();
+  if (panel.open && $('.categories') && !$('.sublevel')) {
+    showCategory('schools', false);
+  }
 });
 document.addEventListener(
   'error',
@@ -314,5 +345,13 @@ document.addEventListener(
   },
   true,
 );
+reduce.addEventListener?.('change', () => {
+  if (reduce.matches) {
+    skipIntro();
+    disposeMotion?.();
+    unmount?.();
+    unmount = disposeMotion = null;
+  } else disposeMotion = mountMotion();
+});
 render();
 if (!panel.open) modalIntro();

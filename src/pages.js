@@ -286,6 +286,7 @@ function eclass() {
         'Το πρώτο μάθημα κάθε ενότητας είναι ανοικτό. Ο προσωπικός κωδικός για τη συνέχεια δίνεται από τη γραμματεία.',
         'The first lesson of each course is open. The office issues a personal code for further lessons.',
       ),
+      link(signedIn ? 'profile' : 'login', (signedIn ? L('profile') : L('login')) + icon('right'), 'btn'),
     ) +
     `<section class="wrap reading pad"><div>${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson')), i === 0))}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'profile'])}</aside></section>`
   );
@@ -433,7 +434,8 @@ function otherPage(id) {
     filter = bookLanguage;
     return bookPage();
   }
-  if (id === 'eclass' || id === 'login') return eclass();
+  if (id === 'eclass') return eclass();
+  if (id === 'login' || id === 'profile') return studentPage();
   if (id === 'team') return teamPage();
   if (id === 'post') return postPage(+part);
   if (id === 'search' || id === 'sitemap')
@@ -446,8 +448,6 @@ function otherPage(id) {
       '</div></section>'
     );
   if (id === 'faq') return pageTitle(L(id)) + '<section class="wrap pad narrow">' + faqs() + '</section>';
-  if (id === 'profile')
-    return pageTitle(L(id)) + '<section class="wrap pad narrow">' + confirmation() + '</section>';
   if (id === 'registration')
     return (
       pageTitle(L(id)) +
