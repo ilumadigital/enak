@@ -1,7 +1,8 @@
 <?php
-function summaryPanel(array $cart){
+function summaryPanel(array $cart,bool $paid=false){
     global $programs;
     echo '<div class="panel">';
+    if($paid)echo '<h2>'.t('Αρχική αγορά','Original purchase').'</h2>';
     foreach($cart['lines'] as $line){
         echo '<h3>'.h($programs[$line['course']][0]).'</h3>'.when($line['starts']).' · '.h(($line['venue']??'')?:t('Καλλιθέα','Kallithea'));
         echo '<p>'.t('Δίδακτρα','Tuition').' '.money($line['tuition']);
@@ -12,7 +13,7 @@ function summaryPanel(array $cart){
         if($line['course']==='beach')echo '<small>'.t('Εκτός συνόλου · κρατικά τέλη προς τη Λιμενική Αρχή και 380 € στη γραμματεία μόνο αν χρειαστεί σχολή ταχυπλόου.','Excluded · fees to the Port Authority and €380 at the office only if you require speedboat training.').'</small>';
     }
     echo h($cart['detail']??$cart['book']??'');
-    echo '<h3>'.t('Πληρώνεις σήμερα','Due today').' '.money($cart['total']).'</h3><small>'.t('Υπόλοιπο ΕΝΑΚ','ENAK balance').' 0 €</small></div>';
+    echo '<h3>'.($paid?t('Πληρώθηκε','Paid'):t('Πληρώνεις σήμερα','Due today')).' '.money($cart['total']).'</h3><small>'.t('Υπόλοιπο ΕΝΑΚ','ENAK balance').' 0 €</small></div>';
 }
 ?>
 <section class="checkout split"><div><div class="eyebrow"><em></em><?=t('Δοκιμή · Χωρίς χρέωση','Test · No charge')?></div>
@@ -87,7 +88,10 @@ form('simulate');hidden('ref',$ref); ?>
 if($cart['lines']): $student=row('SELECT dossier FROM students WHERE ref=?',[$ref]); ?>
 <p><?=t('Η θέση σου έχει κλείσει. Η γραμματεία ελέγχει χωριστά τον φάκελό σου. Η επιβεβαίωση δεν είναι φορολογικό παραστατικό ή τίτλος σπουδών.','Your place is booked. The office reviews your documents separately. This confirmation is neither a tax receipt nor a qualification.')?></p>
 <p><?=t('Φάκελος','File')?> · <?=$student['dossier']==='approved'?t('Εγκεκριμένος','Approved'):t('Σε αναμονή','Pending')?></p>
-<?php if($student['dossier']==='pending' && !row('SELECT id FROM documents WHERE ref=?',[$ref])): ?>
+<?php $currentClasses=assignedClasses($ref);
+echo '<h2>'.t('Τρέχον πρόγραμμα','Current schedule').'</h2>';
+foreach($currentClasses as $c)echo '<p>'.h($programs[$c['course']][0]).' · '.when($c['starts']).' '.h($c['venue']).'</p>';
+if($student['dossier']==='pending' && !row('SELECT id FROM documents WHERE ref=?',[$ref])): ?>
 <a href="/sample.txt" class="line" download><?=t('Λήψη δοκιμαστικού εγγράφου','Download sample document')?></a>
 <?php form('sample');hidden('ref',$ref); ?>
 <label><?=t('Ανεβάστε μόνο το δείγμα, χωρίς προσωπικά στοιχεία.','Upload the sample only. No personal data.')?><input name="sample" type="file" accept=".txt" required></label>
@@ -99,7 +103,7 @@ if($cart['lines']): $student=row('SELECT dossier FROM students WHERE ref=?',[$re
 <?php if(isset($_GET['calendar'])){
     ob_end_clean();header('Content-Type: text/calendar; charset=utf-8');header('Content-Disposition: attachment; filename=ENAK.ics');
     echo "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ENAK//Academy//EN\r\n";
-    foreach($cart['lines'] as $line){
+    foreach($currentClasses as $line){
         echo "BEGIN:VEVENT\r\nUID:class-".$line['id']."@enak.gr\r\nDTSTAMP:".gmdate('Ymd\THis\Z')."\r\nDTSTART:".gmdate('Ymd\THis\Z',strtotime($line['starts']))."\r\nSUMMARY:ENAK ".$programs[$line['course']][0]."\r\nEND:VEVENT\r\n";
     }
     exit("END:VCALENDAR\r\n");
@@ -110,6 +114,6 @@ if(isset($_GET['download'])){
     ob_end_clean();header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename=ENAK.pdf');readfile($file);exit;
 }
 ?><a class="btn" href="?ref=<?=h($ref)?>&amp;download=1"><?=t('Ιδιωτική λήψη','Private download')?></a>
-<?php endif;else:echo linkTo('contact',t('Γραμματεία','Office'),'line');endif;echo '</div>';summaryPanel($cart);
+<?php endif;else:echo linkTo('contact',t('Γραμματεία','Office'),'line');endif;echo '</div>';summaryPanel($cart,$state==='paid');
 endif; ?>
 </section>

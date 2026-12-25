@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__.'/catalogue.php';
 
 require_once __DIR__.'/gateway.php';
+require_once __DIR__.'/enrollment.php';
 
 function available(array $class): int {
     $occupied=sql("SELECT COUNT(*) FROM holds WHERE class_id=? AND (phase='booked' OR (phase='held' AND expires>?))",[$class['id'],time()])->fetchColumn();
@@ -84,7 +85,7 @@ function notifyLocal(string $ref,string $kind,array $info): void {
     sql("INSERT INTO outbox VALUES(?,?,?,'test')",[$ref,$kind,seal(encode($info))]);
 }
 
-// Only local synthetic events. There is deliberately no public payment webhook.
+// Only local synthetic events.
 function settleLocal(string $attempt,string $event,string $outcome,int $cents,string $currency='EUR',string $merchant='local'): string {
     check(getenv('ENAK_ENV')==='local' && $currency==='EUR' && $merchant==='local');
     check(in_array($outcome,['paid','cancelled','failed','refunded','timeout','expired'],true));

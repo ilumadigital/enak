@@ -39,14 +39,16 @@ field('fee','Εξέταση σε λεπτά του ευρώ',$c['fee']??0,'numbe
 <?php endforeach;
 elseif(in_array($tab,['orders','students'])):
 $students=$tab==='students';
+if($students)$destinations=catalogue();
 $join=$students?'JOIN students s ON s.ref=p.ref':'LEFT JOIN students s ON s.ref=p.ref';
 $status=$students?'s.dossier':'p.state';
 $rows=sql("SELECT p.*,s.dossier,a.txn FROM purchases p $join JOIN attempts a ON a.ref=p.ref WHERE p.ref LIKE ? OR a.txn LIKE ? OR $status=? ORDER BY p.created DESC LIMIT 16 OFFSET $offset",[$match,$match,$q])->fetchAll();
 foreach(array_slice($rows,0,15) as $p):
 $cart=json_decode($p['snapshot'],true); ?>
 <article><strong><?=h(substr($p['ref'],0,12))?></strong> · <?=h($students?$p['dossier']:$p['state'])?>
-<?php foreach($cart['lines'] as $l)echo '<p>'.$programs[$l['course']][0].' · '.when($l['starts']).'</p>';
+<?php if(!$students)foreach($cart['lines'] as $l)echo '<p>'.$programs[$l['course']][0].' · '.when($l['starts']).'</p>';
 if($students):
+require ROOT.'/app/student-controls.php';
 audit('record-read',$p['ref']);$person=json_decode(unseal($p['customer']),true);echo h($person['name'].' · '.$person['email']);
 $doc=row('SELECT id FROM documents WHERE ref=?',[$p['ref']]);
 if($doc){form('read-sample');hidden('id',$doc['id']);submit('Λήψη δείγματος');}

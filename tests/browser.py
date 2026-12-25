@@ -59,6 +59,7 @@ with sync_playwright() as pw:
     c.send('DOM.enable');c.send('CSS.enable')
     node=c.send('DOM.querySelector',{'nodeId':c.send('DOM.getDocument')['root']['nodeId'],'selector':'#glyphs'})['nodeId']
     print(c.send('CSS.getPlatformFontsForNode',{'nodeId':node}))
+    buyer=p
     student=buy(p,'beach-lifeguard','340 €')
     for w in [320,390,768,1440,1920]:
         p.set_viewport_size({'width':w,'height':844})
@@ -92,7 +93,16 @@ with sync_playwright() as pw:
         assert '345 €' in p.inner_text('main') and '13.01.2027' in p.inner_text('main')
     p.goto(base+'/ilumadmin/?tab=orders')
     assert '340 €' in p.inner_text('main')
-    print('ILUMADMIN price/schedule/snapshot OK')
+    p.goto(base+'/ilumadmin/?tab=students&q='+student.split('ref=')[1][:12])
+    p.locator('article summary').click()
+    p.select_option('[name=destination]','2-1')
+    p.check('[name=confirm]')
+    p.get_by_text('Επιβεβαίωση μεταφοράς').click()
+    assert '18.01.2027' in p.inner_text('article')
+    buyer.goto(student)
+    assert '18.01.2027' in buyer.inner_text('main') and '11.01.2027' in buyer.inner_text('.panel')
+    assert '20270118T080000Z' in buyer.request.get(student+'&calendar=1').text()
+    print('ILUMADMIN price/schedule/snapshot and reassigned calendar OK')
     p.goto(base+'/ilumadmin/?tab=content')
     p.fill('[name=summary]','Δοκιμή σελίδας')
     p.select_option('[name=photo]','pool.jpg')

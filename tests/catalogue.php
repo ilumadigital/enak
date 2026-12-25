@@ -49,3 +49,42 @@ check(!in_array($a,array_column(catalogue(),'id'),true));
 check((int)sql('SELECT COUNT(*) FROM class_versions WHERE class_id=?',[$a])->fetchColumn()===3);
 saveRate('pool',$initial+1,30);
 echo "Catalogue versions, expiry, stale quote, series rollback, permissions OK\n";
+
+$_SESSION=['staff'=>'test','role'=>'office'];
+$ids=[];
+foreach([10000,10000,11000,10000] as $i=>$amount){
+    sql("INSERT INTO classes(course,starts,capacity,tuition) VALUES('beach',?,1,?)",
+        [date('Y-m-d H:i:s',strtotime('+'.($i+10).' weeks',$base)),$amount]);
+    $ids[]=(int)$db->lastInsertId();
+}
+[$a,$b,$c,$d]=$ids;
+$purchase=reserve(token(),price([$a]),['email'=>'member@example.test'],'en');
+$attempt=row('SELECT * FROM attempts WHERE ref=?',[$purchase]);
+settleLocal($attempt['id'],token(),'paid',10000);
+$initial=row('SELECT * FROM purchases WHERE ref=?',[$purchase]);
+$other=reserve(token(),price([$d]),['email'=>'another@example.test'],'en');
+$_SESSION['role']='editor';
+blocked(fn()=>moveStudent($purchase,$a,$b,1,1));
+$_SESSION['role']='office';
+blocked(fn()=>moveStudent($purchase,$a,$c,1,1));
+blocked(fn()=>moveStudent($purchase,$a,$d,1,1));
+blocked(fn()=>moveStudent($purchase,$a,$b,1,2));
+blocked(fn()=>markAttendance($purchase,$a,1,0,'present'));
+check(assignedClasses($purchase)[0]['id']===$a);
+sql("INSERT INTO grants_private VALUES(?,'course-beach',?,0)",[$purchase,time()+3600]);
+moveStudent($purchase,$a,$b,1,1);
+blocked(fn()=>moveStudent($purchase,$a,$b,1,1));
+check(row('SELECT * FROM purchases WHERE ref=?',[$purchase])===$initial);
+check(row('SELECT expires FROM grants_private WHERE ref=?',[$purchase])['expires']===courseExpiry(assignedClasses($purchase)[0]));
+check(assignedClasses($purchase)[0]['id']===$b && price([$a])['total']===10000);
+blocked(fn()=>price([$b]));
+sql('UPDATE classes SET starts=? WHERE id=?',[date('Y-m-d H:i:s',time()-3600),$b]);
+markAttendance($purchase,$b,1,0,'absent');
+blocked(fn()=>markAttendance($purchase,$b,1,0,'present'));
+markAttendance($purchase,$b,1,1,'present');
+check(assignedClasses($purchase)[0]['present']===1);
+check(sql('SELECT COUNT(*) FROM attendance WHERE ref=?',[$purchase])->fetchColumn()===2);
+settleLocal($attempt['id'],token(),'refunded',10000);
+blocked(fn()=>markAttendance($purchase,$b,1,2,'absent'));
+check(!assignedClasses($purchase));
+echo "Transfer, grant expiry, frozen receipt, attendance and refund OK\n";

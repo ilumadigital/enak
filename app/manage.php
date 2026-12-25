@@ -85,15 +85,21 @@ function manage(string $action): void {
         issueOffer(getText('id'),getText('detail',1500),(int)getText('cents'),(int)strtotime(getText('expires')));return;
     case 'access':check(getText('confirm')==='yes');changeBook(getText('ref'),getText('mode'));return;
     case 'read-sample':downloadSample(getText('id'));
+    case 'move':
+        check(getText('confirm')==='yes' && preg_match('/^(\d+)-(\d+)$/D',getText('destination'),$dest)===1);
+        moveStudent(getText('ref'),(int)getText('id'),(int)$dest[1],(int)getText('rev'),(int)$dest[2]);
+        return;
+    case 'attendance':
+        markAttendance(getText('ref'),(int)getText('id'),(int)getText('rev'),(int)getText('previous'),getText('status'));
+        return;
     case 'approve':
         need('students');
         $ref=getText('ref');
         tx(function()use($ref){
             $p=row("SELECT * FROM purchases WHERE ref=? AND state='paid' FOR UPDATE",[$ref]);
             check($p && row('SELECT id FROM documents WHERE ref=?',[$ref]) && sql("UPDATE students SET dossier='approved' WHERE ref=? AND dossier='pending'",[$ref])->rowCount()===1);
-            foreach(json_decode($p['snapshot'],true)['lines'] as $line){
-                $days=['beach'=>21,'pool'=>4,'aid'=>1][$line['course']];
-                sql('INSERT INTO grants_private VALUES(?,?,?,0)',[$ref,'course-'.$line['course'],strtotime('+'.$days.' days',max(time(),strtotime($line['starts'])))]);
+            foreach(assignedClasses($ref) as $line){
+                sql('INSERT INTO grants_private VALUES(?,?,?,0)',[$ref,'course-'.$line['course'],courseExpiry($line)]);
             }
             audit('dossier-approval',$ref);
         });return;
