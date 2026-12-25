@@ -1,0 +1,120 @@
+function render(){
+ if(unmount){unmount();unmount=null}
+ closePanel();activeMenu='';filter='all';searchTerm='';
+ const bits=location.hash.replace(/^#\/?/,'').split('/');en=bits[0]==='en';if(en)bits.shift();
+ page=bits[0]||'home';part=bits[1]||'';
+ if(!Object.hasOwn(labels,page)&&page!=='post')page='error';
+ document.documentElement.lang=en?'en':'el';document.title=(page==='home'?title():page==='post'?tr(stories[+part]?.name||'404'):L(page))+' — '+mark();
+ $('.skip').textContent=t('Μετάβαση στο περιεχόμενο','Skip to content');
+ document.body.className=schools[page]?'school':'';
+ headerView();footerView();
+ content.innerHTML=page==='home'?homeView():page==='classes'?classPage():page==='schools'?schoolsPage():page==='compare'?comparePage():schools[page]?schoolPage(page):otherPage(page);
+ scrollTo({top:0,behavior:'instant'});content.focus({preventScroll:true});
+ if(page==='home'&&!reduce.matches&&!navigator.connection?.saveData){
+ const tube=$('#tube');try{unmount=mount(tube)}catch{tube.hidden=true}
+ }
+ if(page==='registration')checkout(0);
+}
+function visit(id){const hash='#/'+(en?'en/':'')+(id==='home'?'':id);if(location.hash===hash)render();else location.hash=hash}
+function applyFilter(id){
+ filter=id;
+ $$('.chip[data-act^="filter:"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.act==='filter:'+id)));
+ $('#filtered').innerHTML=['classes','home'].includes(page)?dates(page==='home'):mediaGrid();
+}
+function perform(a){
+ const [action,v,k,n]=a.split(':');const i=+v;
+ switch(action){
+ case 'menu':menuView();break;
+ case 'mega':mega(v);break;
+ case 'search':visit('search');break;
+ case 'lang':en=!en;skipIntro();visit(page+(part?'/'+part:''));modalIntro();break;
+ case 'cart':mega();checkout(0);break;
+ case 'skip':skipIntro();break;
+ case 'replay':modalIntro();break;
+ case 'close':closePanel();break;
+ case 'scroll':$('#'+v).scrollIntoView({behavior:reduce.matches?'instant':'smooth'});break;
+ case 'pick':choose(v);break;
+ case 'filter':applyFilter(v);break;
+ case 'film':filmView(i);break;
+ case 'stream':filmView(i,true);break;
+ case 'photo':photoView(i);break;
+ case 'person':person(i);break;
+ case 'buy':addItem(v,k,+n);break;
+ case 'remove':basket.splice(i,1);updateBadge();checkout(0);break;
+ case 'step':checkout(i);break;
+ case 'example':sample();break;
+ case 'dropPhoto':photo=null;checkout(2);break;
+ case 'retry':paymentView(quickOrder);break;
+ case 'fail':case 'cancel':paymentView(quickOrder,action);break;
+ case 'pay':simulate();break;
+ case 'print':printDoc(v);break;
+ case 'calendar':calendar();break;
+ case 'forget':receipt=null;$('#paper').innerHTML='';closePanel();if(page==='profile')render();break;
+ case 'answer':$('#result').textContent=v==='yes'?t('Σωστά!','Correct!'):t('Δοκίμασε ξανά.','Try again.');break;
+ case 'accept':paymentView({name:L('quote'),amount:50000});break;
+ case 'bookLang':bookLanguage=v;content.innerHTML=otherPage('books');break;
+ case 'book':{const [code,el,eng,cents,bi]=books[i];paymentView({name:bookLanguage==='en'&&i!==5?eng:el,amount:bookLanguage==='both'&&bi?bi:cents});break}
+ }
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-act],a');
+ if(!e.target.closest('header')&&activeMenu)mega();
+ if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)closePanel()}
+ if(!target)return;
+ if(target.dataset.act){perform(target.dataset.act);return}
+ if(target.classList.contains('skip')){e.preventDefault();content.focus();return}
+ if(target.hash?.startsWith('#/')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+ e.preventDefault();closePanel();mega();
+ if(location.hash===target.hash)render();else location.hash=target.hash
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(!intro.hidden){skipIntro();if(e.key==='Escape')return}
+ if(e.key==='Escape'&&activeMenu)mega();
+ if(panel.open&&$('.light',panel)&&['ArrowLeft','ArrowRight'].includes(e.key))photoView((+panel.dataset.photo+(e.key==='ArrowRight'?1:-1)+lightIds.length)%lightIds.length)
+});
+document.addEventListener('pointerover',e=>{const b=e.target.closest('.pick');if(b&&e.pointerType==='mouse')choose(b.dataset.act.slice(5))});
+document.addEventListener('focusin',e=>{const b=e.target.closest('.pick');if(b)choose(b.dataset.act.slice(5));if(!e.target.closest('header')&&activeMenu)mega()});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='query'){searchTerm=el.value;$('#filtered').innerHTML=page==='search'||page==='sitemap'?siteResults():mediaGrid()}
+ if(el.form?.id==='enrol'&&el.name)draft[el.name]=el.type==='checkbox'?el.checked:el.value;
+ if(el.name==='to')el.setCustomValidity('')
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.change)updateItem(el.dataset.change,el.value);
+ if(el.id==='offer'||el.id==='slot'){
+ selectedOffer=$('#offer').value;slot=+$('#slot').value;
+ $('#booking').innerHTML=booking(page);$('.fixedbuy').innerHTML=bottomBuy(page);
+ $('.school-top .actions .btn').dataset.act='buy:'+page+':'+selectedOffer+':'+slot;
+ $('#'+el.id).focus({preventScroll:true})
+ }
+ if(el.form?.id==='enrol'&&['invoice','level'].includes(el.name)){
+ const y=panel.scrollTop;draft[el.name]=el.value;checkout(2);panel.scrollTop=y;$('[name="'+el.name+'"]',panel).focus({preventScroll:true})
+ }
+ if(el.id==='photo'){
+ const file=el.files[0];if(!file)return;
+ if(file.size>5*1024*1024||!/[.](jpe?g|png|heic)$/i.test(file.name)){el.value='';photo=null;el.required=true;el.setCustomValidity(t('Επίλεξε JPG, PNG ή HEIC έως 5 MB.','Choose a JPG, PNG or HEIC up to 5 MB.'));el.reportValidity();return}
+ el.setCustomValidity('');photo={name:file.name};const y=panel.scrollTop;checkout(2);panel.scrollTop=y;
+ }
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='enrol'){if(!basket.length||clashes())return;if(step<3)checkout(step+1);else if(step===3)paymentView()}
+ if(e.target.id==='other')submitOther(e.target)
+});
+panel.addEventListener('close',()=>{if(!panel.open){++attempt;panel.replaceChildren();if(page==='profile')content.innerHTML=otherPage(page)}});
+addEventListener('afterprint',()=>$('#paper').replaceChildren());
+addEventListener('hashchange',render);
+addEventListener('scroll',scrollHeader,{passive:true});
+addEventListener('resize',()=>{if(activeMenu&&mobile.matches)mega()});
+document.addEventListener('error',e=>{
+ const im=e.target;if(im.tagName!=='IMG')return;
+ if(im.classList.contains('brand')){im.replaceWith(Object.assign(document.createElement('strong'),{textContent:mark()}));return}
+ if(!im.dataset.alt){im.dataset.alt='1';im.src=im.src===heroImg?uploads+images[44]:heroImg}
+ else im.style.visibility='hidden'
+},true);
+render();
+if(!panel.open)modalIntro();
+
