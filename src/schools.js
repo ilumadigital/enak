@@ -11,7 +11,7 @@ function homeView() {
  <div class="hero-copy">${eye(title())}<h1>${t('Γίνε<br>ναυαγοσώστης.', 'Become a<br>lifeguard.')}</h1>
  <div class="actions">${btn('scroll:dates', t('Δες τα τμήματα', 'View classes') + icon('down'), 'btn')}${play(18)}</div></div>
  <span class="signature">${mark()}　 /　 ${t('ΑΠΟ ΤΟ', 'SINCE')} 1996</span></section>
- <div class="wrap"><div class="strap"></div>
+ <div class="wrap">
  <section class="split choose"><div>${head(L('schools'), t('Πού θέλεις να εκπαιδευτείς;', 'Where will you train?'))}
  <div class="pickers">${join(schoolIds.slice(0, 3), (id, i) => btn('pick:' + id, '<small>0' + (i + 1) + '</small>' + shortName(id) + icon('right'), 'pick', 'aria-pressed="' + (selected === id) + '"'))}</div>
  <div class="actions">${more('schools', t('Όλες οι σχολές', 'All courses'))}${more('compare')}</div></div>
@@ -25,7 +25,7 @@ function homeView() {
 <path d="M105 266Q480 165 889 269" stroke="#f66162" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></svg></figure></section>
  ${instructorStrip()}
  ${cover(L('explore'), 'ENAK Rescue Team', 45, '', '<div class="actions">' + link('rescue', t('Εθελοντική δράση', 'Volunteer work'), 'btn') + more('coverage', t('Χρειάζομαι κάλυψη', 'I need lifeguard services')) + '</div>')}
- <section class="wrap space">${head(mark(), t('Ιστορίες της σχολής', 'Academy stories'))}${newsGrid([0, 1, 2])}<div class="actions">${more('news')}${more('career')}${more('eclass')}${more('books')}</div></section>
+ <section class="wrap space home-stories">${head(mark(), t('Ιστορίες της σχολής', 'Academy stories'))}${newsGrid([0, 1, 2])}<div class="actions">${more('news')}${more('career')}${more('eclass')}${more('books')}</div></section>
  <section class="wrap split space faq">${head(L('office'), L('faq'))}<div>${faqs(3)}${more('faq')}</div></section>`;
 }
 function selection(id) {

@@ -22,6 +22,12 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
     await go(lang);
     for (const [width, height] of sizes) {
       await p.setViewportSize({ width, height });
+      assert(
+        await p.evaluate(
+          () => Math.abs(document.querySelector('.hero').getBoundingClientRect().height - innerHeight) < 2,
+        ),
+        'hero ' + width + 'x' + height,
+      );
       const issues = await p.evaluate(() => {
         const results = [];
         function check(name, scope, selector) {
@@ -84,6 +90,23 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   await act('close');
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   await p.waitForSelector('.water.scrub');
+  assert.equal(await p.locator('.guide-leg').count(), 8);
+  assert.equal(await p.locator('.guide-leg.inverse').count(), 2);
+  assert(
+    await p.evaluate(
+      () =>
+        document.querySelector('.home-guide').getBoundingClientRect().bottom <=
+        document.querySelector('footer').getBoundingClientRect().top + 1,
+    ),
+  );
+  for (const selector of ['.choose', '.water', '.gear']) {
+    await p.evaluate(
+      (s) => scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY - 80),
+      selector,
+    );
+    await p.waitForTimeout(730);
+    await shot('guide' + selector.slice(1));
+  }
   for (const [width, height] of [
     [390, 844],
     [1440, 900],
@@ -113,6 +136,7 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   console.log('Bidirectional video seeking, reduced motion and instructor controls ok');
   await p.evaluate(() => scrollTo(0, 0));
   await go('login');
+  assert.equal(await p.locator('.home-guide').count(), 0);
   await p.waitForSelector('#student-login');
   await shot('signin1440');
   await p.setViewportSize({ width: 390, height: 844 });

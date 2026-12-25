@@ -310,6 +310,8 @@ const errors = [],
     await p.reload();
     await p.waitForTimeout(300);
     await shot('intro');
+    assert.equal(await p.locator('#intro .edge,#intro output,#intro .progress').count(), 0);
+    assert.equal(await p.locator('body > :first-child').getAttribute('id'), 'intro');
     assert.equal(
       await p.locator('#intro').evaluate((el) => getComputedStyle(el).backgroundColor),
       'rgb(255, 255, 255)',

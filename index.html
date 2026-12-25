@@ -529,7 +529,8 @@ header nav {
   overflow: hidden;
 }
 .hero {
-  min-height: clamp(615px, 95svh, 85vw);
+  min-height: 100vh;
+  min-height: 100dvh;
   padding: calc(var(--bar) + 60px) var(--g) clamp(60px, 10svh, 130px);
 }
 .background {
@@ -615,12 +616,6 @@ header nav {
   letter-spacing: 0.13em;
   font-weight: 550;
 }
-.strap {
-  width: 3px;
-  height: clamp(72px, 8vw, 140px);
-  background: var(--red);
-  margin-bottom: 2.3rem;
-}
 .split,
 .reading {
   display: grid;
@@ -629,6 +624,7 @@ header nav {
   align-items: center;
 }
 .choose {
+  padding-top: var(--space);
   grid-template-columns: 1fr 1.05fr;
 }
 .pick {
@@ -673,8 +669,7 @@ header nav {
 .sum,
 .fees > div,
 .bottom,
-.modalbar,
-.edge {
+.modalbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1368,30 +1363,8 @@ dt {
   display: grid;
   place-items: center;
   z-index: 100;
-  animation: safety 0.01s linear 3.2s forwards;
-}
-.edge {
-  position: absolute;
-  inset: 3.3vw 4vw auto;
-  letter-spacing: 0.1em;
-  font-size: 0.81rem;
-  font-weight: 550;
-}
-.edge button:hover {
-  color: var(--red);
-}
-.edge button {
-  padding: 0.65rem 0;
-  text-transform: uppercase;
-  letter-spacing: inherit;
-}
-.edge output {
-  display: inline-block;
-  width: 4ch;
-  font-variant-numeric: tabular-nums;
-}
-.edge.lower {
-  inset: auto 4vw 3.4vw;
+  overflow: hidden;
+  animation: safety 0.01s linear 6s forwards;
 }
 .phrase,
 .acronym {
@@ -1420,22 +1393,6 @@ dt {
   font-size: clamp(7rem, 15vw, 19rem);
   gap: 0;
   visibility: hidden;
-}
-.progress {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--red);
-  transform-origin: left;
-  animation: loading 1.8s linear both;
-}
-@keyframes loading {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 @keyframes slide {
   from {
@@ -1539,9 +1496,6 @@ dt {
   .hero h1 {
     font-size: 8.7vw;
   }
-  .hero {
-    min-height: 90svh;
-  }
   .hero:after {
     background: linear-gradient(#0009, transparent 30%, #0003 43%, #060403cd 92%);
   }
@@ -1597,7 +1551,6 @@ dt {
     bottom: 12px;
   }
   .hero {
-    min-height: max(555px, 94svh);
     padding-bottom: 7svh;
   }
   .hero .background {
@@ -1652,13 +1605,6 @@ dt {
   }
   .acronym {
     font-size: 27vw;
-  }
-  .edge {
-    inset: 6vw var(--g) auto;
-    font-size: 0.75rem;
-  }
-  .edge.lower {
-    inset: auto var(--g) 7vw;
   }
   h1,
   .cover h1 {
@@ -1750,9 +1696,6 @@ dt {
   }
   .school footer {
     padding-bottom: 86px;
-  }
-  .strap {
-    margin-bottom: 1.5rem;
   }
   .pickphoto img {
     aspect-ratio: 1.24;
@@ -2156,13 +2099,6 @@ header .account-link {
   .acronym {
     font-size: 15vw;
   }
-  .edge {
-    top: 3dvh;
-  }
-  .edge.lower {
-    top: auto;
-    bottom: 5dvh;
-  }
 }
 @media (min-width: 761px) and (max-height: 680px) {
   .fly img {
@@ -2529,9 +2465,6 @@ dialog.navigation {
     font-size: clamp(0.95rem, 4.8dvh, 1.6rem);
   }
 }
-.strap {
-  transform-origin: top;
-}
 .water {
   background: #121212;
   color: white;
@@ -2643,18 +2576,6 @@ dialog.navigation {
   gap: 0.8em;
   min-height: 44px;
   font-weight: 500;
-}
-.water-line {
-  display: none;
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--red);
-  transform-origin: left;
-  transform: scaleX(var(--drift, 0));
-}
-.scrub .water-line {
-  display: block;
 }
 #equipment {
   scroll-margin-top: var(--bar);
@@ -2839,6 +2760,91 @@ dialog.navigation {
   body:has(#intro:not([hidden])) .hero-copy,
   body:has(#intro:not([hidden])) .hero .eyebrow:before {
     animation: none;
+  }
+}
+
+main:has(.home-guide) {
+  position: relative;
+}
+.home-guide {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(var(--g), calc((100vw - 1780px) / 2));
+  overflow: clip;
+  pointer-events: none;
+  z-index: 4;
+}
+.guide-leg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: var(--red);
+  overflow: hidden;
+}
+.guide-leg.inverse {
+  color: white;
+}
+.guide-leg i {
+  position: absolute;
+  left: 50%;
+  margin-left: -1px;
+  width: 2px;
+  inset-block: 0;
+  background: currentColor;
+  transform-origin: top;
+}
+.guide-leg span {
+  position: absolute;
+  left: 50%;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  white-space: nowrap;
+  letter-spacing: 0.07em;
+  font-size: clamp(0.7rem, 0.86vw, 0.94rem);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.guide-leg.inverse span {
+  text-shadow: 0 1px 5px #000b;
+}
+html:has(#intro:not([hidden])) {
+  overflow: hidden;
+}
+#intro {
+  touch-action: none;
+  cursor: pointer;
+}
+.phrase span {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .guide-leg span {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-height: 540px) {
+  .hero {
+    padding-block: calc(var(--bar) + 10px) 7dvh;
+  }
+  .hero .eyebrow {
+    font-size: clamp(11px, 3.8dvh, 15px);
+    margin-bottom: 3.2dvh;
+  }
+  .hero h1 {
+    font-size: min(11vw, 14dvh);
+  }
+  .hero .actions {
+    margin-top: 5dvh;
+  }
+  .hero .btn,
+  .hero .film {
+    min-height: 42px;
+    font-size: 0.88rem;
+  }
+  .signature {
+    display: none;
   }
 }
 .sign-in {
@@ -3325,6 +3331,25 @@ dialog.navigation {
 </style>
 </head>
 <body>
+<div id="intro" hidden data-act="skip" role="button" tabindex="0"></div>
+<script>
+function paintIntro(english) {
+  const box=document.getElementById('intro');
+  const words=english?['HELLENIC','LIFEGUARD','ACADEMY']:['ΕΛΛΗΝΙΚΗ','ΝΑΥΑΓΟΣΩΣΤΙΚΗ','ΑΚΑΔΗΜΙΑ'];
+  const brand=english?'HLAC':'ΕΝΑΚ';
+  box.setAttribute('aria-label',words.join(' ')+(english?' — Skip intro':' — Παράλειψη εισαγωγής'));
+  box.dataset.lang=english?'en':'el';
+  box.innerHTML='<div class="phrase" aria-hidden="true">'+words.map((w,i)=>
+    '<span><b>'+w[0]+'</b>'+(i===2?'<b>'+w[1]+'</b>':'')+'<i>'+w.slice(i===2?2:1)+'</i></span>').join('')+
+    '</div><div class="acronym" aria-hidden="true">'+[...brand].map(l=>'<b>'+l+'</b>').join('')+'</div>';
+  box.hidden=false;
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate){
+  setTimeout(()=>{if(!window.enakReady)document.getElementById('intro').hidden=true},6000);
+  const firstPath=location.hash.slice(1).replace(/^\//,'');
+  paintIntro(firstPath.startsWith('en/') || new URLSearchParams(firstPath.split('?')[1] || (!firstPath?location.search:'')).get('lang')==='en');
+}
+</script>
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
 <header id="header"></header>
 <main id="content" tabindex="-1">
@@ -3334,7 +3359,6 @@ dialog.navigation {
 </main>
 <footer id="footer"></footer>
 <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
-<div id="intro" hidden></div>
 <div id="paper"></div>
 <script>
 'use strict';
@@ -4547,25 +4571,16 @@ function pageTitle(name, k = mark(), text = '') {
   return `<div class="wrap pagetitle">${eye(k)}<h1>${name}</h1>${text ? '<p>' + text + '</p>' : ''}</div>`;
 }
 function modalIntro() {
-  skipIntro();
-  if (reduce.matches || !Element.prototype.animate) return;
-  const words = en ? ['HELLENIC', 'LIFEGUARD', 'ACADEMY'] : ['ΕΛΛΗΝΙΚΗ', 'ΝΑΥΑΓΟΣΩΣΤΙΚΗ', 'ΑΚΑΔΗΜΙΑ'];
-  const brand = mark();
+  if (reduce.matches || !Element.prototype.animate) return skipIntro();
+  if (intro.hidden || intro.dataset.lang !== (en ? 'en' : 'el')) paintIntro(en);
   const token = ++introToken;
-  intro.innerHTML = `<div class="edge"><span>${mark()} / ${t('ΑΘΗΝΑ', 'ATHENS')}</span>${btn('skip', t('Παράλειψη', 'Skip'))}</div>
- <div class="phrase" aria-label="${words.join(' ')}">${join(words, (w, i) => '<span><b>' + w[0] + '</b>' + (i === 2 ? '<b>' + w[1] + '</b>' : '') + '<i>' + w.slice(i === 2 ? 2 : 1) + '</i></span>')}</div>
- <div class="acronym" aria-hidden="true">${join([...brand], (l) => '<b>' + l + '</b>')}</div>
- <div class="edge lower"><span>${t('ΑΠΟ ΤΟ 1996', 'SINCE 1996')}</span><span>${t('ΦΟΡΤΩΣΗ', 'LOADING')} <output>0%</output></span></div><div class="progress"></div>`;
-  intro.hidden = false;
   const ease = 'cubic-bezier(.76,0,.2,1)';
-  const a = performance.now();
-  function frame(now) {
-    if (token !== introToken) return;
-    $('output', intro).textContent = Math.min(100, Math.round((now - a) / 18)) + '%';
-    if (now - a < 1850) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  setTimeout(() => {
+  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const hero = $('main .background');
+  const ready = Promise.allSettled([document.fonts?.ready, hero?.decode?.()]);
+  // Avoid trapping the user behind a failed image request.
+  const exit = Promise.all([pause(1820), Promise.race([ready, pause(4100)])]);
+  Promise.all([pause(730), Promise.race([document.fonts?.ready, pause(850)])]).then(() => {
     if (token !== introToken) return;
     const targets = $$('.acronym b');
     $$('.phrase i').forEach((el) =>
@@ -4590,8 +4605,8 @@ function modalIntro() {
         { duration: 700, delay: 80, easing: ease, fill: 'forwards' },
       );
     });
-  }, 730);
-  setTimeout(() => {
+  });
+  exit.then(() => {
     if (token === introToken)
       intro.animate([{ transform: 'none' }, { transform: 'translateY(-101%)' }], {
         duration: 530,
@@ -4600,7 +4615,7 @@ function modalIntro() {
       }).onfinish = () => {
         if (token === introToken) skipIntro();
       };
-  }, 1820);
+  });
 }
 let introToken = 0;
 function skipIntro() {
@@ -4623,7 +4638,7 @@ function homeView() {
  <div class="hero-copy">${eye(title())}<h1>${t('Γίνε<br>ναυαγοσώστης.', 'Become a<br>lifeguard.')}</h1>
  <div class="actions">${btn('scroll:dates', t('Δες τα τμήματα', 'View classes') + icon('down'), 'btn')}${play(18)}</div></div>
  <span class="signature">${mark()}　 /　 ${t('ΑΠΟ ΤΟ', 'SINCE')} 1996</span></section>
- <div class="wrap"><div class="strap"></div>
+ <div class="wrap">
  <section class="split choose"><div>${head(L('schools'), t('Πού θέλεις να εκπαιδευτείς;', 'Where will you train?'))}
  <div class="pickers">${join(schoolIds.slice(0, 3), (id, i) => btn('pick:' + id, '<small>0' + (i + 1) + '</small>' + shortName(id) + icon('right'), 'pick', 'aria-pressed="' + (selected === id) + '"'))}</div>
  <div class="actions">${more('schools', t('Όλες οι σχολές', 'All courses'))}${more('compare')}</div></div>
@@ -4637,7 +4652,7 @@ function homeView() {
 <path d="M105 266Q480 165 889 269" stroke="#f66162" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></svg></figure></section>
  ${instructorStrip()}
  ${cover(L('explore'), 'ENAK Rescue Team', 45, '', '<div class="actions">' + link('rescue', t('Εθελοντική δράση', 'Volunteer work'), 'btn') + more('coverage', t('Χρειάζομαι κάλυψη', 'I need lifeguard services')) + '</div>')}
- <section class="wrap space">${head(mark(), t('Ιστορίες της σχολής', 'Academy stories'))}${newsGrid([0, 1, 2])}<div class="actions">${more('news')}${more('career')}${more('eclass')}${more('books')}</div></section>
+ <section class="wrap space home-stories">${head(mark(), t('Ιστορίες της σχολής', 'Academy stories'))}${newsGrid([0, 1, 2])}<div class="actions">${more('news')}${more('career')}${more('eclass')}${more('books')}</div></section>
  <section class="wrap split space faq">${head(L('office'), L('faq'))}<div>${faqs(3)}${more('faq')}</div></section>`;
 }
 function selection(id) {
@@ -5691,7 +5706,7 @@ function waterScene() {
       <h2><span class="motto">${t('Κάθε ανάσα<br>μετράει', 'Every breath<br>counts')}<i>.</i></span>
       <span class="water-mark">${mark()}<i>.</i></span></h2>
       <div class="water-actions">${play(22, 'Ocean Heroes')}${btn('scroll:equipment', t('Συνέχεια', 'Continue') + icon('down'), 'skip-water')}</div>
-    </div><div class="water-line" aria-hidden="true"></div>
+    </div>
   </div></section>`;
 }
 function instructorStrip() {
@@ -5771,7 +5786,6 @@ function mountMotion() {
   for (const el of targets) watcher.observe(el);
   const hero = $('.hero,.school-top .cover', content),
     photo = hero && $('.background', hero);
-  const strap = $('.strap', content);
   const water = $('.water'),
     video = water && $('video', water);
   let frame = 0,
@@ -5792,7 +5806,6 @@ function mountMotion() {
     if (photo && scrollY < hero.offsetHeight + innerHeight) {
       const y = clamp(scrollY / hero.offsetHeight);
       photo.style.transform = 'translate3d(0,' + y * 13 + '%,0) scale(' + (1 + y * 0.055) + ')';
-      if (strap) strap.style.transform = 'scaleY(' + clamp(0.19 + y * 3.6) + ')';
     }
     if (!water) return;
     const r = water.getBoundingClientRect(),
@@ -5852,7 +5865,86 @@ function mountMotion() {
     }
     water?.classList.remove('scrub', 'decoded');
     photo?.style.removeProperty('transform');
-    strap?.style.removeProperty('transform');
+  };
+}
+
+// The rail lives entirely inside main. Each segment inherits its section's contrast,
+// including when two backgrounds are visible at the same time.
+function mountGuide() {
+  if (!window.ResizeObserver) return;
+  const guide = document.createElement('div');
+  guide.className = 'home-guide';
+  guide.setAttribute('aria-hidden', 'true');
+  content.append(guide);
+  const parts = [
+    ['.choose', L('schools')],
+    ['#dates', L('classes')],
+    ['.water', t('Εκπαίδευση', 'Training'), true],
+    ['.gear', t('Εξοπλισμός', 'Equipment')],
+    ['.instructors', t('Εκπαιδευτές', 'Instructors')],
+    ['.cover', 'Rescue Team', true],
+    ['.home-stories', t('Ιστορίες', 'Stories')],
+    ['.faq', t('Ερωτήσεις', 'FAQ')],
+  ].map(([selector, title, dark]) => {
+    const segment = document.createElement('div');
+    segment.className = 'guide-leg' + (dark ? ' inverse' : '');
+    const line = document.createElement('i');
+    const label = document.createElement('span');
+    label.textContent = title;
+    segment.append(line, label);
+    guide.append(segment);
+    return { section: $(selector, content), segment, label, line };
+  });
+  let frame = 0,
+    dirty = true;
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
+  function resize() {
+    dirty = true;
+    request();
+  }
+  function draw() {
+    frame = 0;
+    const origin = content.getBoundingClientRect();
+    if (dirty) {
+      const starts = parts.map(({ section }) => section.getBoundingClientRect().top - origin.top);
+      const labels = parts.map(({ label }) => label.offsetHeight);
+      parts.forEach((g, i) => {
+        g.top = starts[i];
+        g.height = Math.max(0, (starts[i + 1] ?? origin.height) - g.top);
+        g.size = labels[i];
+        g.segment.style.top = g.top + 'px';
+        g.segment.style.height = g.height + 'px';
+      });
+      dirty = false;
+    }
+    const progress = innerHeight - Math.min(innerHeight * 0.37, Math.max(0, scrollY) * 0.5) - origin.top;
+    for (const g of parts) {
+      const length = reduce.matches ? g.height : Math.min(g.height, Math.max(0, progress - g.top));
+      if (g.prev === length) continue;
+      g.prev = length;
+      const show = length > g.size + 32;
+      const end = show ? length - g.size - 28 : length;
+      g.line.style.transform = 'scaleY(' + end / Math.max(1, g.height) + ')';
+      g.label.style.visibility = show ? 'visible' : 'hidden';
+      g.label.style.top = end + 14 + 'px';
+    }
+  }
+  const ro = new ResizeObserver(resize);
+  ro.observe(content);
+  parts.forEach((g) => ro.observe(g.section));
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', resize);
+  reduce.addEventListener('change', resize);
+  draw();
+  return () => {
+    ro.disconnect();
+    cancelAnimationFrame(frame);
+    removeEventListener('scroll', request);
+    removeEventListener('resize', resize);
+    reduce.removeEventListener('change', resize);
+    guide.remove();
   };
 }
 
@@ -6131,9 +6223,10 @@ function toggleLesson(id, index) {
   after.focus({ preventScroll: true });
 }
 
-let disposeMotion;
+let disposeMotion, disposeGuide;
 function render() {
   disposeMotion?.();
+  disposeGuide?.();
   if (unmount) {
     unmount();
     unmount = null;
@@ -6189,6 +6282,7 @@ function render() {
     }
   }
   disposeMotion = mountMotion();
+  disposeGuide = page === 'home' ? mountGuide() : null;
   if (page === 'registration') checkout(0);
 }
 function visit(id) {
@@ -6488,6 +6582,8 @@ reduce.addEventListener?.('change', () => {
 });
 render();
 if (!panel.open) modalIntro();
+else skipIntro();
+window.enakReady = true;
 
 </script>
 </body></html>

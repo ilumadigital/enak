@@ -86,13 +86,6 @@ header .account-link {
   .acronym {
     font-size: 15vw;
   }
-  .edge {
-    top: 3dvh;
-  }
-  .edge.lower {
-    top: auto;
-    bottom: 5dvh;
-  }
 }
 @media (min-width: 761px) and (max-height: 680px) {
   .fly img {
