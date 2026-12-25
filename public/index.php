@@ -14,6 +14,11 @@ set_exception_handler(function(Throwable $e){
 });
 require dirname(__DIR__).'/app/core.php';
 $path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
+if(!is_string($path)||!str_starts_with($path,'/')){http_response_code(400);exit;}
+if($path==='/payment/notify/'){
+    require ROOT.'/app/commerce.php';
+    require ROOT.'/app/notification.php';
+}
 if(PHP_SAPI==='cli-server' && preg_match('~^/(?:[a-z.-]+\.(?:css|js|svg)|fonts/[a-z.-]+\.woff2)$~D',$path) && is_file(__DIR__.$path))return false;
 if($path==='/sample.txt'){header('Content-Type: text/plain');header('Content-Disposition: attachment; filename=sample.txt');readfile(__DIR__.'/sample.txt');exit;}
 if($path==='/robots.txt'){header('Content-Type: text/plain');exit("User-agent: *\nDisallow: /\n");}
@@ -24,6 +29,7 @@ if(preg_match('~^/media/([a-z0-9_-]+\.(?:jpg|webp|png|mp4))$~iD',$path,$m)){
     readfile($file);exit;
 }
 session_save_path(STORE);
+session_name('ENAK_'.strtoupper(getenv('ENAK_ENV')));
 ini_set('session.use_strict_mode','1');
 session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>isset($_SERVER['HTTPS'])]);
 session_start();
@@ -38,6 +44,12 @@ require ROOT.'/app/actions.php';
 require ROOT.'/app/documents.php';
 require ROOT.'/app/entitlements.php';
 $admin=$slug==='ilumadmin';
+if(in_array($path,['/payment/return/','/payment/cancel/'],true)){
+    $last=$_SESSION['hpp']??null;
+    if(!$last || !isset($_SESSION['owned'][$last])){http_response_code(403);exit('ENAK · 403');}
+    $back=$_SESSION['hpp_lang']==='en'?'/en':'';
+    jump($back.'/order/?ref='.$last);
+}
 if($path==='/sitemap.xml'){
     header('Content-Type: application/xml');
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
@@ -69,6 +81,7 @@ try{
     $title=t('Έλεγχος στοιχείων','Check your details');
     $msg=match($e->getMessage()){
         'duplicate-class'=>t('Υπάρχει ήδη τμήμα αυτής της σχολής την ίδια ώρα. Η σειρά δεν αποθηκεύτηκε.','Duplicate class. No changes were made.'),
+        'gateway-disabled'=>t('Οι πληρωμές δεν έχουν ενεργοποιηθεί στο περιβάλλον δοκιμών.','Payments are disabled on this staging site.'),
         'full'=>t('Το τμήμα έκλεισε. Επίλεξε άλλη ημερομηνία.','This class is full. Choose another date.'),
         'email'=>t('Χρησιμοποίησε δοκιμαστικό email με κατάληξη .test','Use a test email ending in .test'),
         'changed'=>t('Τα στοιχεία άλλαξαν. Έλεγξε ξανά την τιμή και την ημερομηνία.','Details changed. Check the price and date again.'),

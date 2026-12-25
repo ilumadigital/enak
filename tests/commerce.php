@@ -59,7 +59,7 @@ $q=token();sql("INSERT INTO requests(id,kind,phase) VALUES(?,'business','new')",
 $id=issueOffer($q,'Test',15000,time()+900);
 sql('UPDATE offers SET expires=0 WHERE id=?',[$id]);rejects(fn()=>quotePrice($id));
 echo "Bundle, stale price and expired offer OK\n";
-require ROOT.'/app/XPayGreece.php';
+require_once ROOT.'/app/XPayGreece.php';
 $operation=['operationType'=>'CAPTURE','operationResult'=>'EXECUTED','orderId'=>'TEST01','operationId'=>'TX1','operationCurrency'=>'EUR','operationAmount'=>'30200'];
 $transport=function($method,$url,$uuid,$body)use(&$operation){
     expect(str_starts_with($url,'https://xpaysandbox.nexigroup.com/') && strlen($uuid)===36);

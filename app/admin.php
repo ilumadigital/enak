@@ -58,7 +58,7 @@ else: ?>
     echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση αλλαγής πρόσβασης</label>';
     echo '<button class="btn" name="mode" value="revoke">Ανάκληση</button><button class="btn" name="mode" value="reissue">Ανανέωση 24 ωρών</button></form>';
 }
-if(in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
+if(getenv('ENAK_ENV')==='local' && in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
 </article><?php endforeach;
 elseif($tab==='requests'):
 $rows=sql("SELECT * FROM requests WHERE kind LIKE ? OR phase=? OR id LIKE ? ORDER BY created DESC LIMIT 16 OFFSET $offset",[$match,$q,$match])->fetchAll();
@@ -67,8 +67,8 @@ foreach(array_slice($rows,0,15) as $r):audit('request-read',$r['id']); ?>
 <?php if($r['kind']==='business'):
 $offer=row('SELECT * FROM offers WHERE request_id=? AND revision=?',[$r['id'],$r['version']]);
 if($offer)echo '<p>v'.$offer['revision'].' · '.money($offer['cents']).' · '.h($offer['detail']).'</p>';
-if(empty($offer['accepted'])):
-if($offer && $offer['expires']>time())echo '<a class="line" href="/offer/?offer='.$offer['id'].'">Ιδιωτική προσφορά →</a>';
+if(empty($offer['accepted']) || $r['phase']==='failed'):
+if($offer && !$offer['accepted'] && $offer['expires']>time())echo '<a class="line" href="/offer/?offer='.$offer['id'].'">Ιδιωτική προσφορά →</a>';
 form('offer');hidden('id',$r['id']);field('detail','Αντικείμενο');field('cents','Ποσό σε λεπτά','','number');field('expires','Λήξη','','datetime-local');submit('Έκδοση προσφοράς');endif;endif; ?>
 </article><?php endforeach;
 elseif($tab==='content'):

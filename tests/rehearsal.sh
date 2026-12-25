@@ -25,3 +25,4 @@ python -u tests/browser.py
 "$TEST_PHP" tests/commerce.php
 "$TEST_PHP" tests/race.php
 "$TEST_PHP" tests/catalogue.php
+"$TEST_PHP" tests/gateway.php

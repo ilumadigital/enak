@@ -1,5 +1,6 @@
 <?php
 require dirname(__DIR__).'/app/core.php';
+if(in_array('--fixtures',$argv,true))check(getenv('ENAK_ENV')==='local','denied');
 check((int)sql("SELECT GET_LOCK('enak_schema',10)")->fetchColumn()===1);
 try {
     sql('CREATE TABLE IF NOT EXISTS migrations (name VARCHAR(100) PRIMARY KEY, checksum CHAR(64)) ENGINE=InnoDB');

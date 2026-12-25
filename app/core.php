@@ -3,14 +3,10 @@ declare(strict_types=1);
 
 date_default_timezone_set('Europe/Athens');
 const ROOT = __DIR__.'/..';
-if (PHP_VERSION_ID < 80300 || getenv('ENAK_ENV') !== 'local'
-    || (PHP_SAPI !== 'cli' && (PHP_SAPI !== 'cli-server' || !in_array($_SERVER['REMOTE_ADDR'], ['127.0.0.1','::1'],true)))) {
-    http_response_code(503);
-    exit("ENAK preview disabled\n");
-}
+require_once __DIR__.'/environment.php';
 if (!preg_match('/^[a-f0-9]{64}$/D',(string)getenv('ENAK_KEY'))) throw new LogicException('ENAK_KEY');
 define('STORE',realpath((string)getenv('ENAK_STORAGE')));
-if (!getenv('ENAK_STORAGE') || !STORE || str_starts_with(STORE,realpath(ROOT))) throw new LogicException('ENAK_STORAGE');
+if (!getenv('ENAK_STORAGE') || !STORE || !is_dir(STORE) || str_starts_with(STORE.'/',realpath(ROOT).'/')) throw new LogicException('ENAK_STORAGE');
 umask(0077);
 $db = new PDO(getenv('ENAK_DSN'),getenv('ENAK_USER'),(string)getenv('ENAK_PASSWORD'),[
     PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,

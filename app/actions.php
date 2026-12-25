@@ -39,12 +39,24 @@ function handle(string $action):never{
         $_SESSION['review']=['key'=>token(),'cart'=>$cart,'details'=>$details,'source'=>$source];
         jump(url('review'));
     case 'reserve':
+        check(getenv('ENAK_ENV')==='local' || sandboxEnabled(),'gateway-disabled');
         $review=$_SESSION['review']??null;
         check($review && getText('terms')==='yes' && hash_equals($review['key'],getText('key')));
         $ref=reserve($review['key'],$review['cart'],$review['details'],$lang);
         $_SESSION['owned'][$ref]=true;
+        if(sandboxEnabled()){
+            $_SESSION['hpp']=$ref;
+            $_SESSION['hpp_lang']=$lang;
+            $target=openHosted($ref,sandboxClient(),sandboxAccount(),getenv('ENAK_XPAY_HPP_HOST'));
+            if($target!==null){
+                // Only this redirect response can navigate outside the origin.
+                header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+                jump($target);
+            }
+        }
         jump(url('order').'?ref='.$ref);
     case 'simulate':
+        check(getenv('ENAK_ENV')==='local','denied');
         $ref=getText('ref');
         check(isset($_SESSION['owned'][$ref]),'denied');
         $p=row('SELECT a.id,p.cents,p.state FROM attempts a JOIN purchases p ON p.ref=a.ref WHERE a.ref=?',[$ref]);

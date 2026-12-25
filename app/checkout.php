@@ -42,10 +42,10 @@ else{
         echo '</select></label>';
     }
     $upgrade=money(currentRate('aid')['upgrade_cents']); $pct=currentRate('pool')['discount_percent'];
-    if($base==='aid'): ?>
+    if($base==='aid' && currentRate('aid')['upgrade_cents']>0): ?>
 <label><?=t('Πιστοποιητικό','Certificate')?><select name="option"><option value=""><?=t('Ελληνικό','Greek')?></option>
 <option value="efr" <?=($prior['cart']['option']??'')==='efr'?'selected':''?>>EFR +<?=$upgrade?></option><option value="dual" <?=($prior['cart']['option']??'')==='dual'?'selected':''?>><?=t('Ελληνικό και EFR','Greek and EFR')?> +<?=$upgrade?></option></select></label>
-<?php endif;if($base==='pool' && $pct): ?>
+<?php endif;if($base==='pool' && $pct && getenv('ENAK_ENV')==='local'): ?>
 <label><input name="discount" type="checkbox" <?=!empty($prior['cart']['lines'][0]['discount'])?'checked':''?>><?=t('Προσομοίωση εγκεκριμένης έκπτωσης '.$pct.'% στα δίδακτρα πισίνας','Simulate approved '.$pct.'% pool tuition discount')?></label>
 <?php endif;
 }
@@ -58,24 +58,32 @@ elseif($slug==='review'):
 $r=$_SESSION['review']??null;check((bool)$r); ?>
 <h1>02 / <?=h($title)?></h1><p><?=h(implode(' · ',array_filter($r['details'])))?></p>
 <a class="line" href="<?=url('checkout').'?'.h(http_build_query($r['source']))?>"><?=t('Διόρθωση','Edit')?></a>
-<?php form('reserve');hidden('key',$r['key']); ?>
+<?php if(getenv('ENAK_ENV')!=='local' && !sandboxEnabled()): ?>
+<p><?=t('Η προεπισκόπηση σταματά εδώ. Δεν έχει γίνει κράτηση ή χρέωση.','Preview ends here. No seat was reserved and no payment was made.')?></p>
+<?php else: form('reserve');hidden('key',$r['key']); ?>
 <label><input type="checkbox" required name="terms" value="yes"><?=t('Αποδέχομαι τη δοκιμαστική κράτηση χωρίς πραγματική χρέωση (έκδοση 1).','I agree to a test reservation without a real charge (version 1).')?></label>
-<?php submit(t('Κράτηση για δοκιμή','Reserve for test').' · '.money($r['cart']['total']));echo '</div>';summaryPanel($r['cart']);
+<?php $amount=money($r['cart']['total']);
+submit(sandboxEnabled()?t("Πληρωμή $amount με Nexi · sandbox","Pay $amount with Nexi · sandbox"):t('Κράτηση για δοκιμή','Reserve for test').' · '.$amount);
+endif;echo '</div>';summaryPanel($r['cart']);
 else:
 $ref=(string)($_GET['ref']??'');
 check(isset($_SESSION['owned'][$ref]),'denied');
 $order=row('SELECT * FROM purchases WHERE ref=?',[$ref]);
 $cart=json_decode($order['snapshot'],true);
 $state=$order['state'];
-$labels=['pending'=>t('Ελέγχουμε την πληρωμή σου','Checking your payment'),'paid'=>t('Η πληρωμή επιβεβαιώθηκε','Payment confirmed'),'review'=>t('Χρειάζεται έλεγχος από τη γραμματεία','Office review required'),'failed'=>t('Αποτυχία πληρωμής','Payment failed'),'cancelled'=>t('Η πληρωμή ακυρώθηκε','Payment cancelled'),'refunded'=>t('Επιστροφή χρημάτων','Refunded')];
+$labels=['expired'=>t('Η κράτηση έληξε','Reservation expired'),'pending'=>t('Ελέγχουμε την πληρωμή σου','Checking your payment'),'paid'=>t('Η πληρωμή επιβεβαιώθηκε','Payment confirmed'),'review'=>t('Χρειάζεται έλεγχος από τη γραμματεία','Office review required'),'failed'=>t('Αποτυχία πληρωμής','Payment failed'),'cancelled'=>t('Η πληρωμή ακυρώθηκε','Payment cancelled'),'refunded'=>t('Επιστροφή χρημάτων','Refunded')];
 ?>
 <h1>03 / <?=$labels[$state]?></h1><p>ENAK · <?=h(substr($ref,0,12))?></p>
 <?php if($state==='pending'):
+if(getenv('ENAK_ENV')==='local'):
 form('simulate');hidden('ref',$ref); ?>
 <p><?=t('Τοπικός προσομοιωτής','Local simulator')?></p>
 <?php foreach(['paid'=>t('Επιτυχία','Success'),'cancelled'=>t('Ακύρωση','Cancel'),'failed'=>t('Αποτυχία','Failure'),'timeout'=>t('Καθυστέρηση','Delay')] as $s=>$label)echo '<button class="btn" name="result" value="'.$s.'">'.$label.'</button>'; ?>
 </form>
-<?php elseif($state==='paid'):
+<?php else: ?>
+<p><?=t('Ο έλεγχος θα συνεχιστεί και αν κλείσεις το παράθυρο. Μην ξεκινήσεις άλλη πληρωμή.','Checks will continue if you close this window. Do not start another payment.')?></p>
+<a class="line" href="?ref=<?=h($ref)?>"><?=t('Ανανέωση κατάστασης','Refresh status')?></a>
+<?php endif;elseif($state==='paid'):
 if($cart['lines']): $student=row('SELECT dossier FROM students WHERE ref=?',[$ref]); ?>
 <p><?=t('Η θέση σου έχει κλείσει. Η γραμματεία ελέγχει χωριστά τον φάκελό σου. Η επιβεβαίωση δεν είναι φορολογικό παραστατικό ή τίτλος σπουδών.','Your place is booked. The office reviews your documents separately. This confirmation is neither a tax receipt nor a qualification.')?></p>
 <p><?=t('Φάκελος','File')?> · <?=$student['dossier']==='approved'?t('Εγκεκριμένος','Approved'):t('Σε αναμονή','Pending')?></p>
