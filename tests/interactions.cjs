@@ -85,7 +85,9 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   await p.locator('.instructors').scrollIntoViewIfNeeded();
   await shot('instructors390');
   await act('instructors:next');
-  await p.waitForFunction(() => document.querySelector('#teachers').scrollLeft > 100);
+  await p.waitForFunction(
+    () => document.querySelector('#teachers').firstElementChild.dataset.act === 'person:4',
+  );
   await click('.faculty[data-act="person:4"]');
   await p.waitForSelector('dialog[open]');
   await act('close');

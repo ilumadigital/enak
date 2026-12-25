@@ -75,17 +75,7 @@ function agenda(array $lessons,array $nav): string {
     }
     return table(['Ημερομηνία','Τμήμα','Μάθημα'],$out,'Δεν υπάρχουν προγραμματισμένα μαθήματα.');
 }
-function shell(string $title,string $body,string $class=''): void {
-    echo '<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="format-detection" content="telephone=no"><title>'.e($title).' · ILUMADMIN</title><link rel="stylesheet" href="/ilumadmin/app.css"><script defer src="/ilumadmin/app.js"></script></head><body class="'.$class.'">'.$body.'</body></html>';
-}
-function loginScreen(string $error): void {
-    shell('Είσοδος','<main class="locked"><div class="brand">ILUM<span>ADMIN</span></div><div class="over">ΕΝΑΚ / Προσωπικό</div><h1>Σύνδεση</h1>'.
-        ($error?'<p role="alert">'.e($error).'</p>':'').form('login').
-        input('email','Επαγγελματικό email','email','','required autocomplete="username"').
-        input('password','Κωδικός','password','','required autocomplete="current-password"').
-        input('otp','Κωδικός εφαρμογής Authenticator','text','','required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"').
-        submit('Είσοδος στο ILUMADMIN').'<a class="link" href="/">Επιστροφή στην ΕΝΑΚ</a></main>','gate');
-}
+require __DIR__.'/screens.php';
 function dashboard(PDO $db,array $u,array $nav): string {
     $trainer=$u['role']==='instructor';
     $cards=[];
@@ -97,11 +87,12 @@ function dashboard(PDO $db,array $u,array $nav): string {
         $cards[]=['students','Μαθητές',value($db,'SELECT COUNT(*) FROM enak_ia_students')];
         $cards[]=['students','Αναμονή έγκρισης',value($db,'SELECT COUNT(*) FROM enak_ia_enrolments WHERE approved=0')];
         if (isset($nav['leads'])) $cards[]=['leads','Ανοιχτά leads',value($db,"SELECT COUNT(*) FROM enak_ia_leads WHERE stage NOT IN ('lost','won')")];
-        if (isset($nav['sales'])) $cards[]=['sales','Εισπράξεις μήνα',euros((int)value($db,'SELECT SUM(cents) FROM enak_ia_receipts WHERE created_at>=?',[gmdate('Y-m-d H:i:s',strtotime(date('Y-m-01').' 00:00'))]))];
+        if ($u['role']==='office') $cards[]=['inbox','Νέα μηνύματα',value($db,'SELECT COUNT(*) FROM enak_ia_messages WHERE sender_id IS NULL AND seen=0')];
+        elseif (isset($nav['sales'])) $cards[]=['sales','Εισπράξεις μήνα',euros((int)value($db,'SELECT SUM(cents) FROM enak_ia_receipts WHERE created_at>=?',[gmdate('Y-m-d H:i:s',strtotime(date('Y-m-01').' 00:00'))]))];
     }
     $s='<div class="metrics">';
     foreach ($cards as [$page,$label,$amount]) $s.='<a href="'.url($page).'"><span>'.e($label).'</span><b>'.e($amount).'</b></a>';
-    $s.='</div><div class="grid">'.block('Πρόγραμμα',agenda(lessons($db,$u,0,true),$nav),linkTo('classes','Τμήματα'));
+    $s.='</div>'.roleOverview($db,$u,$nav).'<div class="grid">'.block('Πρόγραμμα',agenda(lessons($db,$u,0,true),$nav),linkTo('classes','Τμήματα'));
     if (isset($nav['leads'])) {
         $counts=array_column(rows($db,'SELECT stage, COUNT(*) AS n FROM enak_ia_leads GROUP BY stage'),'n','stage');
         $list='';
@@ -144,14 +135,14 @@ function studentsView(PDO $db,array $u,array $nav,int $offset): string {
             $list[]=[e($r['name']),IA_TRACKS[$r['track']],badge($r['approved']?'Εγκεκριμένο':'Εκκρεμεί',(bool)$r['approved']),
                 form('access',['id'=>$r['id'],'student'=>$id,'allow'=>1-$r['approved'],'revision'=>$r['revision']]).submit($r['approved']?'Ανάκληση':'Έγκριση','plain')];
         }
-        $s.=block('Δικαιώματα eClass','<p>Εσωτερική καταγραφή έγκρισης. Ο δημόσιος χώρος μαθητή παραμένει σε δοκιμαστική λειτουργία.</p>'.table(['Τμήμα','Σχολή','Κατάσταση','Ενέργεια'],$list));
+        $s.=block('Πρόσβαση MyENAK','<p>Η έγκριση ανοίγει το συγκεκριμένο τμήμα στον μαθητή. Για πρώτη είσοδο ορίζει κωδικό με το email εγγραφής.</p>'.table(['Τμήμα','Σχολή','Κατάσταση','Ενέργεια'],$list));
         if(isset($nav['attendance'])){
             $marks=[];
-            foreach(rows($db,'SELECT c.name,l.starts_at,m.mark FROM enak_ia_marks m JOIN enak_ia_lessons l ON l.id=m.lesson_id JOIN enak_ia_classes c ON c.id=l.class_id WHERE m.student_id=? ORDER BY l.starts_at DESC LIMIT 30',[$id]) as $row)
-                $marks[]=[e($row['name']),fmt($row['starts_at']),IA_MARKS[$row['mark']]];
-            $s.=block('Πρόσφατες παρουσίες',table(['Τμήμα','Ημερομηνία','Κατάσταση'],$marks));
+            foreach(rows($db,'SELECT c.name,l.starts_at,m.mark,g.score FROM enak_ia_marks m LEFT JOIN enak_ia_grades g ON g.lesson_id=m.lesson_id AND g.student_id=m.student_id JOIN enak_ia_lessons l ON l.id=m.lesson_id JOIN enak_ia_classes c ON c.id=l.class_id WHERE m.student_id=? ORDER BY l.starts_at DESC LIMIT 30',[$id]) as $row)
+                $marks[]=[e($row['name']),fmt($row['starts_at']),IA_MARKS[$row['mark']],$row['score']??'—'];
+            $s.=block('Πρόσφατες παρουσίες',table(['Τμήμα','Ημερομηνία','Κατάσταση','Βαθμός / 100'],$marks));
         }
-        return $s;
+        return $s.studentDetails($db,$student);
     }
     $lead=null;
     if (getId('lead') && isset($nav['leads'])) $lead=one($db,"SELECT * FROM enak_ia_leads WHERE id=? AND stage<>'won'",[getId('lead')]);
@@ -179,7 +170,7 @@ function classesView(PDO $db,array $u,array $nav): string {
         $list=[];
         foreach(rows($db,'SELECT s.id,s.name FROM enak_ia_enrolments e JOIN enak_ia_students s ON s.id=e.student_id WHERE e.class_id=? ORDER BY s.name',[$id]) as $r)
             $list[]=['#'.$r['id'],$editable?linkTo('students',$r['name'],['student'=>$r['id']]):e($r['name'])];
-        return $s.block('Μαθητές',table(['Κωδικός','Ονοματεπώνυμο'],$list));
+        return $s.block('Μαθητές',table(['Κωδικός','Ονοματεπώνυμο'],$list)).resourceView($db,$id,$editable);
     }
     if ($editable) $s.=block('Δημιουργία τμήματος',$trainers?form('course',[],'fields').input('name','Τμήμα','text','','maxlength="90" required').
         selectField('track','Σχολή',IA_TRACKS).selectField('trainer','Εκπαιδευτής',$trainers).
@@ -195,30 +186,34 @@ function attendanceView(PDO $db,array $u,array $nav,int $offset): string {
         return block('Επίλεξε μάθημα',agenda($list,$nav).moreRows('attendance',25,$offset,count($list)));
     }
     $lesson=assignedLesson($db,$u,$id);
-    $roster=rows($db,'SELECT s.id,s.name,m.mark FROM enak_ia_enrolments e JOIN enak_ia_students s ON s.id=e.student_id
-        LEFT JOIN enak_ia_marks m ON m.lesson_id=? AND m.student_id=s.id WHERE e.class_id=? ORDER BY s.name',[$id,$lesson['class_id']]);
+    $roster=rows($db,'SELECT s.id,s.name,m.mark,g.score FROM enak_ia_enrolments e JOIN enak_ia_students s ON s.id=e.student_id
+        LEFT JOIN enak_ia_marks m ON m.lesson_id=? AND m.student_id=s.id LEFT JOIN enak_ia_grades g ON g.lesson_id=m.lesson_id AND g.student_id=s.id WHERE e.class_id=? ORDER BY s.name',[$id,$lesson['class_id']]);
     $s='<p>'.fmt($lesson['starts_at']).' · '.e($lesson['place']).'</p>';
     $future=$lesson['starts_at']>date('Y-m-d H:i:s');
     if ($future) $s.='<p>Η καταχώριση ανοίγει με την έναρξη του μαθήματος.</p>';
     if (!$roster) $s.='<p>Δεν έχουν εγγραφεί ακόμα μαθητές.</p>';
-    if (!$future && $roster) $s.=form('marks',['lesson'=>$id,'revision'=>$lesson['revision']]).'<button class="plain" id="present" type="button">Όλοι παρόντες</button>';
+    $canEdit=!$future && $u['role']!=='office';
+    if ($canEdit && $roster) $s.=form('marks',['lesson'=>$id,'revision'=>$lesson['revision']]).'<button class="plain" id="present" type="button">Όλοι παρόντες</button>';
     foreach ($roster as $student) {
         $s.='<fieldset><legend>'.e($student['name']).' · #'.$student['id'].'</legend>';
-        if (!$future) foreach(IA_MARKS as $code=>$name)
+        if ($canEdit) foreach(IA_MARKS as $code=>$name)
             $s.='<label><input required type="radio" name="mark['.$student['id'].']" value="'.$code.'" '.($student['mark']===$code?'checked':'').'><span>'.$name.'</span></label>';
+        if (!$canEdit) $s.='<p>'.e(IA_MARKS[$student['mark']]??'—').' · '.e($student['score']??'—').'/100</p>';
         $s.='</fieldset>';
+        if ($canEdit) $s.='<div class="score">'.input('score['.$student['id'].']','Βαθμός / 100 · προαιρετικό','number',$student['score']??'','min="0" max="100" step="1"').'</div>';
     }
-    if (!$future && $roster) $s.=submit('Αποθήκευση παρουσιών');
+    if ($canEdit && $roster) $s.=submit('Αποθήκευση παρουσιών & βαθμών');
     return block($lesson['name'],$s,linkTo('attendance','Μαθήματα'));
 }
 function salesView(PDO $db,int $offset): string {
     $items=array_column(rows($db,"SELECT e.id,CONCAT(s.name,' · ',c.name) AS label FROM enak_ia_enrolments e JOIN enak_ia_students s ON s.id=e.student_id JOIN enak_ia_classes c ON c.id=e.class_id ORDER BY s.name"),'label','id');
     $s=block('Καταγραφή είσπραξης','<p>Καταχώρισε μόνο επιβεβαιωμένες εισπράξεις. Δεν γίνεται χρέωση κάρτας ή έκδοση απόδειξης.</p>'.
         ($items?form('receipt',[],'fields').selectField('enrolment','Εγγραφή',$items).input('amount','Ποσό σε ευρώ','text','','inputmode="decimal" required').
+        input('item','Πρόσθετη αγορά ή υπηρεσία','text','','maxlength="100"').input('renew','Ανανέωση','date','','').
         input('reference','Μοναδικός αρ. παραστατικού','text','','maxlength="64" required').'<label class="tick"><input name="confirmed" required type="checkbox" value="yes">Επιβεβαιώνω την είσπραξη</label>'.submit('Καταχώριση'):'<p>Δεν υπάρχουν εγγραφές σε τμήματα.</p>'));
     $lines=[];
-    foreach(rows($db,'SELECT r.*,s.name,c.name AS course FROM enak_ia_receipts r JOIN enak_ia_enrolments e ON e.id=r.enrolment_id JOIN enak_ia_students s ON s.id=e.student_id JOIN enak_ia_classes c ON c.id=e.class_id ORDER BY r.id DESC LIMIT 25 OFFSET '.$offset) as $r)
-        $lines[]=[fmt($r['created_at'].' UTC'),e($r['name']),e($r['course']),e($r['reference']),euros($r['cents'])];
+    foreach(rows($db,'SELECT r.*,s.name,c.name AS course,p.item FROM enak_ia_receipts r LEFT JOIN enak_ia_purchases p ON p.receipt_id=r.id JOIN enak_ia_enrolments e ON e.id=r.enrolment_id JOIN enak_ia_students s ON s.id=e.student_id JOIN enak_ia_classes c ON c.id=e.class_id ORDER BY r.id DESC LIMIT 25 OFFSET '.$offset) as $r)
+        $lines[]=[fmt($r['created_at'].' UTC'),e($r['name']),e($r['course']).'<small>'.e($r['item']??'Δίδακτρα').'</small>',e($r['reference']),euros($r['cents'])];
     return $s.block('Ιστορικό εισπράξεων',table(['Ημερομηνία','Μαθητής','Τμήμα','Αναφορά','Ποσό'],$lines).moreRows('sales',25,$offset,count($lines)));
 }
 function teamView(PDO $db,array $u): string {
@@ -253,6 +248,8 @@ function renderAdmin(PDO $db,array $u,array $nav,string $page,array $modules,str
         'classes'=>classesView($db,$u,$nav),
         'attendance'=>attendanceView($db,$u,$nav,$offset),
         'sales'=>salesView($db,$offset),
+        'security'=>securityView($db,$u),
+        'inbox'=>inbox($db,$offset),
         'team'=>teamView($db,$u),
         'features'=>featureView($modules),
         'audit'=>auditView($db,$offset),

@@ -1871,3 +1871,37 @@ dt {
     padding-right: 0.65em;
   }
 }
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 760px) {
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+@media (hover: none) {
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+html.pointer-mode :focus,
+html.pointer-mode fieldset input:focus + span {
+  outline: none;
+}
+html.pointer-mode :is(input, textarea, select):focus {
+  border-color: var(--muted, #626264);
+}

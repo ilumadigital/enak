@@ -23,6 +23,10 @@ function render() {
   const slug = name.replace(/^en\//, '').replace(/\/$/, '');
   const bits = (Object.hasOwn(legacy, slug) ? legacy[slug] : slug).split('/');
   page = bits[0] || 'home';
+  if (hosted && (page === 'login' || page === 'profile')) {
+    location.replace('/myenak/');
+    return;
+  }
   part = bits[1] || '';
   if (!Object.hasOwn(labels, page) && page !== 'post') page = 'error';
   document.documentElement.lang = en ? 'en' : 'el';
@@ -47,7 +51,7 @@ function render() {
               ? schoolPage(page)
               : otherPage(page);
   scrollTo({ top: 0, behavior: 'instant' });
-  content.focus({ preventScroll: true });
+  if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
   if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
     const tube = $('#tube');
     try {
@@ -359,3 +363,14 @@ render();
 if (!panel.open) modalIntro();
 else skipIntro();
 window.enakReady = true;
+
+// Preserve keyboard focus cues without drawing a ring on every touch or click.
+document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer-mode'), true);
+document.addEventListener(
+  'keydown',
+  (event) => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow'))
+      document.documentElement.classList.remove('pointer-mode');
+  },
+  true,
+);

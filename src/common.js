@@ -45,10 +45,13 @@ const icon = (id) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
 const btn = (a, txt, cls = '', attrs = '') =>
   `<button type="button" class="${cls}" data-act="${a}" ${attrs}>${txt}</button>`;
+const hosted = location.protocol === 'https:' || location.protocol === 'http:';
 const link = (id, txt = L(id), cls = '') =>
-  id === 'shop'
-    ? ext('https://shop.enak.gr/', txt, cls)
-    : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
+  hosted && /^(login|profile)(\/|$)/.test(id)
+    ? '<a href="/myenak/" class="' + cls + '">' + txt + '</a>'
+    : id === 'shop'
+      ? ext('https://shop.enak.gr/', txt, cls)
+      : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
 const ext = (url, txt, cls = 'line') =>
   `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
 const source = (path, txt = t('Στην ΕΝΑΚ', 'Open ENAK')) => ext('https://enak.gr/' + path + '/', txt);

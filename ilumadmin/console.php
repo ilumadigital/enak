@@ -41,8 +41,8 @@ function createIdentity(PDO $db,string $role,string $email,string $name, bool $r
     $pw=ask('Νέος κωδικός του λογαριασμού, 15–128 χαρακτήρες',true);
     if (mb_strlen($pw)<15 || mb_strlen($pw)>128 || !hash_equals($pw,ask('Επανάληψη κωδικού',true))) throw new RuntimeException('password');
     $hash=password_hash($pw,PASSWORD_ARGON2ID);
-    $secret=OTPHP\TOTP::generate(null,20)->getSecret();
-    $sealed=protectSeed($secret);
+    $secret=$role==='super'?OTPHP\TOTP::generate(null,20)->getSecret():null;
+    $sealed=$secret?protectSeed($secret):'';
     transaction($db,function() use($db,$email,$role,$name,$hash,$sealed,$rotate) {
         if ($rotate) {
             $id=value($db,'SELECT id FROM enak_ia_staff WHERE email=? FOR UPDATE',[$email]);
@@ -54,6 +54,10 @@ function createIdentity(PDO $db,string $role,string $email,string $name, bool $r
         }
         audit($db,null,$rotate?'cli.reset':'cli.create',(int)$id);
     });
+    if (!$secret) {
+        echo "Ο λογαριασμός χρησιμοποιεί εξαψήφιο κωδικό μέσω email.\n";
+        return;
+    }
     echo "Πρόσθεσε το κλειδί στην εφαρμογή Authenticator με μη αυτόματη εισαγωγή (TOTP, 6 ψηφία, 30 s). Εμφανίζεται μία φορά.\n";
     echo "TOTP ".$secret."\n";
 }
@@ -94,6 +98,9 @@ try {
         $target=one($db,'SELECT name,role,email FROM enak_ia_staff WHERE email=?',[strtolower($argv[2]??'')]);
         if (!$target) throw new RuntimeException('identity');
         createIdentity($db,$target['role'],$target['email'],$target['name'],true);
+    }
+    if ($cmd==='status') {
+        echo empty($cfg['mail_from'])?"Δεν έχει οριστεί αποστολέας email.\n":"Ο αποστολέας email έχει οριστεί. Έλεγξε την παράδοση με δοκιμαστικό χρήστη.\n";
     }
     echo 'Βάση και σχήμα v'.IA_SCHEMA.' έτοιμα. '.($cfg['safe_mode']?'Safe mode ON. Η είσοδος είναι κλειδωμένη.':'Safe mode OFF. Η είσοδος απαιτεί HTTPS και 2FA.')."\n";
 } catch (Throwable $e) {

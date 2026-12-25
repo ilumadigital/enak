@@ -1,11 +1,12 @@
-# Public front end and allowlisted staff entry points.
+# Public site and independent staff/student app scopes.
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^\.well-known/ - [L]
-RewriteRule ^ilumadmin/?$ ilumadmin/index.php [L]
-RewriteRule ^ilumadmin/(?:index\.php|app\.css|app\.js)$ - [L]
+RewriteRule ^(ilumadmin|myenak)$ /$1/ [R=308,L]
+RewriteRule ^(ilumadmin|myenak)/$ $1/index.php [L]
+RewriteRule ^(ilumadmin|myenak)/(?:index\.php|app\.(?:css|js|webmanifest)|sw\.js|icon-(?:192|512)\.png)$ - [L]
 RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
-RewriteRule ^(?:index\.html|app\.webmanifest)$ - [L]
+RewriteRule ^index\.html$ - [L]
 RewriteRule ^ - [F]
 </IfModule>
 <IfModule mod_mime.c>

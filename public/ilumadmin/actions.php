@@ -50,9 +50,11 @@ function save(PDO $db,string $action): array {
         $page=[
             'lead'=>'leads','follow'=>'leads','student'=>'students','join'=>'students','access'=>'students',
             'course'=>'classes','lesson'=>'classes','assign'=>'classes','marks'=>'attendance',
+            'forget'=>'security','resource'=>'classes','unpublish'=>'classes','award'=>'students','revokeAward'=>'students',
+            'photo'=>'students','removePhoto'=>'students','reply'=>'inbox','seen'=>'inbox',
             'receipt'=>'sales','staff'=>'team','module'=>'features'
         ][$action]??'';
-        if (!isset($available[$page]) || ($u['role']==='instructor' && $action!=='marks')) throw new Denied();
+        if (!isset($available[$page]) || ($u['role']==='instructor' && !in_array($action,['marks','forget'],true))) throw new Denied();
         $target=0;
         $jump=[];
         $event=$action;
@@ -82,6 +84,7 @@ function save(PDO $db,string $action): array {
                 }
                 run($db,'INSERT INTO enak_ia_students(name,email,lead_id) VALUES(?,?,?)',[field('name'),$email,$lead]);
                 $target=(int)$db->lastInsertId();
+                run($db,'INSERT INTO enak_ia_portal(id) VALUES(?)',[$target]);
                 if (!empty($_POST['class'])) enrol($db,$target,number('class'));
                 $jump=['student'=>$target];
                 break;
@@ -96,6 +99,10 @@ function save(PDO $db,string $action): array {
                 changed(run($db,'UPDATE enak_ia_enrolments SET approved=?,revision=revision+1 WHERE id=? AND revision=? AND student_id=?',
                     [$allow,$target,number('revision'),number('student')]));
                 $jump=['student'=>number('student')];
+                if (!$allow) {
+                    run($db,'UPDATE enak_ia_portal SET revision=revision+1 WHERE id=?',[number('student')]);
+                    run($db,"DELETE FROM enak_ia_devices WHERE area='student' AND account_id=?",[number('student')]);
+                }
                 $event.=$allow?'.grant':'.revoke';
                 break;
             case 'course':
@@ -118,7 +125,50 @@ function save(PDO $db,string $action): array {
                 run($db,'INSERT INTO enak_ia_lessons(class_id,starts_at,place) VALUES(?,?,?)',[$class,dateInput('date',true),field('place')]);
                 $jump=['class'=>$class];
                 break;
+            case 'forget':
+                $target=number('id');
+                forgetDevice($db,$u,$target);
+                break;
+            case 'resource':
+                $class=number('class');
+                run($db,'INSERT INTO enak_ia_resources(class_id,title,body) VALUES(?,?,?)',[$class,field('title'),field('body',8000)]);
+                $jump=['class'=>$class];
+                break;
+            case 'unpublish':
+                $target=number('id');
+                changed(run($db,'UPDATE enak_ia_resources SET active=0 WHERE id=? AND class_id=? AND active=1',[$target,number('class')]));
+                $jump=['class'=>number('class')];
+                break;
+            case 'reply':
+            case 'seen':
+                $target=number('student');
+                if ($action==='reply') run($db,'INSERT INTO enak_ia_messages(student_id,sender_id,body) VALUES(?,?,?)',[$target,$u['id'],field('body',2000)]);
+                run($db,'UPDATE enak_ia_messages SET seen=1 WHERE student_id=? AND sender_id IS NULL AND id<=?',[$target,number('last')]);
+                $jump=['student'=>$target];
+                break;
+            case 'photo':
+            case 'removePhoto':
+                $target=number('student');
+                run($db,'UPDATE enak_ia_portal SET photo=? WHERE id=?',[$action==='photo'?readPortrait():null,$target]);
+                $jump=['student'=>$target];
+                break;
+            case 'award':
+                $from=dateInput('issued');
+                $to=dateInput('expires');
+                if (!$from || $from>date('Y-m-d') || ($to && $to<$from)) throw new InvalidInput('Έλεγξε τις ημερομηνίες της άδειας.');
+                $enrolment=number('enrolment');
+                if (!value($db,'SELECT id FROM enak_ia_enrolments WHERE id=? AND student_id=? AND approved=1 FOR UPDATE',[$enrolment,number('student')])) throw new Denied();
+                run($db,'INSERT INTO enak_ia_awards(enrolment_id,title,serial,issuer,issued,expires) VALUES(?,?,?,?,?,?)',
+                    [$enrolment,field('title',100),field('serial',64),field('issuer',100),$from,$to]);
+                $jump=['student'=>number('student')];
+                break;
+            case 'revokeAward':
+                $target=number('id');
+                changed(run($db,'UPDATE enak_ia_awards a JOIN enak_ia_enrolments e ON a.enrolment_id=e.id SET a.active=0 WHERE a.id=? AND e.student_id=? AND a.active=1',[$target,number('student')]));
+                $jump=['student'=>number('student')];
+                break;
             case 'marks':
+                if ($u['role']==='office') throw new Denied();
                 $target=number('lesson');
                 $lesson=assignedLesson($db,$u,$target,true);
                 if ($lesson['starts_at']>date('Y-m-d H:i:s')) throw new InvalidInput('Το μάθημα δεν έχει ξεκινήσει ακόμα.');
@@ -126,7 +176,17 @@ function save(PDO $db,string $action): array {
                 $marks=$_POST['mark']??[];
                 if (!$ids || !is_array($marks) || count($marks)!==count($ids)) throw new InvalidInput('Χρειάζεται μία επιλογή για κάθε μαθητή. Έλεγξε τη λίστα.');
                 changed(run($db,'UPDATE enak_ia_lessons SET revision=revision+1 WHERE id=? AND revision=?',[$target,number('revision')]));
+                $scores=$_POST['score']??[];
+                if (!is_array($scores) || array_diff(array_keys($scores),$ids)) throw new Denied();
                 foreach ($ids as $id) {
+                    if (array_key_exists($id,$scores)) {
+                        $score=$scores[$id];
+                        if ($score==='') run($db,'DELETE FROM enak_ia_grades WHERE lesson_id=? AND student_id=?',[$target,$id]);
+                        elseif (is_string($score) && preg_match('/^(?:[0-9]{1,2}|100)$/D',$score))
+                            run($db,'INSERT INTO enak_ia_grades(lesson_id,student_id,score,actor_id) VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE score=?,actor_id=?',
+                                [$target,$id,$score,$u['id'],$score,$u['id']]);
+                        else throw new InvalidInput('Ο βαθμός πρέπει να είναι ακέραιος από 0 έως 100.');
+                    }
                     $mark=$marks[$id]??null;
                     if (!is_string($mark) || !isset(IA_MARKS[$mark])) throw new InvalidInput('Συμπλήρωσε την παρουσία κάθε μαθητή.');
                     run($db,'INSERT INTO enak_ia_marks(lesson_id,student_id,mark,actor_id) VALUES(?,?,?,?)
@@ -141,6 +201,10 @@ function save(PDO $db,string $action): array {
                 if ($cents<1 || field('confirmed')!=='yes') throw new InvalidInput('Χρειάζεται θετικό ποσό και επιβεβαίωση.');
                 run($db,'INSERT INTO enak_ia_receipts(enrolment_id,cents,reference,actor_id) VALUES(?,?,?,?)',
                     [number('enrolment'),$cents,field('reference',64),$u['id']]);
+                $target=(int)$db->lastInsertId();
+                $item=field('item',100,false);
+                $renew=dateInput('renew');
+                if ($item!=='' || $renew) run($db,'INSERT INTO enak_ia_purchases(receipt_id,item,renew) VALUES(?,?,?)',[$target,$item?:'Δίδακτρα',$renew]);
                 break;
             case 'staff':
                 $target=number('id');

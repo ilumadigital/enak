@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use OTPHP\TOTP;
-
-const IA_SCHEMA = 1;
+const IA_SCHEMA = 2;
 const IA_OWNER = 'support@iluma.gr';
 const IA_ROLES = ['super'=>'ILUMA Super Admin', 'director'=>'Διοίκηση', 'office'=>'Γραμματεία', 'instructor'=>'Εκπαιδευτής'];
 const IA_TRACKS = ['beach'=>'Ναυαγοσώστης Ακτής', 'pool'=>'Ναυαγοσώστης Πισίνας', 'aid'=>'Πρώτες Βοήθειες', 'boat'=>'Ταχύπλοο', 'swim'=>'Κολύμβηση'];
@@ -126,10 +124,14 @@ function startSession(): void {
     ini_set('session.use_trans_sid','0');
     ini_set('session.gc_maxlifetime','1800');
     ini_set('session.save_handler','files');
-    session_name('__Host-ENAKadmin');
+    session_name(IA_STUDENT?'__Host-MyENAK':'__Host-ENAKadmin');
     session_save_path($dir);
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','domain'=>'','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
     if (!session_start()) throw new RuntimeException('session');
+    if (($_SESSION['area']??null)!==AREA) {
+        if (!session_regenerate_id(true)) throw new RuntimeException('session');
+        $_SESSION=['area'=>AREA];
+    }
     $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 }
 function signOut(): void {
@@ -152,41 +154,6 @@ function currentStaff(PDO $db, bool $lock=false): ?array {
     return $staff;
 }
 
-function login(PDO $db,string $email,#[SensitiveParameter] string $password,#[SensitiveParameter] string $otp): bool {
-    $email=strtolower(trim($email));
-    $now=time();
-    $allowed=transaction($db,function() use($db,$email,$now){
-        $ok=true;
-        foreach (['ip:'.($_SERVER['REMOTE_ADDR']??'')=>35, 'email:'.$email=>8] as $source=>$max) {
-            $key=hash_hmac('sha256',$source,masterKey());
-            run($db,'INSERT INTO enak_ia_limits(bucket,expires,hits) VALUES(?,?,1)
-                ON DUPLICATE KEY UPDATE hits=IF(expires<=?,1,hits+1), expires=IF(expires<=?,?,expires)',
-                [$key,$now+900,$now,$now,$now+900]);
-            if (value($db,'SELECT hits FROM enak_ia_limits WHERE bucket=?',[$key])>$max) $ok=false;
-        }
-        if (random_int(1,50)===1) run($db,'DELETE FROM enak_ia_limits WHERE expires<? LIMIT 250',[$now]);
-        return $ok;
-    });
-    if (!$allowed) return false;
-    $row=one($db,'SELECT * FROM enak_ia_staff WHERE email=? AND active=1',[$email]);
-    $hash=$row['password_hash']??value($db,"SELECT password_hash FROM enak_ia_staff WHERE role='super' LIMIT 1");
-    $correct=password_verify($password,$hash);
-    if (!$correct || !$row || !preg_match('/\A[0-9]{6}\z/',$otp) || ($row['role']==='super' && $email!==IA_OWNER)) return false;
-    $totp=TOTP::createFromSecret(readSeed($row['otp_seed']));
-    $counter=intdiv($now,30);
-    if (!$totp->verify($otp,$now)) return false;
-    $success=transaction($db,function() use($db,$row,$counter) {
-        $count=run($db,'UPDATE enak_ia_staff SET last_otp=?,last_login=UTC_TIMESTAMP()
-            WHERE id=? AND revision=? AND active=1 AND last_otp<?',[$counter,$row['id'],$row['revision'],$counter])->rowCount();
-        if ($count) audit($db,$row['id'],'login');
-        return $count===1;
-    });
-    if (!$success) return false;
-    if (!session_regenerate_id(true)) throw new RuntimeException('session');
-    $_SESSION=['uid'=>$row['id'],'revision'=>$row['revision'],'start'=>$now,'last'=>$now,'csrf'=>bin2hex(random_bytes(32))];
-    return true;
-}
-
 function modules(PDO $db,bool $lock=false): array {
     $items=rows($db,'SELECT module,enabled FROM enak_ia_features ORDER BY module'.($lock?' FOR UPDATE':''));
     return array_column($items,'enabled','module');
@@ -199,9 +166,11 @@ function pages(array $who,array $features): array {
         $all['students']='Μαθητές';
     }
     $all['classes']='Τμήματα';
-    if (!empty($features['attendance'])) $all['attendance']='Παρουσίες';
+    if (!empty($features['attendance'])) $all['attendance']='Παρουσίες & βαθμοί';
     if ($role!=='instructor' && !empty($features['sales'])) $all['sales']='Εισπράξεις';
     if (in_array($role,['director','super'],true)) $all['team']='Ομάδα';
     if ($role==='super') $all+=['features'=>'Λειτουργίες','audit'=>'Ιστορικό'];
+    if ($role!=='instructor') $all['inbox']='Μηνύματα';
+    $all['security']='Ασφάλεια';
     return $all;
 }

@@ -34,3 +34,25 @@ document.querySelectorAll('table').forEach((table) => {
   });
   table.before(search);
 });
+
+// Pages share a script but register separate service workers and install identities.
+const appRoot = location.pathname.startsWith('/myenak/') ? '/myenak/' : '/ilumadmin/';
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(appRoot + 'sw.js', { scope: appRoot }).catch(() => {});
+}
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) location.reload();
+});
+const thread = document.querySelector('.thread');
+if (thread) thread.scrollTop = thread.scrollHeight;
+
+// Preserve keyboard focus cues without drawing a ring on every touch or click.
+document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer-mode'), true);
+document.addEventListener(
+  'keydown',
+  (event) => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow'))
+      document.documentElement.classList.remove('pointer-mode');
+  },
+  true,
+);
