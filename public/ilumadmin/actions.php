@@ -52,13 +52,17 @@ function save(PDO $db,string $action): array {
             'course'=>'classes','lesson'=>'classes','assign'=>'classes','marks'=>'attendance',
             'forget'=>'security','resource'=>'classes','unpublish'=>'classes','award'=>'students','revokeAward'=>'students',
             'photo'=>'students','removePhoto'=>'students','reply'=>'inbox','seen'=>'inbox',
-            'receipt'=>'sales','staff'=>'team','module'=>'features'
+            'cmsEntry'=>'articles','cmsMedia'=>'media','receipt'=>'sales','staff'=>'team','module'=>'features'
         ][$action]??'';
         if (!isset($available[$page]) || ($u['role']==='instructor' && !in_array($action,['marks','forget'],true))) throw new Denied();
         $target=0;
         $jump=[];
         $event=$action;
         switch ($action) {
+            case 'cmsEntry':
+            case 'cmsMedia':
+                [$target,$jump]=cmsSave($db,$action);
+                break;
             case 'lead':
                 $contact=field('contact',190);
                 if (!filter_var($contact,FILTER_VALIDATE_EMAIL) && !preg_match('/^\+?[\d ()-]{7,24}$/D',$contact)) throw new InvalidInput('Συμπλήρωσε email ή τηλέφωνο.');

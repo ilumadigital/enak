@@ -50,6 +50,10 @@ try {
     require __DIR__.'/school.php';
     if (IA_STUDENT) require __DIR__.'/portal.php';
     require __DIR__.'/views.php';
+    if (!IA_STUDENT) {
+        require __DIR__.'/content.php';
+        require __DIR__.'/editor.php';
+    }
     $db=database($cfg);
     unset($cfg);
     ready($db);
@@ -90,6 +94,19 @@ try {
         $nav=pages($user,$modules);
         $page=$_GET['p']??'home';
         if (!is_string($page) || !isset($nav[$page])) throw new Denied();
+        if ($page==='media' && isset($_GET['file'])) {
+            $m=one($db,'SELECT * FROM enak_cms_media WHERE id=?',[getId('file')]);
+            if (!$m || !$m['storage']) throw new Denied();
+            cmsSend($m,isset($_GET['download']));
+        }
+        if ($page==='media' && isset($_GET['picker'])) {
+            $q=cmsQuery();
+            $found=rows($db,"SELECT id,title,mime,alt FROM enak_cms_media WHERE hidden=0 AND storage IS NOT NULL
+                AND (title LIKE ? OR id=? OR source_path LIKE ?) ORDER BY (id=?) DESC,id DESC LIMIT 12",["%$q%",(int)$q,"%$q%",(int)$q]);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode($found,JSON_THROW_ON_ERROR);
+            exit;
+        }
         renderAdmin($db,$user,$nav,$page,$modules,$error);
     }
 } catch (Denied) {

@@ -29,9 +29,11 @@ function render() {
   }
   part = bits[1] || '';
   if (!Object.hasOwn(labels, page) && page !== 'post') page = 'error';
+  selectStories();
+  document.querySelector('meta[data-article]')?.remove();
   document.documentElement.lang = en ? 'en' : 'el';
   document.title =
-    (page === 'home' ? title() : page === 'post' ? tr(stories[+part]?.name || '404') : L(page)) +
+    (page === 'home' ? title() : page === 'post' ? tr(currentStory(part)?.name || '404') : L(page)) +
     ' — ' +
     mark();
   $('.skip').textContent = t('Μετάβαση στο περιεχόμενο', 'Skip to content');
@@ -50,6 +52,8 @@ function render() {
             : schools[page]
               ? schoolPage(page)
               : otherPage(page);
+  const copy = document.querySelector('.native-copy');
+  if (copy) loadBody(currentStory(part),copy);
   scrollTo({ top: 0, behavior: 'instant' });
   if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
   if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
@@ -346,7 +350,7 @@ document.addEventListener(
     }
     if (!im.dataset.alt) {
       im.dataset.alt = '1';
-      im.src = im.src === heroImg ? uploads + images[44] : heroImg;
+      im.src = localAsset(im.src === heroImg ? uploads + images[44] : heroImg);
     } else im.style.visibility = 'hidden';
   },
   true,
@@ -359,10 +363,16 @@ reduce.addEventListener?.('change', () => {
     unmount = disposeMotion = null;
   } else disposeMotion = mountMotion();
 });
-render();
-if (!panel.open) modalIntro();
-else skipIntro();
-window.enakReady = true;
+function startWebsite() {
+  const iconLink = document.querySelector('link[rel=icon]');
+  if (iconLink) iconLink.href = localAsset(logo);
+  render();
+  if (!panel.open) modalIntro();
+  else skipIntro();
+  window.enakReady = true;
+}
+if (hosted) loadContent().then(startWebsite);
+else startWebsite();
 
 // Preserve keyboard focus cues without drawing a ring on every touch or click.
 document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer-mode'), true);

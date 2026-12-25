@@ -168,7 +168,7 @@ function pages(array $who,array $features): array {
     $all['classes']='Τμήματα';
     if (!empty($features['attendance'])) $all['attendance']='Παρουσίες & βαθμοί';
     if ($role!=='instructor' && !empty($features['sales'])) $all['sales']='Εισπράξεις';
-    if (in_array($role,['director','super'],true)) $all['team']='Ομάδα';
+    if (in_array($role,['director','super'],true)) $all+=['articles'=>'Άρθρα & σελίδες','media'=>'Media','team'=>'Ομάδα'];
     if ($role==='super') $all+=['features'=>'Λειτουργίες','audit'=>'Ιστορικό'];
     if ($role!=='instructor') $all['inbox']='Μηνύματα';
     $all['security']='Ασφάλεια';

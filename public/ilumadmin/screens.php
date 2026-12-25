@@ -11,6 +11,7 @@ function shell(string $title,string $body,string $class=''): void {
         <meta name="theme-color" content="'.$theme.'"><meta name="apple-mobile-web-app-title" content="'.$app.'">
         <link rel="manifest" href="'.APP_ROOT.'app.webmanifest"><link rel="apple-touch-icon" href="'.APP_ROOT.'icon-192.png">
         <link rel="stylesheet" href="'.APP_ROOT.'app.css"><script defer src="'.APP_ROOT.'app.js"></script>
+        '.(!IA_STUDENT && isset($_GET['p']) && $_GET['p']==='articles'?'<script defer src="/editor.js"></script>':'').'
         </head><body class="'.$class.(IA_STUDENT?' my':'').'">'.$body.'</body></html>';
 }
 function loginScreen(string $error): void {

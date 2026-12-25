@@ -904,3 +904,18 @@ html.pointer-mode fieldset input:focus + span {
 html.pointer-mode :is(input, textarea, select):focus {
   border-color: var(--muted, #626264);
 }
+
+.cms-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));
+  gap:1rem;
+  margin-bottom:1.5rem;
+}
+.cms-grid > * { display:grid; gap:.55rem; overflow-wrap:anywhere; align-content:start; }
+.cms-grid a { padding:.65rem; border:1px solid var(--border); }
+.cms-grid a:hover { border-color:var(--red); }
+.cms-thumb { width:100%; max-width:18rem; aspect-ratio:4/3; object-fit:contain; background:var(--surface); }
+.cms-form label { margin-bottom:1rem; }
+.cms-preview { max-width:68ch; line-height:1.65; overflow-wrap:anywhere; margin:1.5rem auto; }
+.cms-preview img { max-width:100%; }
+.cms-preview a { text-decoration:underline; }

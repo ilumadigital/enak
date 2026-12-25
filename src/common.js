@@ -21,7 +21,7 @@ const panel = $('#panel'),
 const mobile = matchMedia('(max-width:760px)'),
   reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const img = (n, alt = '', cls = '', priority = false) =>
-  `<img class="${cls}" alt="${esc(alt)}" src="${images[n] ? uploads + images[n] : n}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img class="${cls}" alt="${esc(alt)}" src="${esc(localAsset(images[n] ? uploads + images[n] : n))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const icons = {
   user: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
   lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
@@ -53,7 +53,7 @@ const link = (id, txt = L(id), cls = '') =>
       ? ext('https://shop.enak.gr/', txt, cls)
       : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
 const ext = (url, txt, cls = 'line') =>
-  `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
+  `<a href="${esc(localAsset(url))}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
 const source = (path, txt = t('Στην ΕΝΑΚ', 'Open ENAK')) => ext('https://enak.gr/' + path + '/', txt);
 const eye = (s) => `<div class="eyebrow">${s}</div>`;
 const head = (k, h, p = '') =>
