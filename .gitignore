@@ -11,3 +11,5 @@ var/
 *.sql*
 *.pem
 .DS_Store
+config.json
+mfa.key

@@ -1,0 +1,5 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:index\.php|app\.css|app\.js)?$ - [L]
+RewriteRule ^ - [F]
+</IfModule>
