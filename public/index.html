@@ -6,13 +6,9 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://enak.gr data: blob: 'self'; media-src data:; manifest-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://enak.gr data: blob: 'self'; media-src data:; manifest-src 'none'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#161616">
 <title>ΕΝΑΚ — Ελληνική Ναυαγοσωστική Ακαδημία</title>
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ENAK">
-<link rel="apple-touch-icon" href="https://enak.gr/wp-content/uploads/2024/03/ENAK.png">
 <link rel="icon" href="https://enak.gr/wp-content/uploads/2024/03/ENAK.png">
 <link rel="preload" as="image" href="https://enak.gr/wp-content/uploads/2021/12/a-89.jpg">
 <style>@font-face {
@@ -2011,6 +2007,40 @@ dt {
     padding-right: 0.65em;
   }
 }
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 760px) {
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+@media (hover: none) {
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+html.pointer-mode :focus,
+html.pointer-mode fieldset input:focus + span {
+  outline: none;
+}
+html.pointer-mode :is(input, textarea, select):focus {
+  border-color: var(--muted, #626264);
+}
 :root {
   font-variant-emoji: text;
 }
@@ -2609,18 +2639,23 @@ dialog.navigation {
   position: relative;
   gap: 3vw;
   padding: 2rem 0 0.4rem;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
-.faculty-list::-webkit-scrollbar {
+.faculty:nth-child(n + 4) {
   display: none;
+}
+@media (max-width: 1080px) {
+  .faculty:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .faculty:nth-child(n + 2) {
+    display: none;
+  }
 }
 .faculty {
   flex: 0 0 calc((100% - 6vw) / 3);
   gap: clamp(1rem, 1.3vw, 1.5rem);
-  scroll-snap-align: start;
 }
 .faculty:focus-visible {
   outline-offset: -1px;
@@ -2688,7 +2723,7 @@ dialog.navigation {
     gap: 6%;
   }
   .faculty {
-    flex-basis: 85%;
+    flex-basis: 100%;
     max-width: 340px;
   }
   .faculty img {
@@ -2707,7 +2742,7 @@ dialog.navigation {
   }
   .faculty {
     gap: 0.6rem;
-    flex-basis: 91%;
+    flex-basis: 100%;
   }
   .faculty strong {
     font-size: 0.97rem;
@@ -3362,12 +3397,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.
 <div id="paper"></div>
 <script>
 'use strict';
-if (/^https?:$/.test(location.protocol)) {
-  const manifest = document.createElement('link');
-  manifest.rel = 'manifest';
-  manifest.href = './app.webmanifest';
-  document.head.append(manifest);
-}
 // Curved foam body and a separately swept, woven strap. WebGL is optional.
 function mount(canvas){
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
@@ -4448,10 +4477,13 @@ const icon = (id) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
 const btn = (a, txt, cls = '', attrs = '') =>
   `<button type="button" class="${cls}" data-act="${a}" ${attrs}>${txt}</button>`;
+const hosted = location.protocol === 'https:' || location.protocol === 'http:';
 const link = (id, txt = L(id), cls = '') =>
-  id === 'shop'
-    ? ext('https://shop.enak.gr/', txt, cls)
-    : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
+  hosted && /^(login|profile)(\/|$)/.test(id)
+    ? '<a href="/myenak/" class="' + cls + '">' + txt + '</a>'
+    : id === 'shop'
+      ? ext('https://shop.enak.gr/', txt, cls)
+      : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
 const ext = (url, txt, cls = 'line') =>
   `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
 const source = (path, txt = t('Στην ΕΝΑΚ', 'Open ENAK')) => ext('https://enak.gr/' + path + '/', txt);
@@ -4970,8 +5002,8 @@ function faqs(count = 7) {
     [
       t('Πώς συνδέομαι στο eClass;', 'How do I access eClass?'),
       t(
-        'Το πρώτο μάθημα είναι δωρεάν. Η γραμματεία δίνει τον κωδικό συνέχειας.',
-        'The first lesson is free. The office issues a code for further lessons.',
+        'Το πρώτο μάθημα είναι δωρεάν. Για το MyENAK η γραμματεία εγκρίνει το τμήμα σου και εσύ ορίζεις κωδικό από την πρώτη είσοδο.',
+        'The first lesson is free. After the office approves your class, set a password on your first visit to MyENAK.',
       ) +
         ' ' +
         more('eclass'),
@@ -5068,8 +5100,8 @@ function eclass() {
       'eClass',
       65,
       t(
-        'Το πρώτο μάθημα κάθε ενότητας είναι ανοικτό. Ο προσωπικός κωδικός για τη συνέχεια δίνεται από τη γραμματεία.',
-        'The first lesson of each course is open. The office issues a personal code for further lessons.',
+        'Το πρώτο μάθημα κάθε ενότητας είναι ανοικτό. Μετά την έγκριση της γραμματείας, το υλικό του τμήματός σου σε περιμένει στο MyENAK.',
+        'The first lesson of each course is open. Access your class materials in MyENAK once the school approves your enrolment.',
       ),
       link(signedIn ? 'profile' : 'login', (signedIn ? L('profile') : L('login')) + icon('right'), 'btn'),
     ) +
@@ -5353,7 +5385,7 @@ const telpattern = 'pattern="[+]?[0-9 ]{7,18}"';
 function studentStep() {
   const placeholder = t('ΚΕΦΑΛΑΙΑ ΕΛΛΗΝΙΚΑ', 'AS ON ID');
   return `${btn('example', t('Συμπλήρωση με δοκιμαστικά στοιχεία', 'Fill in sample details'), 'line')}
- <p>${t('Το email σου θα χρησιμοποιηθεί και για τη δοκιμαστική είσοδο μαθητή.', 'Your email will also be used for the demo student login.')}</p>
+ <p>${t('Η δοκιμαστική εγγραφή δεν δημιουργεί λογαριασμό MyENAK.', 'This demo enrolment does not create a MyENAK account.')}</p>
  <h3>${t('Στοιχεία ταυτότητας', 'Identity details')}</h3>
  <div class="fields">
  ${field('sex', 'Φύλο', 'Sex', [
@@ -5545,7 +5577,7 @@ function simulate() {
       amount: total(),
       details: detailsView(),
     };
-    startStudent();
+    if (!hosted) startStudent();
     basket = [];
     draft = {};
     photo = null;
@@ -5572,7 +5604,7 @@ function confirmation(inAccount = false) {
       '</p>' +
       btn('cart', L('registration'), 'btn')
     );
-  return `${inAccount ? '' : '<div class="enrol-login"><strong>' + t('Κωδικός μαθητή', 'Student code') + ' · ' + esc(receipt.code) + '</strong><p>' + t('Συνδέσου με το email εγγραφής. Η γραμματεία θα ενεργοποιήσει το υλικό σου ανά τμήμα.', 'Sign in using your enrolment email. The office activates your materials for each course.') + '</p>' + link('login', L('login') + icon('right'), 'btn') + '</div>'}<p>${receipt.code} · ${money(receipt.amount)}</p>${warning()}${join(receipt.items, (it) => '<h3>' + offerName(it.k) + '</h3><p>' + itemDates(it) + '</p>')}
+  return `${inAccount || hosted ? '' : '<div class="enrol-login"><strong>' + t('Κωδικός μαθητή', 'Student code') + ' · ' + esc(receipt.code) + '</strong><p>' + t('Συνδέσου με το email εγγραφής. Η γραμματεία θα ενεργοποιήσει το υλικό σου ανά τμήμα.', 'Sign in using your enrolment email. The office activates your materials for each course.') + '</p>' + link('login', L('login') + icon('right'), 'btn') + '</div>'}<p>${receipt.code} · ${money(receipt.amount)}</p>${warning()}${join(receipt.items, (it) => '<h3>' + offerName(it.k) + '</h3><p>' + itemDates(it) + '</p>')}
  <h3>${t('Υλικό εγγραφής', 'Enrolment documents')}</h3><p>${t('Προεπισκόπηση των εγγράφων που θα λαμβάνουν η γραμματεία και ο μαθητής. Επίλεξε «Αποθήκευση ως PDF» στην εκτύπωση.', 'Preview the documents for the office and student. Select Save as PDF when printing.')}</p>
  <div class="actions">${btn('print:form', t('Αίτηση PDF', 'Application PDF'), 'line')}${btn('print:plan', t('Πρόγραμμα PDF', 'Timetable PDF'), 'line')}${btn('calendar', t('Ημερολόγιο', 'Calendar'), 'line')}</div>
  <div class="actions">${more('documents')}${more('eclass')}${officeMap()}</div>${btn('forget', t('Διαγραφή δοκιμαστικής αίτησης', 'Clear demo application'), 'line')}`;
@@ -5740,18 +5772,9 @@ function instructorStrip() {
 }
 function moveFaculty(dir) {
   const rail = $('#teachers');
-  const delta = rail.children[1].offsetLeft - rail.firstElementChild.offsetLeft;
-  const end = rail.scrollWidth - rail.clientWidth;
-  const pos = Math.round(rail.scrollLeft / delta);
-  const left =
-    dir === 'prev'
-      ? rail.scrollLeft < 2
-        ? end
-        : (pos - 1) * delta
-      : rail.scrollLeft >= end - 2
-        ? 0
-        : (pos + 1) * delta;
-  rail.scrollTo({ left, behavior: reduce.matches ? 'instant' : 'smooth' });
+  if (dir === 'prev') rail.prepend(rail.lastElementChild);
+  else rail.append(rail.firstElementChild);
+  if (!reduce.matches) rail.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220 });
 }
 
 function mountMotion() {
@@ -6249,6 +6272,10 @@ function render() {
   const slug = name.replace(/^en\//, '').replace(/\/$/, '');
   const bits = (Object.hasOwn(legacy, slug) ? legacy[slug] : slug).split('/');
   page = bits[0] || 'home';
+  if (hosted && (page === 'login' || page === 'profile')) {
+    location.replace('/myenak/');
+    return;
+  }
   part = bits[1] || '';
   if (!Object.hasOwn(labels, page) && page !== 'post') page = 'error';
   document.documentElement.lang = en ? 'en' : 'el';
@@ -6273,7 +6300,7 @@ function render() {
               ? schoolPage(page)
               : otherPage(page);
   scrollTo({ top: 0, behavior: 'instant' });
-  content.focus({ preventScroll: true });
+  if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
   if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
     const tube = $('#tube');
     try {
@@ -6585,6 +6612,17 @@ render();
 if (!panel.open) modalIntro();
 else skipIntro();
 window.enakReady = true;
+
+// Preserve keyboard focus cues without drawing a ring on every touch or click.
+document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer-mode'), true);
+document.addEventListener(
+  'keydown',
+  (event) => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow'))
+      document.documentElement.classList.remove('pointer-mode');
+  },
+  true,
+);
 
 </script>
 </body></html>

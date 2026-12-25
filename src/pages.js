@@ -185,8 +185,8 @@ function faqs(count = 7) {
     [
       t('Πώς συνδέομαι στο eClass;', 'How do I access eClass?'),
       t(
-        'Το πρώτο μάθημα είναι δωρεάν. Η γραμματεία δίνει τον κωδικό συνέχειας.',
-        'The first lesson is free. The office issues a code for further lessons.',
+        'Το πρώτο μάθημα είναι δωρεάν. Για το MyENAK η γραμματεία εγκρίνει το τμήμα σου και εσύ ορίζεις κωδικό από την πρώτη είσοδο.',
+        'The first lesson is free. After the office approves your class, set a password on your first visit to MyENAK.',
       ) +
         ' ' +
         more('eclass'),
@@ -283,8 +283,8 @@ function eclass() {
       'eClass',
       65,
       t(
-        'Το πρώτο μάθημα κάθε ενότητας είναι ανοικτό. Ο προσωπικός κωδικός για τη συνέχεια δίνεται από τη γραμματεία.',
-        'The first lesson of each course is open. The office issues a personal code for further lessons.',
+        'Το πρώτο μάθημα κάθε ενότητας είναι ανοικτό. Μετά την έγκριση της γραμματείας, το υλικό του τμήματός σου σε περιμένει στο MyENAK.',
+        'The first lesson of each course is open. Access your class materials in MyENAK once the school approves your enrolment.',
       ),
       link(signedIn ? 'profile' : 'login', (signedIn ? L('profile') : L('login')) + icon('right'), 'btn'),
     ) +

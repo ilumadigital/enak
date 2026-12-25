@@ -142,18 +142,23 @@
   position: relative;
   gap: 3vw;
   padding: 2rem 0 0.4rem;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
-.faculty-list::-webkit-scrollbar {
+.faculty:nth-child(n + 4) {
   display: none;
+}
+@media (max-width: 1080px) {
+  .faculty:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .faculty:nth-child(n + 2) {
+    display: none;
+  }
 }
 .faculty {
   flex: 0 0 calc((100% - 6vw) / 3);
   gap: clamp(1rem, 1.3vw, 1.5rem);
-  scroll-snap-align: start;
 }
 .faculty:focus-visible {
   outline-offset: -1px;
@@ -221,7 +226,7 @@
     gap: 6%;
   }
   .faculty {
-    flex-basis: 85%;
+    flex-basis: 100%;
     max-width: 340px;
   }
   .faculty img {
@@ -240,7 +245,7 @@
   }
   .faculty {
     gap: 0.6rem;
-    flex-basis: 91%;
+    flex-basis: 100%;
   }
   .faculty strong {
     font-size: 0.97rem;

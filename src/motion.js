@@ -44,18 +44,9 @@ function instructorStrip() {
 }
 function moveFaculty(dir) {
   const rail = $('#teachers');
-  const delta = rail.children[1].offsetLeft - rail.firstElementChild.offsetLeft;
-  const end = rail.scrollWidth - rail.clientWidth;
-  const pos = Math.round(rail.scrollLeft / delta);
-  const left =
-    dir === 'prev'
-      ? rail.scrollLeft < 2
-        ? end
-        : (pos - 1) * delta
-      : rail.scrollLeft >= end - 2
-        ? 0
-        : (pos + 1) * delta;
-  rail.scrollTo({ left, behavior: reduce.matches ? 'instant' : 'smooth' });
+  if (dir === 'prev') rail.prepend(rail.lastElementChild);
+  else rail.append(rail.firstElementChild);
+  if (!reduce.matches) rail.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220 });
 }
 
 function mountMotion() {
