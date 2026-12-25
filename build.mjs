@@ -20,6 +20,7 @@ const js = [
   'pages',
   'checkout',
   'navigation',
+  'motion',
   'main',
 ]
   .map((key) => (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
@@ -33,9 +34,11 @@ const html = source('shell.html')
       source('fonts/OFL.txt').trimEnd() +
       '*/\n' +
       source('style.css') +
-      source('navigation.css'),
+      source('navigation.css') +
+      source('motion.css'),
   )
-  .replace('/*MODULES*/', () => js);
+  .replace('/*MODULES*/', () => js)
+  .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
 
 mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);

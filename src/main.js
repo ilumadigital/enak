@@ -1,4 +1,6 @@
+let disposeMotion;
 function render() {
+  disposeMotion?.();
   if (unmount) {
     unmount();
     unmount = null;
@@ -53,6 +55,7 @@ function render() {
       tube.hidden = true;
     }
   }
+  disposeMotion = mountMotion();
   if (page === 'registration') checkout(0);
 }
 function visit(id) {
@@ -71,6 +74,9 @@ function perform(a) {
   const [action, v, k, n] = a.split(':');
   const i = +v;
   switch (action) {
+    case 'instructors':
+      moveFaculty(v);
+      break;
     case 'menu':
       menuView();
       break;
@@ -323,5 +329,13 @@ document.addEventListener(
   },
   true,
 );
+reduce.addEventListener?.('change', () => {
+  if (reduce.matches) {
+    skipIntro();
+    disposeMotion?.();
+    unmount?.();
+    unmount = disposeMotion = null;
+  } else disposeMotion = mountMotion();
+});
 render();
 if (!panel.open) modalIntro();

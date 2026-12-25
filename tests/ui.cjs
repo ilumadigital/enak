@@ -60,6 +60,8 @@ const errors = [],
                   !el.closest('details:not([open])') &&
                   el.getClientRects().length &&
                   el.offsetWidth > 0 &&
+                  el.getBoundingClientRect().right > 0 &&
+                  el.getBoundingClientRect().left < innerWidth &&
                   (!document.querySelector('dialog[open]') || el.closest('dialog')) &&
                   el.getBoundingClientRect().top < innerHeight &&
                   el.getBoundingClientRect().bottom > 0,
@@ -76,6 +78,8 @@ const errors = [],
                 !el.closest('details:not([open])') &&
                 el.getClientRects().length &&
                 el.offsetWidth > 0 &&
+                el.getBoundingClientRect().right > 0 &&
+                el.getBoundingClientRect().left < innerWidth &&
                 (!document.querySelector('dialog[open]') || el.closest('dialog')) &&
                 el.getBoundingClientRect().top < innerHeight &&
                 el.getBoundingClientRect().bottom > 0 &&

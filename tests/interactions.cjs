@@ -73,4 +73,43 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   assert.equal(bad.length, 0);
   await p.setViewportSize({ width: 390, height: 844 });
   await go('');
+  assert.equal(await p.locator('.water.scrub,video[src]').count(), 0);
+  assert.equal(await p.locator('.faculty').count(), 9);
+  await p.locator('.instructors').scrollIntoViewIfNeeded();
+  await shot('instructors390');
+  await act('instructors:next');
+  await p.waitForFunction(() => document.querySelector('#teachers').scrollLeft > 100);
+  await click('.faculty[data-act="person:4"]');
+  await p.waitForSelector('dialog[open]');
+  await act('close');
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.waitForSelector('.water.scrub');
+  for (const [width, height] of [
+    [390, 844],
+    [1440, 900],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.locator('.instructors').scrollIntoViewIfNeeded();
+    if (width > 400) await shot('instructors1440');
+    for (const fraction of [0.18, 0.68, 0.99, 0.3]) {
+      await p.evaluate((f) => {
+        const el = document.querySelector('.water');
+        scrollTo(
+          0,
+          el.getBoundingClientRect().top +
+            scrollY +
+            f * (el.clientHeight - el.firstElementChild.clientHeight),
+        );
+      }, fraction);
+      await p.waitForFunction((f) => {
+        const v = document.querySelector('.water.decoded video');
+        return v && !v.seeking && Math.abs(v.currentTime - 4 * Math.min(1, f * 1.12)) < 0.09;
+      }, fraction);
+      if (fraction !== 0.3) await shot('water' + width + '-' + Math.round(fraction * 100));
+    }
+  }
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.waitForFunction(() => !document.querySelector('.scrub,video[src]'));
+  console.log('Bidirectional video seeking, reduced motion and instructor controls ok');
+  await p.evaluate(() => scrollTo(0, 0));
 };
