@@ -7,7 +7,7 @@ $images=glob(STORE.'/media/*.{jpg,png,webp}',GLOB_BRACE)?:[];
 $uses=[];
 foreach(sql('SELECT p.slug,p.locale,v.body FROM pages p JOIN versions v ON v.slug=p.slug AND v.locale=p.locale AND v.revision=p.published') as $item){
     foreach(json_decode($item['body'],true) as $field=>$value){
-        if(is_string($value) && preg_match('/^(photo|portrait[0-5])$/D',$field)){
+        if(is_string($value) && preg_match('/^(photo[0-2]?|portrait[0-5])$/D',$field)){
             $uses[$value][]=['page'=>$item['slug'],'locale'=>$item['locale']];
         }
     }

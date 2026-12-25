@@ -69,7 +69,7 @@ function manage(string $action): void {
                     $data['loop']=$loop;
                 }
                 check(!$data['video'] || preg_match('/^[a-zA-Z0-9_-]{11}$/D',$data['video'])===1);
-                foreach(['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5'] as $name){
+                foreach(['photo','photo0','photo1','photo2','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5'] as $name){
                     $asset=getText($name,80,false);
                     if($asset){
                         check(preg_match('/^[a-zA-Z0-9_-]+\.(jpg|webp|png)$/D',$asset)===1 && is_file(STORE.'/media/'.$asset));

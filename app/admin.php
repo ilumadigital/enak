@@ -133,8 +133,12 @@ if($id==='gallery'){
     field('secondVideo','YouTube ID δεύτερης ταινίας',$v['secondVideo']??'','text',false);
 }
 $files=glob(STORE.'/media/*.{jpg,png,webp}',GLOB_BRACE);
-foreach($id==='team'?['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5']:['photo'] as $key){
-    echo '<label>'.($key==='photo'?'Εικόνα':$people[(int)substr($key,-1)][0]).'<select name="'.$key.'"><option value="">Προεπιλογή</option>';
+$assets=match($id){
+    'team'=>['photo','portrait0','portrait1','portrait2','portrait3','portrait4','portrait5'],
+    'photos'=>['photo','photo0','photo1','photo2'],default=>['photo']
+};
+foreach($assets as $key){
+    echo '<label>'.($key==='photo'?'Εικόνα':($id==='photos'?'Φωτογραφία '.(intval(substr($key,-1))+1):$people[(int)substr($key,-1)][0])).'<select name="'.$key.'"><option value="">Προεπιλογή</option>';
     foreach($files as $file){$name=basename($file);echo '<option '.(($v[$key]??'')===$name?'selected':'').'>'.h($name).'</option>';}
     echo '</select></label>';
 }

@@ -78,3 +78,4 @@ img[src$="/pool.jpg"]{filter:saturate(.22)}.hero video{position:absolute;inset:0
 .editorial{max-width:1200px;margin:auto}.editorial details{border-top:1px solid var(--rule);padding:18px 0}
 .notice{background:var(--red);color:white;padding-block:22px;font-weight:550}
 @media(max-width:850px){.admin .desk{display:block}.side{display:flex;flex-wrap:wrap;padding:12px}.side small{display:none}.side a{padding:7px 10px;font-size:14px}.admin .workspace article{padding:16px}.admin .signin{margin:16px}.admin header{justify-content:space-between}.workspace h1{font-size:clamp(30px,7vw,50px)}}
+.photos figure{margin:0 0 32px}.photos img,.wide{width:100%;height:auto}.photos figcaption{font-size:16px;margin-top:12px}

@@ -89,3 +89,4 @@ $people=[
     ['Μαρία Δελατόλα','Maria Delatola','Εκπαιδεύτρια','Instructor',''],
     ['Αντώνης Λεμονής','Antonis Lemonis','Ιατρός εκπαιδευτής','Physician and instructor','']
 ];
+require __DIR__.'/directory.php';

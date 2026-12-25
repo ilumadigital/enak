@@ -33,7 +33,7 @@ if(isset($pages[$slug])): ?>
 <main id="main"><?=$body?></main>
 <footer><div><b>ΕΝΑΚ</b><p><?=t('Ελληνική Ναυαγοσωστική Ακαδημία','Hellenic Lifeguard Academy')?></p><p><?=nl2br(h(($identity['footer']??'')?:"210 9575 470\ninfo@enak.gr"))?></p></div>
 <?php if(!$admin): ?><div><?php foreach(array_slice($pages,1,7,true) as $k=>$v)echo linkTo($k,$v); ?></div>
-<div><?php foreach(array_slice($pages,8,7,true) as $k=>$v)echo linkTo($k,$v); ?><a href="https://shop.enak.gr/">eShop →</a></div><?php endif ?>
+<div><?php foreach(array_slice($pages,8,7,true) as $k=>$v)echo linkTo($k,$v); ?><?=linkTo('faq',t('Συχνές ερωτήσεις','FAQ')).linkTo('policies',t('Όροι και πολιτικές','Terms and policies')).linkTo('site-map',t('Χάρτης ιστοτόπου','Site map'))?><a href="https://shop.enak.gr/">eShop →</a></div><?php endif ?>
 <small><?=t('Δοκιμαστικό περιβάλλον · Χωρίς πραγματικές χρεώσεις','Test environment · No real charges')?></small></footer>
 </body></html>
 <?php function urlForSwitch($slug){

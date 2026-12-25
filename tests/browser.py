@@ -227,3 +227,11 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=w,height=880))
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'),(tab,w)
     print('Native articles, CTA, FAQ, metadata, 11 ILUMADMIN tabs at 5 widths OK')
+    paths=re.findall(r'<loc>https://enak.gr([^<]+)</loc>',guest.request.get(base+'/sitemap.xml').text())
+    for path in paths:
+        assert guest.goto(base+path).status==200,path
+        assert guest.locator('main h1').count()==1,path
+        for w in [320,1440]:
+            guest.set_viewport_size(dict(width=w,height=880))
+            assert guest.evaluate('document.documentElement.scrollWidth <= innerWidth'),(path,w)
+    print('EL/EN public pages and articles at 320 and 1440 OK',len(paths))

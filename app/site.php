@@ -28,6 +28,7 @@ if($slug===''): ?>
 <?php if(!empty($copy['summary'])): ?><p><?=nl2br(h($copy['summary']))?></p><?php endif ?></section>
 <?php endif ?>
 <?php require ROOT.'/app/sections.php';
+if(isset($directory[$slug]))require ROOT.'/app/directory-page.php';
 if($slug==='stories' && $archive): ?><section><?php foreach($archive as $s=>$heading)echo linkTo($s,$heading,'line'); ?></section>
 <?php endif ?>
 <?php if(in_array($slug,['','courses'],true)): ?>
@@ -62,6 +63,7 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <?php if($key==='aid'): ?><section id="workplace-first-aid"><?=linkTo('business',t('Πρώτες Βοήθειες για την ομάδα σου','First Aid for your team'),'line')?></section><?php endif ?>
 <section class="split"><div><h2><?=t('Πρακτική και εξετάσεις','Training and exams')?></h2><p><?=h($programs[$key][5])?></p><p><?=h($programs[$key][6])?></p></div>
 <div><h3><?=t('Πριν ξεκινήσεις','Before you start')?></h3><p><?=t('Επιβεβαίωσε τα απαιτούμενα δικαιολογητικά με τη γραμματεία πριν από το πρώτο μάθημα.','Confirm the documents you need with the office before the first lesson.')?></p>
+<?php if($key!=='aid')echo linkTo($key.'-documents',t('Δικαιολογητικά','Documents'),'line'); ?>
 <?=linkTo('team',t('Γνώρισε την ομάδα','Meet the team'),'line')?><?=linkTo('contact',t('Γραμματεία','Office'),'line')?>
 <?php if($key==='beach'): ?><a class="line" href="https://lifeguards.hcg.gr/"><?=t('Λιμενικό','Port Authority')?> →</a><?php endif ?>
 <?=linkTo('gallery',t('Ταινίες της σχολής','Academy films'),'line')?></div></section>
