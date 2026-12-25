@@ -170,10 +170,26 @@ function perform(a) {
       calendar();
       break;
     case 'forget':
-      receipt = null;
-      $('#paper').innerHTML = '';
+      clearStudent();
+      break;
+    case 'fillLogin':
+      fillLogin();
+      break;
+    case 'logout':
+      logoutStudent();
+      break;
+    case 'officePreview':
+      officePreview();
+      break;
+    case 'access':
+      toggleAccess(v);
+      break;
+    case 'studentLibrary':
       closePanel();
-      if (page === 'profile') render();
+      visit('profile/library');
+      break;
+    case 'complete':
+      toggleLesson(v, +k);
       break;
     case 'answer':
       $('#result').textContent = v === 'yes' ? t('Σωστά!', 'Correct!') : t('Δοκίμασε ξανά.', 'Try again.');
@@ -295,13 +311,13 @@ document.addEventListener('submit', (e) => {
     if (step < 3) checkout(step + 1);
     else if (step === 3) paymentView();
   }
+  if (e.target.id === 'student-login') loginStudent(e.target);
   if (e.target.id === 'other') submitOther(e.target);
 });
 panel.addEventListener('close', () => {
   if (!panel.open) {
     ++attempt;
     panel.replaceChildren();
-    if (page === 'profile') content.innerHTML = otherPage(page);
   }
 });
 addEventListener('afterprint', () => $('#paper').replaceChildren());

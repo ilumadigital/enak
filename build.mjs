@@ -21,6 +21,7 @@ const js = [
   'checkout',
   'navigation',
   'motion',
+  'student',
   'main',
 ]
   .map((key) => (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
@@ -35,10 +36,13 @@ const html = source('shell.html')
       '*/\n' +
       source('style.css') +
       source('navigation.css') +
-      source('motion.css'),
+      source('motion.css') +
+      source('student.css'),
   )
   .replace('/*MODULES*/', () => js)
   .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
 
 mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
+for (const path of ['app.webmanifest', 'public/app.webmanifest'])
+  write(join(root, path), source('app.webmanifest'));

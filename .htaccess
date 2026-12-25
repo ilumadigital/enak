@@ -3,6 +3,9 @@
 RewriteEngine On
 RewriteRule ^\.well-known/ - [L]
 RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
-RewriteRule ^index\.html$ - [L]
+RewriteRule ^(?:index\.html|app\.webmanifest)$ - [L]
 RewriteRule ^ - [F]
+</IfModule>
+<IfModule mod_mime.c>
+AddType application/manifest+json .webmanifest
 </IfModule>

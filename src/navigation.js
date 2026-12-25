@@ -57,5 +57,3 @@ function backToMenu() {
   showCategory('schools', false);
   last?.focus({ preventScroll: true });
 }
-
-let signedIn = false;

@@ -112,4 +112,67 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   await p.waitForFunction(() => !document.querySelector('.scrub,video[src]'));
   console.log('Bidirectional video seeking, reduced motion and instructor controls ok');
   await p.evaluate(() => scrollTo(0, 0));
+  await go('login');
+  await p.waitForSelector('#student-login');
+  await shot('signin1440');
+  await p.setViewportSize({ width: 390, height: 844 });
+  await shot('signin390');
+  await act('fillLogin');
+  await p.fill('[name=studentCode]', 'WRONG');
+  await click('#student-login .btn');
+  assert(await p.locator('#login-error').innerText());
+  await act('fillLogin');
+  await click('#student-login .btn');
+  await p.waitForSelector('.student-space');
+  assert.equal(await p.locator('.access-state.active').count(), 0);
+  await shot('portal390');
+  await act('officePreview');
+  await act('access:beach');
+  await shot('grant390');
+  await act('studentLibrary');
+  await p.waitForSelector('.course-items');
+  assert.equal(await p.locator('.course-items').count(), 1);
+  assert.equal(await p.locator('.library-course').count(), 3);
+  assert.equal(await p.locator('[data-act="complete:aid:0"]').count(), 0);
+  await shot('library390');
+  await act('complete:beach:0');
+  await click('.course-items details:nth-child(2) summary');
+  await click('.course-items .film');
+  await p.waitForSelector('dialog.cinema[open]');
+  assert.equal(await p.locator('iframe').count(), 0);
+  await act('close');
+  await act('complete:beach:1');
+  await click('.tabs a:first-child');
+  await p.waitForSelector('progress[value="2"]');
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [768, 1024],
+    [1440, 900],
+  ]) {
+    await p.setViewportSize({ width, height });
+    for (const lang of ['', 'en/']) {
+      for (const path of ['', '/library', '/schedule', '/file']) {
+        await go(lang + 'profile' + path);
+        await p.waitForFunction((path) => part === path.slice(1), path);
+        assert(
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          lang + path + ' ' + width,
+        );
+        if (!lang && width === 1440) await shot('portal1440' + path.slice(1));
+      }
+    }
+  }
+  await act('officePreview');
+  await act('access:beach');
+  await act('studentLibrary');
+  await p.waitForSelector('.library-course');
+  assert.equal(await p.locator('.course-items').count(), 0);
+  await act('logout');
+  await p.waitForSelector('#student-login');
+  await go('profile/file');
+  assert.equal(await p.locator('.student-space').count(), 0);
+  await p.reload();
+  await go('');
+  console.log('Demo login, approvals, revocation, progress, responsive student tabs and sign-out ok');
 };

@@ -33,7 +33,7 @@ const errors = [],
       for (const id of ['pb01', 'lg01', 'lg02', 'fs01', 'fa01'])
         mapped['2026/12/enak-ebooks-cover-' + id + '-el-v1.webp'] = id + '.webp';
     }
-    await p.route(/^https?:/, (route) => {
+    const mediaRoute = (route) => {
       const req = route.request(),
         u = req.url();
       if (req.method() !== 'GET' || !u.startsWith('https://enak.gr/wp-content/uploads/')) {
@@ -44,7 +44,8 @@ const errors = [],
       const f = mapped[u.split('/uploads/')[1]];
       if (!f || !fs.existsSync(path.join(fixtures, f))) return route.abort();
       return route.fulfill({ path: path.join(fixtures, f) });
-    });
+    };
+    await p.route(/^https?:/, mediaRoute);
     const click = async (selector) => p.locator(selector).first().click({ timeout: 4000 });
     const act = (v) => click('[data-act="' + v + '"]');
     const shot = async (n) => {
@@ -108,6 +109,32 @@ const errors = [],
       [41, 40, 84, 12, 46],
     );
     console.log('metadata ok');
+    for (const device of ['iPhone 13', 'Pixel 5']) {
+      const touch = await browser.newPage({
+        ...require('playwright').devices[device],
+        reducedMotion: 'reduce',
+      });
+      touch.setDefaultTimeout(5000);
+      touch.on('pageerror', (e) => errors.push(e.message));
+      await touch.route(/^https?:/, mediaRoute);
+      await touch.goto(url);
+      await touch.tap('[data-act=menu]');
+      await touch.tap('[data-act="section:office"]');
+      const position = await touch.evaluate(() => [innerWidth, innerHeight, panel.scrollHeight]);
+      assert.equal(position[1], position[2]);
+      await touch.tap('.back-level');
+      await touch.tap('.menu-head .account-link');
+      await touch.tap('[data-act=fillLogin]');
+      await touch.tap('#student-login .btn');
+      await touch.tap('[data-act=officePreview]');
+      await touch.tap('[data-act="access:pool"]');
+      await touch.tap('[data-act=studentLibrary]');
+      await touch.tap('[data-act="complete:pool:0"]');
+      await touch.tap('[data-act=logout]');
+      await touch.waitForSelector('#student-login');
+      await touch.close();
+      console.log('Touch emulation in Chromium', device, 'ok');
+    }
     await require('./interactions.cjs')({ p, go, click, act, shot });
     if (process.env.FEATURES_ONLY) {
       assert.deepEqual(errors, []);
@@ -242,7 +269,21 @@ const errors = [],
     await p.evaluate(() => printDoc('plan'));
     await p.pdf({ path: path.join(out, 'plan-demo.pdf'), format: 'A4' });
     assert.equal(await p.evaluate(() => receipt.amount), 30200);
-    await act('close');
+    const studentCode = await p.evaluate(() => receipt.code);
+    await click('.enrol-login a');
+    await act('fillLogin');
+    assert.equal(await p.inputValue('[name=studentCode]'), studentCode);
+    await click('#student-login .btn');
+    await act('officePreview');
+    assert.equal(await p.locator('#permissions .chip').count(), 1);
+    await act('access:pool');
+    await act('studentLibrary');
+    await p.waitForSelector('[data-act="complete:pool:0"]');
+    await click('.tabs a:last-child');
+    await p.waitForSelector('main [data-act="print:form"]');
+    await act('forget');
+    await p.waitForSelector('#student-login');
+    assert.equal(await p.evaluate(() => receipt), null);
     await go('gallery');
     await act('filter:1');
     await act('photo:0');
@@ -269,6 +310,11 @@ const errors = [],
     await p.reload();
     await p.waitForTimeout(300);
     await shot('intro');
+    assert.equal(
+      await p.locator('#intro').evaluate((el) => getComputedStyle(el).backgroundColor),
+      'rgb(255, 255, 255)',
+    );
+    assert.equal(await p.locator('.acronym').textContent(), 'ΕΝΑΚ');
     await p.waitForTimeout(1040);
     await shot('mark');
     await p.waitForSelector('#intro[hidden]', { state: 'attached' });
@@ -276,6 +322,7 @@ const errors = [],
     await act('lang');
     await p.waitForTimeout(300);
     await shot('english');
+    assert.equal(await p.locator('.acronym').textContent(), 'HLAC');
     await p.waitForTimeout(1090);
     await shot('hlac');
     await p.waitForSelector('#intro[hidden]', { state: 'attached' });

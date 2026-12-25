@@ -724,7 +724,7 @@ details[open] summary,
 summary:hover {
   color: var(--red);
 }
-details[open] svg {
+details[open] > summary svg {
   transform: rotate(45deg);
 }
 details > div {
