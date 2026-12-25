@@ -65,7 +65,7 @@ else: ?>
     echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση αλλαγής πρόσβασης</label>';
     echo '<button class="btn" name="mode" value="revoke">Ανάκληση</button><button class="btn" name="mode" value="reissue">Ανανέωση 24 ωρών</button></form>';
 }
-if(getenv('ENAK_ENV')==='local' && in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
+if(enakSetting('ENAK_ENV')==='local' && in_array($p['state'],['paid','review']) && in_array($_SESSION['role'],['owner','finance'])){form('refund-test');hidden('ref',$p['ref']);echo '<label><input required type="checkbox" name="confirm" value="yes">Επιβεβαίωση προσομοίωσης</label>';submit('Δοκιμαστική επιστροφή');}endif ?>
 </article><?php endforeach;
 elseif($tab==='requests'):
 $rows=sql("SELECT * FROM requests WHERE kind LIKE ? OR phase=? OR id LIKE ? ORDER BY created DESC LIMIT 16 OFFSET $offset",[$match,$q,$match])->fetchAll();

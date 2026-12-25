@@ -17,7 +17,7 @@ function joinWaitlist(array $info,string $locale):void
         $id=$info['class'];
         $c=waitingClass($id,true);
         check(available($c)===0,'changed');
-        $tag=hash_hmac('sha256','queue|'.$id.'|'.strtolower($info['email']),hex2bin(getenv('ENAK_KEY')));
+        $tag=hash_hmac('sha256','queue|'.$id.'|'.strtolower($info['email']),hex2bin(enakSetting('ENAK_KEY')));
         if(row('SELECT ticket FROM waiting_list WHERE class_id=? AND email_tag=?',[$id,$tag]))return;
         $request=token();
         sql("INSERT INTO requests(id,kind,body,created,phase) VALUES(?,'waitlist',?,?,'new')",

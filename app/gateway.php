@@ -5,15 +5,15 @@ require_once __DIR__.'/XPayGreece.php';
 
 function sandboxEnabled(): bool
 {
-    return getenv('ENAK_ENV')==='staging' && getenv('ENAK_PAYMENTS')==='xpay-gr-sandbox'
-        && extension_loaded('curl') && getenv('ENAK_XPAY_SANDBOX_KEY')
-        && getenv('ENAK_XPAY_SANDBOX_TERMINAL') && getenv('ENAK_XPAY_HPP_HOST');
+    return enakSetting('ENAK_ENV')==='staging' && enakSetting('ENAK_PAYMENTS')==='xpay-gr-sandbox'
+        && extension_loaded('curl') && enakSetting('ENAK_XPAY_SANDBOX_KEY')
+        && enakSetting('ENAK_XPAY_SANDBOX_TERMINAL') && enakSetting('ENAK_XPAY_HPP_HOST');
 }
 
 function sandboxAccount(): string
 {
     check(sandboxEnabled(),'gateway-disabled');
-    return hash_hmac('sha256','xpay-gr-sandbox|'.getenv('ENAK_XPAY_SANDBOX_TERMINAL'),getenv('ENAK_XPAY_SANDBOX_KEY'));
+    return hash_hmac('sha256','xpay-gr-sandbox|'.enakSetting('ENAK_XPAY_SANDBOX_TERMINAL'),enakSetting('ENAK_XPAY_SANDBOX_KEY'));
 }
 
 function sandboxClient(): XPayGreece
@@ -21,7 +21,7 @@ function sandboxClient(): XPayGreece
     check(sandboxEnabled(),'gateway-disabled');
     return new XPayGreece(static function(string $method,string $url,string $uuid,?array $payload): array {
         check(str_starts_with($url,'https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp/api/v1/orders/'));
-        $key=getenv('ENAK_XPAY_SANDBOX_KEY');
+        $key=enakSetting('ENAK_XPAY_SANDBOX_KEY');
         check(!preg_match('/[\r\n]/',$key));
         $ch=curl_init($url);
         curl_setopt_array($ch,[
@@ -36,7 +36,7 @@ function sandboxClient(): XPayGreece
         $code=curl_getinfo($ch,CURLINFO_RESPONSE_CODE);
         check(is_string($raw) && $code>=200 && $code<300 && strlen($raw)<1048576,'gateway');
         return json_decode($raw,true,32,JSON_THROW_ON_ERROR);
-    },getenv('ENAK_ORIGIN'));
+    },enakSetting('ENAK_ORIGIN'));
 }
 
 function approvedRedirect(string $url,string $host): string
@@ -125,7 +125,7 @@ function reconcileHosted(string $ref,XPayGreece $client,string $account): string
 
 function expireLocalHolds(): int
 {
-    check(getenv('ENAK_ENV')==='local');
+    check(enakSetting('ENAK_ENV')==='local');
     $count=0;
     $queue=sql("SELECT DISTINCT a.id, p.cents FROM attempts a JOIN purchases p ON p.ref=a.ref
         JOIN holds h ON h.ref=p.ref WHERE p.state='pending' AND a.provider='local'

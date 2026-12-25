@@ -1,7 +1,6 @@
-Options -Indexes
 RewriteEngine On
 RewriteCond %{THE_REQUEST} "\s/+public(?:/|\s)" [NC]
 RewriteRule ^ - [F]
 RewriteRule (^|/)\. - [F]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ index.php [END,QSA]
+RewriteRule ^(?:index\.php|site\.css|site\.js|tube\.js|fonts/google-sans-[a-z-]+\.woff2|rescue\.svg|sample\.txt)$ - [L]
+RewriteRule ^ index.php [L,QSA]
