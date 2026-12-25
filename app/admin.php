@@ -66,7 +66,16 @@ elseif($tab==='requests'):
 $rows=sql("SELECT * FROM requests WHERE kind LIKE ? OR phase=? OR id LIKE ? ORDER BY created DESC LIMIT 16 OFFSET $offset",[$match,$q,$match])->fetchAll();
 foreach(array_slice($rows,0,15) as $r):audit('request-read',$r['id']); ?>
 <article><b><?=h($r['kind'].' · '.$r['phase'])?></b><p><?=h(implode(' · ',json_decode(unseal($r['body']),true)))?></p>
-<?php if($r['kind']==='business'):
+<?php if($r['kind']==='waitlist'):
+    $w=row('SELECT * FROM waiting_list WHERE request_id=?',[$r['id']]);
+    if($w){
+        $c=row('SELECT * FROM classes WHERE id=?',[$w['class_id']]);
+        echo '<p>Σειρά #'.$w['ticket'].' · '.when($c['starts']).'</p>';
+        if($r['phase']==='new' && pricedClass($c,classTerms($c['id']),time()) && (nextWaiting($c)['request_id']??null)===$r['id']){
+            form('invite');hidden('request',$r['id']);hidden('class',$c['id']);submit('Δοκιμαστική ειδοποίηση διαθεσιμότητας');
+        }
+    };
+elseif($r['kind']==='business'):
 $offer=row('SELECT * FROM offers WHERE request_id=? AND revision=?',[$r['id'],$r['version']]);
 if($offer)echo '<p>v'.$offer['revision'].' · '.money($offer['cents']).' · '.h($offer['detail']).'</p>';
 if(empty($offer['accepted']) || $r['phase']==='failed'):

@@ -102,8 +102,15 @@ $p=$programs[$c['course']];$seats=$c['seats'];$count++; ?>
 <?php elseif($slug==='career'): ?><p><?=t('Δήλωσε ενδιαφέρον για θέση στην ακτή, στην πισίνα ή στην εκπαίδευση.','Register interest in beach, pool or teaching work.')?></p><?php endif ?>
 <p><?=t('Μόνο δοκιμή με συνθετικά στοιχεία. Δεν αποστέλλεται email.','Use fictional details only. No emails will be sent.')?></p></div><div>
 <?php if(isset($_GET['saved']))echo '<h3>'.t('Το αίτημα αποθηκεύτηκε.','Request saved.').'</h3>';
-form('request');hidden('kind',isset($_GET['id'])?'waitlist':$slug);
-if(isset($_GET['id']))hidden('class',(int)$_GET['id']);
+if(isset($_GET['queued']))echo '<h3>'.t('Το αίτημα αναμονής καταχωρίστηκε. Δεν έχει γίνει κράτηση.','Waitlist request recorded. No seat has been reserved.').'</h3>';
+$waiting=$slug==='contact' && isset($_GET['id']);
+if($waiting){
+    $class=waitingClass((int)$_GET['id']);
+    check(!available($class),'changed');
+    echo '<h2>'.t('Λίστα αναμονής','Waitlist').'</h2><p>'.h($programs[$class['course']][0]).' · '.when($class['starts']).'</p>';
+}
+form('request');hidden('kind',$waiting?'waitlist':$slug);
+if($waiting)hidden('class',$class['id']);
 field('email','Email · student@example.test','','email');
 if($slug==='business'){field('place',t('Τόπος','Location'));field('dates',t('Ημερομηνίες','Dates'));}
 ?><label><?=t('Περιγραφή','Details')?><textarea required name="message" maxlength="800"></textarea></label>

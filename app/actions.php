@@ -17,7 +17,11 @@ function handle(string $action):never{
         check(in_array($kind,['waitlist','business','career','feedback','contact'],true));
         $info=['email'=>localEmail(),'message'=>getText('message',4000)];
         if($kind==='business')$info+=['place'=>getText('place'),'dates'=>getText('dates')];
-        if($kind==='waitlist')$info['class']=(int)getText('class');
+        if($kind==='waitlist'){
+            $info['class']=(int)getText('class');
+            joinWaitlist($info,$lang);
+            jump(url('contact').'?queued=1');
+        }
         $id=token();
         sql("INSERT INTO requests(id,kind,body,created,phase) VALUES(?,?,?,?,'new')",[$id,$kind,seal(encode($info)),time()]);
         jump(url($slug).'?saved=1');

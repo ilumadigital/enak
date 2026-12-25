@@ -5,6 +5,7 @@ require_once __DIR__.'/catalogue.php';
 
 require_once __DIR__.'/gateway.php';
 require_once __DIR__.'/enrollment.php';
+require_once __DIR__.'/waitlist.php';
 
 function available(array $class): int {
     $occupied=sql("SELECT COUNT(*) FROM holds WHERE class_id=? AND (phase='booked' OR (phase='held' AND expires>?))",[$class['id'],time()])->fetchColumn();

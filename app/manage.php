@@ -85,6 +85,8 @@ function manage(string $action): void {
         issueOffer(getText('id'),getText('detail',1500),(int)getText('cents'),(int)strtotime(getText('expires')));return;
     case 'access':check(getText('confirm')==='yes');changeBook(getText('ref'),getText('mode'));return;
     case 'read-sample':downloadSample(getText('id'));
+    case 'invite':
+        inviteNext((int)getText('class'),getText('request'));return;
     case 'move':
         check(getText('confirm')==='yes' && preg_match('/^(\d+)-(\d+)$/D',getText('destination'),$dest)===1);
         moveStudent(getText('ref'),(int)getText('id'),(int)$dest[1],(int)getText('rev'),(int)$dest[2]);
