@@ -6,10 +6,10 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://enak.gr data: blob: 'self'; media-src data:; manifest-src 'none'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src data:; manifest-src 'none'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#161616">
 <title>ΕΝΑΚ — Ελληνική Ναυαγοσωστική Ακαδημία</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="/content.php?media=9751">
 
 <style>@font-face {
   font-family: 'Google Sans';
@@ -3394,7 +3394,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
 <header id="header"></header>
 <main id="content" tabindex="-1">
-<section class="hero"><noscript><img class="background" src="https://enak.gr/wp-content/uploads/2021/12/a-89.jpg" alt=""></noscript>
+<section class="hero"><noscript><img class="background" src="/content.php?media=8017" alt=""></noscript>
 <div class="hero-copy"><div class="eyebrow">Ελληνική Ναυαγοσωστική Ακαδημία</div><h1>Γίνε<br>ναυαγοσώστης.</h1>
 <noscript><a href="https://enak.gr/" class="btn">ΕΝΑΚ</a></noscript></div></section>
 </main>
@@ -3522,107 +3522,100 @@ function mount(canvas){
   window.addEventListener('pagehide',cleanup,opts);return cleanup;
 }
 // Public metadata. No third-party image or film binaries are redistributed.
-const uploads = 'https://enak.gr/wp-content/uploads/';
+const fileUrl = id => '/content.php?media=' + Number(id);
+// Layout slot → ILUMADMIN Media ID. Replacing a file in Media keeps its ID.
 const images = {
-  40: '2021/12/a-34.jpg.webp',
-  41: '2026/12/enak-pool-lifeguard-practical-training.webp',
-  42: '2021/12/Rivios-Thanos-Photography-35.jpg.webp',
-  43: '2021/12/a-61.jpg.webp',
-  44: '2021/12/a-89.jpg.webp',
-  45: '2026/12/enak-rescue-team-shore-and-rescue-boat-mytilene-2015.webp',
-  46: '2026/12/enak-gallery-posidonia-cup-2025-rescue-boat.webp',
-  47: '2026/12/enak-gallery-archive-triathlon-2004-rescue-board.webp',
-  48: '2021/12/a-87.jpg.webp',
-  49: '2021/12/a-95.jpg.webp',
-  50: '2021/12/Rivios-Thanos-Photography-43.jpg.webp',
-  51: '2021/12/Rivios-Thanos-Photography-47.jpg.webp',
-  52: '2021/12/Rivios-Thanos-Photography-69.jpg.webp',
-  53: '2021/12/Rivios-Thanos-Photography-72.jpg.webp',
-  54: '2021/12/Rivios-Thanos-Photography-162.jpg.webp',
-  55: '2021/05/a-138.jpg.webp',
-  56: '2021/05/a-216.jpg.webp',
-  57: '2021/05/a-252.jpg.webp',
-  58: '2026/12/enak-beach-lifeguard-rescue-board-sea.webp',
-  59: '2021/12/Rivios-Thanos-Photography-20.jpg.webp',
-  60: '2021/12/Rivios-Thanos-Photography-24.jpg.webp',
-  61: '2026/12/enak-pool-lifeguard-instructor-and-trainees.webp',
-  62: '2026/12/enak-pool-lifeguard-rescue-technique-rescue-tube.webp',
-  63: '2026/12/enak-pool-lifeguard-rescue-board-practice.webp',
-  64: '2026/12/enak-beach-lifeguard-pool-training.webp',
-  65: '2026/12/enak-rescue-team-pool-training-group.webp',
-  66: '2026/12/texnikes-diasosis-nayagosostis-v2-pisina-1200x630-1.jpg',
-  67: '2026/12/exoplismos-nayagososti-pisinas-xenodoxeiou-1200x630-1.jpg',
-  68: '2021/12/a-37.jpg.webp',
-  69: '2021/12/Rivios-Thanos-Photography-29.jpg.webp',
-  70: '2021/12/Rivios-Thanos-Photography-38.jpg.webp',
-  71: '2021/12/Rivios-Thanos-Photography-39.jpg.webp',
-  72: '2021/12/Rivios-Thanos-Photography-53.jpg.webp',
-  73: '2021/05/a-40.jpg.webp',
-  74: '2021/05/a-42.jpg.webp',
-  75: '2021/05/a-46.jpg.webp',
-  76: '2026/12/enak-pool-lifeguard-first-aid-aed-cpr.webp',
-  77: '2026/12/enak-beach-lifeguard-first-aid-cpr-aed-beach.webp',
-  78: '2021/12/a-17.jpg.webp',
-  79: '2021/12/a-20.jpg.webp',
-  80: '2021/12/a-27.jpg.webp',
-  81: '2021/12/a-42.jpg.webp',
-  82: '2021/12/a-44.jpg.webp',
-  83: '2021/12/a-45.jpg.webp',
-  84: '2021/12/a-63.jpg.webp',
-  85: '2021/12/Rivios-Thanos-Photography-381.jpg.webp',
-  86: '2021/12/Rivios-Thanos-Photography-434.jpg.webp',
-  87: '2021/05/a-115.jpg.webp',
-  88: '2021/05/a-171.jpg.webp',
-  89: '2021/12/a-84.jpg.webp',
-  90: '2021/12/Rivios-Thanos-Photography-86.jpg.webp',
-  91: '2021/12/Rivios-Thanos-Photography-466.jpg.webp',
-  92: '2021/12/Rivios-Thanos-Photography-490.jpg.webp',
-  93: '2021/12/Rivios-Thanos-Photography-505.jpg.webp',
-  94: '2021/05/a-1.jpg.webp',
-  95: '2021/05/a-76.jpg.webp',
-  96: '2021/05/a-184.jpg.webp',
-  97: '2021/05/a-263.jpg.webp',
-  98: '2026/12/enak-lifeguard-services-rescue-equipment.webp',
-  99: '2026/12/enak-corporate-lifeguard-watching-sea-rescue-ring.webp',
-  100: '2026/12/enak-rescue-team-lifeguard-rescue-boat-lesvos.webp',
-  101: '2026/12/enak-rescue-team-rescue-boat-near-shore-lesvos.webp',
-  102: '2026/12/enak-rescue-team-shore-signals-mytilene-2015.webp',
-  103: '2026/12/enak-rescue-team-lookout-on-vehicle-lesvos-2015.webp',
-  104: '2026/12/enak-rescue-team-volunteers-with-vehicle.webp',
-  105: '2026/12/enak-rescue-team-mytilene-coordination-meeting-2015.webp',
-  106: '2026/12/enak-rescue-team-volunteer-lifeguards-pool-cpr-training.webp',
-  107: '2021/12/Rivios-Thanos-Photography-454.jpg.webp',
-  108: '2021/12/Rivios-Thanos-Photography-455.jpg.webp',
-  109: '2026/12/enak-gallery-posidonia-cup-2025-crew.webp',
-  110: '2026/12/enak-gallery-posidonia-cup-2025-regatta.webp',
-  111: '2026/12/enak-gallery-sydney-2000-delegation.webp',
-  112: '2026/12/enak-lifeguard-services-sports-events.webp',
-  113: '2026/12/enak-lifeguard-services-events-childrens-party.webp',
-  114: '2026/12/enak-rescue-team-volunteer-award-ceremony-2016.webp',
-  115: '2026/12/enak-rescue-team-kallithea-honorary-plaque-2016.webp',
-  116: '2021/05/a-298.jpg.webp',
-  117: '2026/12/enak-gallery-sydney-2000-team.webp',
-  118: '2026/12/enak-gallery-archive-rhodes-2002-boats.webp',
-  119: '2026/12/enak-gallery-archive-rhodes-2002-briefing.webp',
-  120: '2026/12/enak-gallery-archive-triathlon-2004-sea.webp',
-  121: '2026/12/enak-gallery-archive-triathlon-2004-team.webp',
-  122: '2021/12/a-31.jpg.webp',
-  123: '2021/12/a-29.jpg.webp',
+  40: 8004,
+  41: 12555,
+  42: 8027,
+  43: 8011,
+  44: 8017,
+  45: 12741,
+  46: 12918,
+  47: 12936,
+  48: 8015,
+  49: 8019,
+  50: 8030,
+  51: 8031,
+  52: 8036,
+  53: 8038,
+  54: 8054,
+  55: 964,
+  56: 973,
+  57: 977,
+  58: 12594,
+  59: 8023,
+  60: 8025,
+  61: 12561,
+  62: 12551,
+  63: 12553,
+  64: 12596,
+  65: 12753,
+  66: 12095,
+  67: 12373,
+  68: 8005,
+  69: 8026,
+  70: 8028,
+  71: 8029,
+  72: 8033,
+  73: 949,
+  74: 950,
+  75: 951,
+  76: 12559,
+  77: 12598,
+  78: 7995,
+  79: 7998,
+  80: 8001,
+  81: 8006,
+  82: 8007,
+  83: 8008,
+  84: 8012,
+  85: 8070,
+  86: 8075,
+  87: 961,
+  88: 965,
+  89: 8013,
+  90: 8041,
+  91: 8079,
+  92: 8081,
+  93: 8083,
+  94: 933,
+  95: 956,
+  96: 966,
+  97: 981,
+  98: 12670,
+  99: 12660,
+  100: 12735,
+  101: 12737,
+  102: 12739,
+  103: 12744,
+  104: 12746,
+  105: 12733,
+  106: 12662,
+  107: 8077,
+  108: 8078,
+  109: 12920,
+  110: 12922,
+  111: 12924,
+  112: 12647,
+  113: 12645,
+  114: 12750,
+  115: 12748,
+  116: 991,
+  117: 12926,
+  118: 12928,
+  119: 12930,
+  120: 12932,
+  121: 12934,
+  122: 8003,
+  123: 8002,
 };
+const logo = fileUrl(9751);
+const heroImg = fileUrl(images[44]);
 const portraits = [
-  '2026/12/enak-team-giovanidis-nikos-v1.webp',
-  '2026/12/enak-team-katsarou-jenny-v1.webp',
-  '2026/12/enak-team-chaita-vaso-v1.webp',
-  '2026/12/enak-team-chatzistefanou-stathis-v1.webp',
-  '2026/12/enak-team-delatola-maria-v1.webp',
-  '2026/12/enak-team-lemonis-antonis-v1.webp',
-  '2026/12/enak-team-andrikaki-maria-v1.webp',
-  '2026/12/enak-team-ventouris-dimitris-v1.webp',
-  '2026/12/enak-team-giovanidis-konstantinos-v1.webp',
-  '2026/12/enak-team-tsoukalas-giorgos-v1.webp',
-  '2026/12/enak-team-chalkias-efraim-v1.webp',
-  '2026/12/enak-team-mitsou-maria-v1.webp',
-];
+  12687, 12689, 12676, 12680, 12683, 12691, 12674, 12697, 12685, 12695, 12678, 12693,
+].map(fileUrl);
+const bookCovers = { lg01: 12425, pb01: 12433, fs01: 12421, lg02: 12429, fa01: 12503 };
 const filmIds = [
   '8kKDq1jr9t8',
   'nA_uqN43vNE',
@@ -3721,11 +3714,11 @@ const archive = [
   ['05/01/2022', 'νέος-νόμος-ναυαγοσώστη-πισίνας/'],
 ];
 const pdfs = [
-  'https://enak.gr/wp-content/uploads/2022/02/ΠΔ-71-2020.pdf',
-  'https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO14001_2015_CertInspect.pdf',
-  'https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO22301_2019_AxiaCert_GR.pdf',
-  'https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO45001_2018_CertInspect.pdf',
-  'https://enak.gr/wp-content/uploads/2026/11/ENAK_ISO9001_2015_CertInspect.pdf',
+  fileUrl(8586),
+  fileUrl(11030),
+  fileUrl(11032),
+  fileUrl(11028),
+  fileUrl(11026),
   'https://shop.enak.gr/wp-content/themes/enak-shop-iluma/assets/pdf/catalogue26.pdf',
 ];
 // Match old public slugs when entered as a static preview hash.
@@ -4245,7 +4238,7 @@ function teamGrid(ids) {
       let p = people[i];
       return btn(
         'person:' + i,
-        img(uploads + portraits[i], p[+en], '', i < 3) +
+        img(portraits[i], p[+en], '', i < 3) +
           '<strong>' +
           p[+en] +
           '</strong><small>' +
@@ -4275,7 +4268,7 @@ function person(i) {
   }[i];
   show(
     bar(L('team')) +
-      `<div class="sheetbody profile">${img(uploads + portraits[i], p[+en], '', i < 3)}<h2>${p[+en]}</h2><p>${p[2 + Number(en)]}</p>${rowLinks(related)}</div>`,
+      `<div class="sheetbody profile">${img(portraits[i], p[+en], '', i < 3)}<h2>${p[+en]}</h2><p>${p[2 + Number(en)]}</p>${rowLinks(related)}</div>`,
   );
 }
 function teamPage() {
@@ -4438,10 +4431,8 @@ const archiveLeads =
     .map((s) => s.split('|'));
 
 // The static preview remains usable without the PHP installation.
-const cmsFiles = new Map(), cmsPaths = new Map(), cmsStories = new Map(), cmsIntros = new Map();
+const cmsFiles = new Map(), cmsStories = new Map(), cmsIntros = new Map();
 const sampleStories = stories.slice();
-const fileUrl = id => '/content.php?media=' + Number(id);
-const localAsset = url => cmsPaths.get(url) || url;
 const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || fallback);
 const storyPath = (s,i) => 'post/' + (s.id ? 'wp-' + s.id : i);
 function selectStories() {
@@ -4493,7 +4484,6 @@ async function loadContent() {
     const data = await response.json();
     for (const m of data.media) {
       cmsFiles.set(Number(m.id),m);
-      for (const path of [m.path,m.alias]) if (path) cmsPaths.set(uploads + path,fileUrl(m.id));
     }
     for (const d of data.entries) {
       if (d.kind === 'page') cmsIntros.set(d.lang + '/' + d.target,d.intro);
@@ -4501,11 +4491,9 @@ async function loadContent() {
       const coverId = Number(d.cover);
       cmsStories.set(Number(d.id),{
         id:Number(d.id), peer:Number(d.peer), lang:d.lang, name:d.title, cat:d.target, date:d.posted.split('-').reverse().join('/'),
-        pic:cmsFiles.has(coverId) ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
+        pic:cmsFiles.get(coverId)?.mime?.startsWith('image/') ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
       });
     }
-    const favicon = document.querySelector('link[rel=icon]');
-    if (favicon) favicon.href = localAsset(logo);
   } catch { /* Use the original build if the CMS is unavailable. */ }
 }
 
@@ -4558,16 +4546,19 @@ const norm = (s) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replaceAll('ς', 'σ');
 const join = (arr, fn) => arr.map(fn).join('');
-const logo = uploads + '2024/03/ENAK.png',
-  heroImg = uploads + '2021/12/a-89.jpg';
 const panel = $('#panel'),
   content = $('main'),
   header = $('header'),
   intro = $('#intro');
 const mobile = matchMedia('(max-width:760px)'),
   reduce = matchMedia('(prefers-reduced-motion: reduce)');
+function imageUrl(ref) {
+  if (typeof ref === 'number' && images[ref]) return fileUrl(images[ref]);
+  if (typeof ref === 'string' && /^\/content\.php\?media=[1-9]\d*$/.test(ref)) return ref;
+  return heroImg;
+}
 const img = (n, alt = '', cls = '', priority = false) =>
-  `<img class="${cls}" alt="${esc(alt)}" src="${esc(localAsset(images[n] ? uploads + images[n] : n))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img class="${cls}" alt="${esc(alt)}" src="${esc(imageUrl(n))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const icons = {
   user: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
   lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
@@ -4599,7 +4590,7 @@ const link = (id, txt = L(id), cls = '') =>
       ? ext('https://shop.enak.gr/', txt, cls)
       : `<a href="#/${en ? 'en/' : ''}${id === 'home' ? '' : id}" class="${cls}">${txt}</a>`;
 const ext = (url, txt, cls = 'line') =>
-  `<a href="${esc(localAsset(url))}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
+  `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
 const source = (path, txt = t('Στην ΕΝΑΚ', 'Open ENAK')) => ext('https://enak.gr/' + path + '/', txt);
 const eye = (s) => `<div class="eyebrow">${s}</div>`;
 const head = (k, h, p = '') =>
@@ -5194,7 +5185,7 @@ function bookPage() {
       books,
       ([code, el, eng, cents, bi], i) => {
         const fee = bookLanguage === 'both' && bi ? bi : cents;
-        const coverImg = (c) => img(uploads + '2026/12/enak-ebooks-cover-' + c + '-el-v1.webp', c);
+        const coverImg = (c) => img(fileUrl(bookCovers[c]), c);
         return `<article><div>${i === 5 ? join(books.slice(0, 3), (b) => coverImg(b[0])) : coverImg(code)}</div><small>${code.toUpperCase()} · ${i === 5 ? 'EL' : bookLanguage === 'both' ? 'EL + EN' : bookLanguage.toUpperCase()}</small><h3>${bookLanguage === 'en' && i !== 5 ? eng : el}</h3>${fee ? btn('book:' + i, t('Αγορά Τώρα', 'Buy now') + ' · ' + money(fee), 'btn') : t('Σύντομα', 'Coming soon')}</article>`;
       },
     )}</div>${source('enak-books', t('Στοιχεία εκδόσεων', 'Official editions'))}</div>`
@@ -5876,7 +5867,7 @@ function instructorStrip() {
    <div class="faculty-list" id="teachers">${join(people.slice(3), (row, i) =>
      btn(
        'person:' + (i + 3),
-       img(uploads + portraits[i + 3]) +
+       img(portraits[i + 3]) +
          '<span><strong>' +
          esc(row[+en]) +
          '</strong><small>' +
@@ -6714,9 +6705,8 @@ document.addEventListener(
       im.replaceWith(Object.assign(document.createElement('strong'), { textContent: mark() }));
       return;
     }
-    if (!im.dataset.alt) {
-      im.dataset.alt = '1';
-      im.src = localAsset(im.src === heroImg ? uploads + images[44] : heroImg);
+    if (im.classList.contains('background') && im.getAttribute('src') !== heroImg) {
+      im.src = heroImg;
     } else im.style.visibility = 'hidden';
   },
   true,
@@ -6730,8 +6720,6 @@ reduce.addEventListener?.('change', () => {
   } else disposeMotion = mountMotion();
 });
 function startWebsite() {
-  const iconLink = document.querySelector('link[rel=icon]');
-  if (iconLink) iconLink.href = localAsset(logo);
   render();
   if (!panel.open) modalIntro();
   else skipIntro();

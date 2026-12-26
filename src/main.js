@@ -348,9 +348,8 @@ document.addEventListener(
       im.replaceWith(Object.assign(document.createElement('strong'), { textContent: mark() }));
       return;
     }
-    if (!im.dataset.alt) {
-      im.dataset.alt = '1';
-      im.src = localAsset(im.src === heroImg ? uploads + images[44] : heroImg);
+    if (im.classList.contains('background') && im.getAttribute('src') !== heroImg) {
+      im.src = heroImg;
     } else im.style.visibility = 'hidden';
   },
   true,
@@ -364,8 +363,6 @@ reduce.addEventListener?.('change', () => {
   } else disposeMotion = mountMotion();
 });
 function startWebsite() {
-  const iconLink = document.querySelector('link[rel=icon]');
-  if (iconLink) iconLink.href = localAsset(logo);
   render();
   if (!panel.open) modalIntro();
   else skipIntro();

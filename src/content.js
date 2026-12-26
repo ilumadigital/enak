@@ -1,8 +1,6 @@
 // The static preview remains usable without the PHP installation.
-const cmsFiles = new Map(), cmsPaths = new Map(), cmsStories = new Map(), cmsIntros = new Map();
+const cmsFiles = new Map(), cmsStories = new Map(), cmsIntros = new Map();
 const sampleStories = stories.slice();
-const fileUrl = id => '/content.php?media=' + Number(id);
-const localAsset = url => cmsPaths.get(url) || url;
 const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || fallback);
 const storyPath = (s,i) => 'post/' + (s.id ? 'wp-' + s.id : i);
 function selectStories() {
@@ -54,7 +52,6 @@ async function loadContent() {
     const data = await response.json();
     for (const m of data.media) {
       cmsFiles.set(Number(m.id),m);
-      for (const path of [m.path,m.alias]) if (path) cmsPaths.set(uploads + path,fileUrl(m.id));
     }
     for (const d of data.entries) {
       if (d.kind === 'page') cmsIntros.set(d.lang + '/' + d.target,d.intro);
@@ -62,10 +59,8 @@ async function loadContent() {
       const coverId = Number(d.cover);
       cmsStories.set(Number(d.id),{
         id:Number(d.id), peer:Number(d.peer), lang:d.lang, name:d.title, cat:d.target, date:d.posted.split('-').reverse().join('/'),
-        pic:cmsFiles.has(coverId) ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
+        pic:cmsFiles.get(coverId)?.mime?.startsWith('image/') ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
       });
     }
-    const favicon = document.querySelector('link[rel=icon]');
-    if (favicon) favicon.href = localAsset(logo);
   } catch { /* Use the original build if the CMS is unavailable. */ }
 }

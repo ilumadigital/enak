@@ -4,7 +4,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'),
   path = require('node:path');
 const root = path.resolve(__dirname, '..'),
-  url = require('node:url').pathToFileURL(path.join(root, 'index.html')).href;
+  index = path.join(root, 'index.html'),
+  fixtures = process.env.ENAK_FIXTURES,
+  url = fixtures ? 'https://preview.test/' : require('node:url').pathToFileURL(index).href;
 const out = path.join(process.cwd(), 'test-results', 'ui');
 fs.mkdirSync(out, { recursive: true });
 const errors = [],
@@ -18,32 +20,31 @@ const errors = [],
       console.error(e.stack);
     });
     p.setDefaultTimeout(4500);
-    const fixtures = process.env.ENAK_FIXTURES;
+    let preview;
     const mapped = {};
     if (fixtures) {
+      // Mock the Media endpoint while retaining the preview-only student and checkout flows.
+      preview = fs.readFileSync(index, 'utf8').replace(/^const hosted = .*;$/m, 'const hosted = false;');
       const meta = {};
       require('node:vm').runInNewContext(
-        fs.readFileSync(path.join(root, 'src/media.js'), 'utf8') + ';Object.assign(this,{images,portraits})',
+        fs.readFileSync(path.join(root, 'src/media.js'), 'utf8') + ';Object.assign(this,{images,portraits,bookCovers,logo,heroImg,fileUrl})',
         meta,
       );
-      for (const [id, file] of Object.entries(meta.images)) mapped[file] = 'img' + id + '.webp';
+      for (const [slot, id] of Object.entries(meta.images)) mapped[meta.fileUrl(id)] = 'img' + slot + '.webp';
       meta.portraits.forEach((s, i) => (mapped[s] = 'p' + i + '.webp'));
-      mapped['2021/12/a-89.jpg'] = 'a-89.jpg';
-      mapped['2024/03/ENAK.png'] = 'ENAK.png';
-      for (const id of ['pb01', 'lg01', 'lg02', 'fs01', 'fa01'])
-        mapped['2026/12/enak-ebooks-cover-' + id + '-el-v1.webp'] = id + '.webp';
+      mapped[meta.heroImg] = 'a-89.jpg';
+      mapped[meta.logo] = 'ENAK.png';
+      for (const [code, id] of Object.entries(meta.bookCovers)) mapped[meta.fileUrl(id)] = code + '.webp';
     }
     const mediaRoute = (route) => {
-      const req = route.request(),
-        u = req.url();
-      if (req.method() !== 'GET' || !u.startsWith('https://enak.gr/wp-content/uploads/')) {
-        unexpected.push(u);
-        return route.abort();
+      const req = route.request(), u = new URL(req.url());
+      if (fixtures && req.method() === 'GET' && u.origin === 'https://preview.test') {
+        if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: preview });
+        const f = mapped[u.pathname + u.search];
+        if (f && fs.existsSync(path.join(fixtures, f))) return route.fulfill({ path: path.join(fixtures, f) });
       }
-      if (!fixtures) return route.continue();
-      const f = mapped[u.split('/uploads/')[1]];
-      if (!f || !fs.existsSync(path.join(fixtures, f))) return route.abort();
-      return route.fulfill({ path: path.join(fixtures, f) });
+      unexpected.push(u.href);
+      return route.abort();
     };
     await p.route(/^https?:/, mediaRoute);
     const click = async (selector) => p.locator(selector).first().click({ timeout: 4000 });
