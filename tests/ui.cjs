@@ -40,6 +40,8 @@ const errors = [],
       const req = route.request(), u = new URL(req.url());
       if (fixtures && req.method() === 'GET' && u.origin === 'https://preview.test') {
         if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: preview });
+        if (/^\/media\/enak-(?:hero\.jpg|(?:hero|mobile)\.mp4)$/.test(u.pathname))
+          return route.fulfill({ path: path.join(root, u.pathname) });
         const f = mapped[u.pathname + u.search];
         if (f && fs.existsSync(path.join(fixtures, f))) return route.fulfill({ path: path.join(fixtures, f) });
       }

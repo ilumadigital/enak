@@ -1,6 +1,6 @@
 // Public metadata. No third-party image or film binaries are redistributed.
 const fileUrl = id => '/content.php?media=' + Number(id);
-// Layout slot → ILUMADMIN Media ID. Replacing a file in Media keeps its ID.
+// Layout slots map to ILUMADMIN Media IDs. Replacing a file in Media keeps its ID.
 const images = {
   40: 8004,
   41: 12555,

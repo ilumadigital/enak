@@ -402,6 +402,11 @@ header nav {
   object-position: center;
   filter: saturate(0.7);
 }
+.hero video {
+  object-fit: cover;
+  filter: none;
+  pointer-events: none;
+}
 .hero:after,
 .cover:after,
 .screen:after {
@@ -415,6 +420,7 @@ header nav {
 }
 .hero-copy {
   position: relative;
+  width: 100%;
 }
 .hero .eyebrow,
 .cover .eyebrow {
@@ -430,6 +436,7 @@ header nav {
   font-weight: 530;
   letter-spacing: -0.06em;
   text-wrap: initial;
+  text-shadow: 0 2px 24px #0003;
 }
 .hero .actions {
   margin-top: clamp(2rem, 2.8vw, 4.4rem);
@@ -468,10 +475,33 @@ header nav {
   background: var(--red);
   border-color: var(--red);
 }
-.signature {
+.hero-controls {
   position: absolute;
   right: var(--g);
   bottom: 4.15svh;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.hero-toggle {
+  border-color: #fffa;
+  background: #0005;
+}
+.hero-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.hero-toggle.paused .pause-icon,
+.hero-toggle:not(.paused) .play-icon {
+  display: none;
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .hero-controls {
+    top: calc(var(--bar) + 10px);
+    bottom: auto;
+  }
+}
+.signature {
   font-size: 0.75rem;
   letter-spacing: 0.13em;
   font-weight: 550;
@@ -1308,9 +1338,6 @@ dt {
   .study {
     grid-template-columns: 1.3fr 1fr;
   }
-  .hero .background {
-    object-position: 75% center;
-  }
   .cards:not(.schools) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1358,9 +1385,6 @@ dt {
   }
   .hero:after {
     background: linear-gradient(#0009, transparent 30%, #0003 43%, #060403cd 92%);
-  }
-  .hero .background {
-    object-position: 83% center;
   }
   .facts strong {
     display: block;
@@ -1412,9 +1436,6 @@ dt {
   }
   .hero {
     padding-bottom: 7svh;
-  }
-  .hero .background {
-    object-position: 91% center;
   }
   .hero:after {
     background: linear-gradient(#000a, transparent 28%, #0002 43%, #090504a1 68%, #0d0906e8 98%);

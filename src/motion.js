@@ -1,3 +1,109 @@
+const heroMedia = (hosted ? '/' : '') + 'media/';
+// Seconds from the start of the trimmed film. Both crops share this timeline.
+const heroCues = [
+  [0, ['Γίνε<br>ναυαγοσώστης.', 'Become a<br>lifeguard.']],
+  [5, ['Δούλεψε<br>στη θάλασσα.', 'Work by<br>the sea.']],
+  [10, ['Το βλέμμα σου<br>σώζει ζωές.', 'A watchful eye<br>saves lives.']],
+  [16.5, ['Δράσε<br>με σιγουριά.', 'Act with<br>confidence.']],
+  [22, ['Μάθε δίπλα<br>σε ειδικούς.', 'Learn from<br>the experts.']],
+  [27, ['Μια ομάδα.<br>Ένας σκοπός.', 'One team.<br>One purpose.']],
+  [32.5, ['Γίνε<br>ναυαγοσώστης.', 'Become a<br>lifeguard.']],
+  [38, ['Κάθε στιγμή<br>μετράει.', 'Every second<br>counts.']],
+  [42.5, ['Κολύμπα<br>με σκοπό.', 'Swim with<br>purpose.']],
+  [48, ['Ακτή ή πισίνα;<br>Εσύ επιλέγεις.', 'Beach or pool?<br>You choose.']],
+  [54.5, ['Κλείσε θέση<br>στην ΕΝΑΚ.', 'Book your spot<br>at HLAC.']],
+];
+
+function mountHero() {
+  const hero = $('.hero'),
+    film = $('video', hero),
+    headline = $('h1', hero),
+    toggle = $('.hero-toggle', hero);
+  const listeners = new AbortController();
+  const opts = { signal: listeners.signal };
+  let cue = heroCues[0], inView = !window.IntersectionObserver, failed = false;
+  const conserve = () => reduce.matches || navigator.connection?.saveData;
+  let paused = !!conserve();
+
+  function showCue(time) {
+    const next = heroCues.findLast(([start]) => time >= start);
+    if (!next || next === cue) return;
+    cue = next;
+    headline.innerHTML = tr(cue[1]);
+    if (!reduce.matches)
+      headline.animate?.(
+        [{ opacity: 0, transform: 'translateY(.16em)' }, { opacity: 1, transform: 'none' }],
+        { duration: 490, easing: 'cubic-bezier(.2,.72,.24,1)' },
+      );
+  }
+  function showControl() {
+    toggle.hidden = failed;
+    toggle.classList.toggle('paused', paused);
+    toggle.setAttribute('aria-label', paused
+      ? t('Αναπαραγωγή βίντεο', 'Play background video')
+      : t('Παύση βίντεο', 'Pause background video'));
+  }
+  function release() {
+    if (!film.hasAttribute('src')) return;
+    film.removeAttribute('src');
+    film.load();
+  }
+  function sync() {
+    if (failed || paused || !inView || document.hidden || !intro.hidden || panel.open) {
+      if (!film.paused) film.pause();
+      return;
+    }
+    if (!film.hasAttribute('src')) {
+      film.muted = true;
+      film.src = heroMedia + (innerWidth <= innerHeight ? 'enak-mobile.mp4' : 'enak-hero.mp4');
+    }
+    if (film.paused) film.play().catch((err) => {
+      if (err.name === 'AbortError' || opts.signal.aborted) return;
+      paused = true;
+      showControl();
+    });
+  }
+  function preferenceChanged() {
+    paused = !!conserve();
+    if (paused) {
+      release();
+      showCue(0);
+    }
+    showControl();
+    sync();
+  }
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    showControl();
+    sync();
+  }, opts);
+  film.addEventListener('timeupdate', () => showCue(film.currentTime), opts);
+  film.addEventListener('error', () => {
+    failed = true;
+    release();
+    showCue(0);
+    showControl();
+  }, opts);
+  document.addEventListener('visibilitychange', sync, opts);
+  reduce.addEventListener?.('change', preferenceChanged, opts);
+  const overlays = new MutationObserver(sync);
+  overlays.observe(intro, { attributeFilter: ['hidden'] });
+  overlays.observe(panel, { attributeFilter: ['open'] });
+  const visibility = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    sync();
+  });
+  visibility?.observe(hero);
+  showControl();
+  sync();
+  return () => {
+    listeners.abort();
+    overlays.disconnect();
+    visibility?.disconnect();
+    release();
+  };
+}
+
 // Four seconds of original, silent footage. The build inlines the clip for file:// previews.
 const tideSource = 'data:video/mp4;base64,/*TIDE*/';
 

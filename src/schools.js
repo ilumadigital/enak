@@ -7,10 +7,18 @@ const coursePrice = (id) => money(price(schools[id].options[0]));
 const buy = (id, k = schools[id].options[0], s = 0, txt = t('Αγορά Τώρα', 'Buy now')) =>
   btn('buy:' + id + ':' + k + ':' + s, txt + icon('right'), 'btn');
 function homeView() {
-  return `<section class="hero">${img(heroImg, '', 'background', true)}
- <div class="hero-copy">${eye(title())}<h1>${t('Γίνε<br>ναυαγοσώστης.', 'Become a<br>lifeguard.')}</h1>
+  const headline = tr(heroCues[0][1]);
+  return `<section class="hero">
+ <video class="background" poster="${heroMedia}enak-hero.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+ <div class="hero-copy">${eye(title())}<h1 aria-label="${headline.replace('<br>', ' ')}">${headline}</h1>
  <div class="actions">${btn('scroll:dates', t('Δες τα τμήματα', 'View classes') + icon('down'), 'btn')}${play(18)}</div></div>
- <span class="signature">${mark()}　 /　 ${t('ΑΠΟ ΤΟ', 'SINCE')} 1996</span></section>
+ <div class="hero-controls"><span class="signature">${mark()}　 /　 ${t('ΑΠΟ ΤΟ', 'SINCE')} 1996</span>
+ <button class="round hero-toggle" type="button" hidden>
+   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+     <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+     <path class="play-icon" d="M7 3v18l14-9z"/>
+   </svg>
+ </button></div></section>
  <div class="wrap">
  <section class="split choose"><div>${head(L('schools'), t('Πού θέλεις να εκπαιδευτείς;', 'Where will you train?'))}
  <div class="pickers">${join(schoolIds.slice(0, 3), (id, i) => btn('pick:' + id, '<small>0' + (i + 1) + '</small>' + shortName(id) + icon('right'), 'pick', 'aria-pressed="' + (selected === id) + '"'))}</div>

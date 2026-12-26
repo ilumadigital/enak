@@ -47,6 +47,10 @@ const html = source('shell.html')
 
 mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
+mkdirSync(join(root, 'public', 'media'), { recursive: true });
+for (const name of ['enak-hero.mp4', 'enak-mobile.mp4', 'enak-hero.jpg']) {
+  write(join(root, 'public', 'media', name), read(join(root, 'media', name)));
+}
 // Build two independently installable applications. No private folders or Composer output.
 write(join(root, 'public', '.htaccess'), read(join(root, '.htaccess')));
 for (const path of ['content.php','editor.js']) write(join(root,'public',path),read(join(root,path)));

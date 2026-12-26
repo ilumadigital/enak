@@ -29,7 +29,9 @@ function imagesIn(markup) {
   return urls;
 }
 function checkSiteImages(){
-  assert.equal(imagesIn(run('homeView()'))[0],'/content.php?media=8017');
+  const home=run('homeView()');
+  assert(home.includes('<video class="background" poster="/media/enak-hero.jpg" muted loop playsinline'));
+  imagesIn(home);
   assert.equal(run('logo'),'/content.php?media=9751');
   const gallery=imagesIn(run('filter="all";galleryGrid()'));
   assert.equal(gallery.length,84);

@@ -31,6 +31,14 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
       );
       const issues = await p.evaluate(() => {
         const results = [];
+        const headline = document.querySelector('.hero h1');
+        const first = headline.innerHTML, height = headline.offsetHeight;
+        for (const [, copy] of heroCues) {
+          headline.innerHTML = tr(copy);
+          if (headline.offsetHeight !== height || headline.scrollWidth > headline.clientWidth + 1)
+            results.push(['hero', tr(copy), 'reflow']);
+        }
+        headline.innerHTML = first;
         function check(name, scope, selector) {
           if (scope.scrollHeight > scope.clientHeight + 1 || scope.scrollWidth > scope.clientWidth + 1)
             results.push([name, 'overflow', scope.scrollHeight, scope.clientHeight]);
@@ -81,6 +89,15 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   await p.setViewportSize({ width: 390, height: 844 });
   await go('');
   assert.equal(await p.locator('.water.scrub,video[src]').count(), 0);
+  // Reduced motion defaults to the poster but still allows explicit play.
+  await click('.hero-toggle');
+  await p.waitForFunction(() => document.querySelector('.hero video').currentTime > 0);
+  await click('.hero-toggle');
+  assert(await p.locator('.hero video').evaluate(v => v.paused && v.loop && v.muted && v.playsInline));
+  await p.locator('.hero video').evaluate(v => { v.currentTime = 23; });
+  await p.waitForFunction(() => document.querySelector('.hero h1').innerText.includes('ειδικούς'));
+  await p.locator('.hero video').evaluate(v => { v.currentTime = 0; });
+  await p.waitForFunction(() => document.querySelector('.hero h1').innerText.includes('ναυαγοσώστης'));
   assert.equal(await p.locator('.faculty').count(), 9);
   await p.locator('.instructors').scrollIntoViewIfNeeded();
   await shot('instructors390');

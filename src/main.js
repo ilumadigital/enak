@@ -1,5 +1,6 @@
-let disposeMotion, disposeGuide;
+let disposeMotion, disposeGuide, disposeHero;
 function render() {
+  disposeHero?.();
   disposeMotion?.();
   disposeGuide?.();
   if (unmount) {
@@ -64,6 +65,7 @@ function render() {
       tube.hidden = true;
     }
   }
+  disposeHero = page === 'home' ? mountHero() : null;
   disposeMotion = mountMotion();
   disposeGuide = page === 'home' ? mountGuide() : null;
   if (page === 'registration') checkout(0);

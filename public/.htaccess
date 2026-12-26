@@ -7,9 +7,11 @@ RewriteRule ^(ilumadmin|myenak)/$ $1/index.php [L]
 RewriteRule ^(ilumadmin|myenak)/(?:index\.php|app\.(?:css|js|webmanifest)|sw\.js|icon-(?:192|512)\.png)$ - [L]
 RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
 RewriteRule ^(?:content\.php|editor\.js)$ - [L]
+RewriteRule ^media/(?:enak-(?:hero|mobile)\.mp4|enak-hero\.jpg)$ - [L]
 RewriteRule ^index\.html$ - [L]
 RewriteRule ^ - [F]
 </IfModule>
 <IfModule mod_mime.c>
 AddType application/manifest+json .webmanifest
+AddType video/mp4 .mp4
 </IfModule>
