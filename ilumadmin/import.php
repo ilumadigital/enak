@@ -53,33 +53,102 @@ function cmsSeed(PDO $db): void {
         audit($db,null,'cms.import');
     });
 }
+function cmsMediaPath(string $path): string {
+    if (!preg_match('~\A(?:20[0-9]{2}/(?:0[1-9]|1[0-2])/)?[^/\\\\%?#\x00-\x1f\x7f]+\.(?:png|webp|gif|jpe?g|pdf|mp4|docx?|pptx|xlsx)\z~i',$path)) {
+        throw new InvalidInput('invalid upload path');
+    }
+    return implode('/',array_map('rawurlencode',explode('/',$path)));
+}
+function cmsRedirect(string $next,int $status): string {
+    // CURLINFO_REDIRECT_URL resolves relative Location headers. Rebuild the URL
+    // from trusted components instead of passing the server's Location to cURL.
+    if (!preg_match('~\Ahttps://((?:www\.)?enak\.gr)(?::443)?/wp-content/uploads/([^?#]+)(\?[^#\x00-\x20\x7f]*)?(?:#.*)?\z~i',$next,$parts)) {
+        throw new InvalidInput("HTTP $status redirect outside HTTPS uploads");
+    }
+    $path=cmsMediaPath(rawurldecode($parts[2]));
+    return 'https://'.strtolower($parts[1]).'/wp-content/uploads/'.$path.($parts[3]??'');
+}
+function cmsDownload(string $path,string $tmp,callable $request): void {
+    $url='https://enak.gr/wp-content/uploads/'.cmsMediaPath($path);
+    $limit=str_ends_with(strtolower($path),'.mp4')?536870912:33554432;
+    $seen=[];
+    for ($hop=0; ; $hop++) {
+        if (isset($seen[$url])) throw new InvalidInput('redirect loop');
+        $seen[$url]=true;
+        // Truncate between requests so a redirect's HTML cannot prefix the file.
+        $out=fopen($tmp,'wb');
+        if (!$out) throw new RuntimeException('open');
+        try { [$status,$next]=$request($url,$out,$limit); }
+        finally { fclose($out); }
+        if ($status===200) return;
+        if (!in_array($status,[301,302,303,307,308],true)) throw new InvalidInput("HTTP $status");
+        if ($hop>=3) throw new InvalidInput('redirect limit');
+        if ($next==='') throw new InvalidInput("HTTP $status missing Location");
+        $url=cmsRedirect($next,$status);
+    }
+}
+function cmsRequest(string $url,$out,int $limit): array {
+    $curl=curl_init($url);
+    if (!$curl || !curl_setopt_array($curl,[
+        CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_FOLLOWLOCATION=>false,
+        CURLOPT_CONNECTTIMEOUT=>10,CURLOPT_TIMEOUT=>240,CURLOPT_MAXFILESIZE=>$limit,
+        CURLOPT_USERAGENT=>'ENAK migration/1.1',CURLOPT_FAILONERROR=>true,
+        CURLOPT_WRITEFUNCTION=>static function($ch,$buf) use($out,$limit) {
+            if (ftell($out)+strlen($buf)>$limit) return 0;
+            return fwrite($out,$buf);
+        }
+    ])) throw new RuntimeException('curl setup');
+    $ok=curl_exec($curl);
+    $status=(int)curl_getinfo($curl,CURLINFO_RESPONSE_CODE);
+    if (!$ok && $status<400) throw new InvalidInput('cURL '.curl_errno($curl));
+    return [$status,(string)curl_getinfo($curl,CURLINFO_REDIRECT_URL)];
+}
 function cmsFetch(PDO $db,array $m): void {
     $p=$m['source_path'];
-    if (!preg_match('~^(?:20[0-9]{2}/[01][0-9]/)?[^/\\\\\x00-\x1f]+\.(?:png|webp|gif|jpe?g|pdf|mp4|docx?|pptx|xlsx)$~iD',$p)) throw new InvalidInput('path');
-    $url='https://enak.gr/wp-content/uploads/'.implode('/',array_map('rawurlencode',explode('/',$p)));
     $tmp=tempnam(cmsFolder(),'wp');
-    $out=fopen($tmp,'wb');
+    if ($tmp===false) throw new RuntimeException('temp');
     try {
-        $limit=str_ends_with(strtolower($p),'.mp4')?536870912:33554432;
-        $curl=curl_init($url);
-        curl_setopt_array($curl,[CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_FOLLOWLOCATION=>false,
-            CURLOPT_CONNECTTIMEOUT=>10,CURLOPT_TIMEOUT=>240,CURLOPT_MAXFILESIZE=>$limit,
-            CURLOPT_USERAGENT=>'ENAK migration/1.0',CURLOPT_FAILONERROR=>true,
-            CURLOPT_WRITEFUNCTION=>static function($ch,$buf) use($out,$limit) {
-                if (ftell($out)+strlen($buf)>$limit) return 0;
-                return fwrite($out,$buf);
-            }]);
-        $ok=curl_exec($curl);
-        $status=curl_getinfo($curl,CURLINFO_RESPONSE_CODE);
-        fclose($out);
-        if (!$ok || $status!==200) throw new InvalidInput("HTTP $status");
-        $values=cmsStore($tmp,$p,true);
+        try {
+            cmsDownload($p,$tmp,'cmsRequest');
+        } catch (InvalidInput $error) {
+            // Only use a WordPress variant already mapped to this exact photo.
+            if ($m['variant_path']!==$p.'.webp' || !preg_match('/\.(jpe?g|png)$/iD',$p)
+                || !preg_match('/^(HTTP (30[12378]|404|410)\b|redirect loop)/',$error->getMessage())) throw $error;
+            cmsDownload($m['variant_path'],$tmp,'cmsRequest');
+        }
+        clearstatcache(true,$tmp);
+        // An image optimizer may return WebP for a JPEG URL. cmsStore still
+        // validates the content, dimensions and size, including for variants.
+        $name=$p;
+        if (preg_match('/\.(jpe?g|png|gif|webp)$/iD',$p)) {
+            $info=@getimagesize($tmp);
+            $ext=match ($info['mime']??'') {
+                'image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif','image/webp'=>'webp',
+                default=>throw new InvalidInput('HTTP 200 invalid image')
+            };
+            $name='image.'.$ext;
+        }
+        $values=cmsStore($tmp,$name,true);
         run($db,'UPDATE enak_cms_media SET storage=?,mime=?,bytes=?,webp=?,ext=?,revision=revision+1 WHERE id=? AND storage IS NULL',
             [...$values,$m['id']]);
-    } finally {
-        if (is_resource($out)) fclose($out);
-        @unlink($tmp);
-    }
+    } finally { @unlink($tmp); }
+}
+function cmsImportStatus(PDO $db): array {
+    $stats=one($db,'SELECT COUNT(*) AS entries, COALESCE(SUM(live),0) AS live,
+        (SELECT COUNT(*) FROM enak_cms_media WHERE storage IS NOT NULL) AS downloaded,
+        (SELECT COUNT(*) FROM enak_cms_media WHERE storage IS NULL) AS pending,
+        (SELECT COUNT(*) FROM enak_cms_media WHERE site_asset=1 AND storage IS NULL) AS site_pending
+        FROM enak_cms_entries');
+    $articles=one($db,"SELECT COUNT(*) AS candidates, COUNT(DISTINCT blocked.entry_id) AS blocked
+        FROM enak_cms_entries e LEFT JOIN (
+            SELECT DISTINCT l.entry_id FROM enak_cms_links l
+            JOIN enak_cms_media m ON m.id=l.media_id JOIN enak_cms_entries a ON a.id=l.entry_id
+            WHERE m.storage IS NULL OR m.hidden=1 OR (m.id=a.cover AND COALESCE(m.mime,'') NOT LIKE 'image/%')
+        ) blocked ON blocked.entry_id=e.id
+        WHERE e.kind='article' AND e.revision=1 AND e.origin='wordpress' AND e.live=0 AND e.body<>''");
+    $stats['articles_ready']=(int)$articles['candidates']-(int)$articles['blocked'];
+    $stats['articles_blocked']=(int)$articles['blocked'];
+    return $stats;
 }
 function cmsRelease(PDO $db): void {
     $count=0;
@@ -98,6 +167,8 @@ function cmsRelease(PDO $db): void {
     }
     echo "Δημοσιεύτηκαν $count εγγραφές.\n";
 }
+// The CLI regression test loads the functions without opening the real database.
+if (realpath($_SERVER['SCRIPT_FILENAME']??'')!==__FILE__) return;
 try {
     $cfg=settings();
     $db=database($cfg);
@@ -113,18 +184,22 @@ try {
         $after=max(0,(int)($argv[2]??0));
         $limit=max(1,min(5000,(int)($argv[3]??2000)));
         $failed=0;
-        foreach (rows($db,"SELECT id,source_path FROM enak_cms_media WHERE storage IS NULL AND hidden=0 AND id>?
+        $reasons=[];
+        foreach (rows($db,"SELECT id,source_path,variant_path FROM enak_cms_media WHERE storage IS NULL AND hidden=0 AND id>?
             AND source_path NOT REGEXP '[.](css|woff2)$' ORDER BY id LIMIT $limit",[$after]) as $m) {
             try { cmsFetch($db,$m); echo "OK #{$m['id']}\n"; }
-            catch (InvalidInput $e) { $failed++;echo "SKIP #{$m['id']} ".$e->getMessage()."\n"; }
+            catch (InvalidInput $e) {
+                $failed++;
+                $reason=$e->getMessage();
+                $reasons[$reason]=($reasons[$reason]??0)+1;
+                echo "SKIP #{$m['id']} $reason\n";
+            }
             usleep(180000);
         }
+        if ($failed) echo 'SKIP_TOTALS '.json_encode($reasons,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)."\n";
     } elseif ($cmd==='publish') cmsRelease($db);
     elseif ($cmd!=='status') throw new RuntimeException('usage');
-    echo json_encode(one($db,'SELECT COUNT(*) AS entries, SUM(live) AS live,
-        (SELECT COUNT(*) FROM enak_cms_media WHERE storage IS NOT NULL) AS downloaded,
-        (SELECT COUNT(*) FROM enak_cms_media WHERE storage IS NULL ) AS pending
-        FROM enak_cms_entries'),JSON_THROW_ON_ERROR)."\n";
+    echo json_encode(cmsImportStatus($db),JSON_THROW_ON_ERROR)."\n";
     if (!empty($failed)) exit(2);
 } catch (Throwable $e) {
     fwrite(STDERR,"Η εισαγωγή σταμάτησε. ".get_class($e)." · ".basename($e->getFile())." #".$e->getLine()."\n");
