@@ -107,7 +107,7 @@ function teamGrid(ids) {
       let p = people[i];
       return btn(
         'person:' + i,
-        img(uploads + portraits[i], p[+en], '', i < 3) +
+        img(portraits[i], p[+en], '', i < 3) +
           '<strong>' +
           p[+en] +
           '</strong><small>' +
@@ -137,7 +137,7 @@ function person(i) {
   }[i];
   show(
     bar(L('team')) +
-      `<div class="sheetbody profile">${img(uploads + portraits[i], p[+en], '', i < 3)}<h2>${p[+en]}</h2><p>${p[2 + Number(en)]}</p>${rowLinks(related)}</div>`,
+      `<div class="sheetbody profile">${img(portraits[i], p[+en], '', i < 3)}<h2>${p[+en]}</h2><p>${p[2 + Number(en)]}</p>${rowLinks(related)}</div>`,
   );
 }
 function teamPage() {

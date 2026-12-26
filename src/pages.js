@@ -263,7 +263,7 @@ function bookPage() {
       books,
       ([code, el, eng, cents, bi], i) => {
         const fee = bookLanguage === 'both' && bi ? bi : cents;
-        const coverImg = (c) => img(uploads + '2026/12/enak-ebooks-cover-' + c + '-el-v1.webp', c);
+        const coverImg = (c) => img(fileUrl(bookCovers[c]), c);
         return `<article><div>${i === 5 ? join(books.slice(0, 3), (b) => coverImg(b[0])) : coverImg(code)}</div><small>${code.toUpperCase()} · ${i === 5 ? 'EL' : bookLanguage === 'both' ? 'EL + EN' : bookLanguage.toUpperCase()}</small><h3>${bookLanguage === 'en' && i !== 5 ? eng : el}</h3>${fee ? btn('book:' + i, t('Αγορά Τώρα', 'Buy now') + ' · ' + money(fee), 'btn') : t('Σύντομα', 'Coming soon')}</article>`;
       },
     )}</div>${source('enak-books', t('Στοιχεία εκδόσεων', 'Official editions'))}</div>`

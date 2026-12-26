@@ -3,11 +3,17 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const demo={entries:[
   {id:123,kind:'article',date:'2026-01-01',title:'Title <bad>',target:'tips',body:'## Intro\nHello **there** {{media:77}}',lang:'el',status:'publish',cover:77},
   {id:124,kind:'page',date:'2026-01-01',title:'Academy',target:'academy',body:'One short paragraph',lang:'el',status:'publish'},
-],media:[{id:77,title:'img',path:'2021/12/a-89.jpg',site:true}]};
+],media:[{id:77,title:'img',path:'demo/cover.jpg',site:true}]};
 const {entries,media}=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):demo;
 const published=entries.filter(d=>d.status==='publish'&&d.kind!=='job').sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 const data={entries:published.map(d=>({...d,posted:d.date,original:decodeURIComponent(d.source||''),intro:d.kind==='page'?d.body:null,body:undefined})),media:media.map(m=>({...m,mime:m.path.endsWith('.pdf')?'application/pdf':'image/jpeg'}))};
-const source=fs.readFileSync('index.html','utf8').split('<script>').at(-1).split('</script>')[0];
+const html=fs.readFileSync('index.html','utf8');
+assert.equal(html,fs.readFileSync('public/index.html','utf8'));
+assert(!html.includes('/wp-content/uploads/'));
+assert(html.includes("img-src 'self' data: blob:;"));
+assert(html.includes('<link rel="icon" href="/content.php?media=9751">'));
+assert(html.includes('<noscript><img class="background" src="/content.php?media=8017"'));
+const source=html.split('<script>').at(-1).split('</script>')[0];
 const context=vm.createContext({document:{querySelector:()=>null,querySelectorAll:()=>[],createElement:()=>({dataset:{}}),head:{append(){}}},
   matchMedia:()=>({matches:true}),location:{protocol:'https:'},AbortSignal,URLSearchParams,console,
   fetch:async url=>({ok:true,json:async()=>url.includes('entry=')?entries.find(d=>d.id===Number(url.split('=')[1])):data})});
@@ -15,8 +21,35 @@ const run=code=>vm.runInContext(code,context);
 run(source.slice(0,source.indexOf("document.addEventListener('click', (e) => {")));
 (async()=>{
 assert.equal(run('stories.length'),46);
-assert(run('homeView()').includes('2021/12/a-89.jpg'));
+// The site must resolve every layout image without a catalog (including during an outage).
+function imagesIn(markup) {
+  const urls=[...markup.matchAll(/<img [^>]*?src="([^"]*)"/g)].map(m=>m[1]);
+  assert(urls.length);
+  for(const url of urls) assert.match(url,/^\/content\.php\?media=[1-9]\d*$/);
+  return urls;
+}
+function checkSiteImages(){
+  assert.equal(imagesIn(run('homeView()'))[0],'/content.php?media=8017');
+  assert.equal(run('logo'),'/content.php?media=9751');
+  const gallery=imagesIn(run('filter="all";galleryGrid()'));
+  assert.equal(gallery.length,84);
+  assert.equal(new Set(gallery).size,84);
+  assert.equal(new Set(imagesIn(run('teamPage()'))).size,12);
+  assert.equal(new Set(imagesIn(run('bookPage()'))).size,5);
+  assert.equal(imagesIn(run('page="videos";mediaGrid()')).length,41);
+  imagesIn(run('schoolIds.map(id=>schoolPage(id)).join("")'));
+  assert(run('pdfs.slice(0,5).every(url=>url.startsWith("/content.php?media="))'));
+  assert.equal(run('imageUrl("https://example.org/photo.jpg")'),run('heroImg'));
+}
+checkSiteImages();
+const fetchContent=context.fetch;
+context.fetch=async()=>{throw Error('offline')};
 await run('loadContent()');
+assert.equal(run('stories.length'),46);
+checkSiteImages();
+context.fetch=fetchContent;
+await run('loadContent()');
+checkSiteImages();
 if(process.argv[2]) assert.equal(run("sampleStories.filter((s,i)=>!currentStory(String(i))).length"),0);
 for(const lang of ['el','en']){
   run('en='+String(lang==='en')+';selectStories();page="news";filter="all";');
@@ -24,6 +57,7 @@ for(const lang of ['el','en']){
   const posts=published.filter(x=>x.kind==='article'&&x.lang===lang);
   assert.equal(run('stories.length'),posts.length);
   const grid=run('mediaGrid()');
+  if(posts.length) imagesIn(grid);
   for(const d of posts){
     assert(grid.includes('post/wp-'+d.id));
     const key=JSON.stringify('wp-'+d.id);
@@ -31,6 +65,10 @@ for(const lang of ['el','en']){
     context.box={isConnected:true};
     await run('loadBody(currentStory(part),box)');
     const body=context.box.innerHTML;
+    if(!process.argv[2]){
+      assert.equal(imagesIn(body)[0],'/content.php?media=77');
+      assert.equal(imagesIn(grid)[0],'/content.php?media=77');
+    }
     assert(body.length>0 && !/\{\{media:|<script|<iframe|onerror=|<style|javascript:|enak\.gr\/wp-content\/uploads/.test(body),d.id);
     assert.equal((body.match(/<img | download>/g)||[]).length,(d.body.match(/\{\{media:/g)||[]).length);
   }
@@ -40,12 +78,8 @@ for(const lang of ['el','en']){
     assert(html.includes(d.body),d.target);
     if(['pool','beach','aid','swim'].includes(d.target)) assert(html.includes('id="booking"'));
   }
-  if(process.argv[2]){
-    assert(!run('homeView()').includes('enak.gr/wp-content/uploads/'));
-    assert(!run('infoPage("certificates")').includes('enak.gr/wp-content/uploads/'));
-    assert(!run('teamPage()').includes('enak.gr/wp-content/uploads/'));
-  }
+  checkSiteImages();
 }
 assert(!run('formatArticle("<img onerror=alert()> [bad](javascript:alert()) **ok**",()=> "")').match(/<img|<a /));
-console.log('PASS',published.length,'entries, inline media, legacy routes, booking, escaping and fallback');
+console.log('PASS',published.length,'entries, native site images, inline media, legacy routes, booking, escaping and fallback');
 })().catch(err=>{console.error(err);process.exit(1)});

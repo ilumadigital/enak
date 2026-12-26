@@ -31,7 +31,7 @@ function instructorStrip() {
    <div class="faculty-list" id="teachers">${join(people.slice(3), (row, i) =>
      btn(
        'person:' + (i + 3),
-       img(uploads + portraits[i + 3]) +
+       img(portraits[i + 3]) +
          '<span><strong>' +
          esc(row[+en]) +
          '</strong><small>' +
