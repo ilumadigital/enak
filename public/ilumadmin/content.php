@@ -28,8 +28,10 @@ function cmsLinks(PDO $db,int $id,string $body,int $cover,bool $publish): void {
     run($db,'DELETE FROM enak_cms_links WHERE entry_id=?',[$id]);
     foreach (cmsRefs($body,$cover) as $mid) {
         $m=one($db,'SELECT storage,mime,hidden FROM enak_cms_media WHERE id=? FOR UPDATE',[$mid]);
-        if (!$m || ($publish && (!$m['storage'] || $m['hidden'] || ($mid===$cover && !str_starts_with($m['mime'],'image/'))))
+        $invalidCover = $mid === $cover && !str_starts_with((string)($m['mime'] ?? ''), 'image/');
+        if (!$m || ($publish && (!$m['storage'] || $m['hidden'] || $invalidCover))) {
             throw new InvalidInput("Έλεγξε το αρχείο #$mid στο Media πριν από τη δημοσίευση.");
+        }
         run($db,'INSERT INTO enak_cms_links(entry_id,media_id) VALUES(?,?)',[$id,$mid]);
     }
 }
