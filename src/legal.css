@@ -49,7 +49,22 @@
 .policy-layout section .line {margin-top:1.25rem}
 .policy-related {padding:2rem;background:var(--light);margin-top:3rem}
 .policy-related .policy-item:last-child {color:var(--red);border:none;padding-bottom:0}
-.original-body {white-space:pre-wrap;overflow-wrap:anywhere}
+.policy-item small {display:block;color:var(--deep);font-size:.77rem;font-weight:600;letter-spacing:.025em;margin-top:.18rem}
+.policy-note .policy-skip {display:flex;align-items:center;gap:.45rem;color:var(--deep);min-height:2.6rem;font-weight:600;margin-top:.35rem}
+.policy-skip svg {width:1rem}
+.original-contents {margin:1.55rem 0 2.4rem}
+.original-contents summary {font-size:1.04rem;padding:1.1rem 0;color:var(--deep)}
+.original-contents button {display:block;width:100%;text-align:left;padding:.7rem 0;border-top:1px solid var(--rule);line-height:1.5}
+.original-contents button:hover {color:var(--deep)}
+.original-body {overflow-wrap:anywhere}
+.original-body h3 {font-size:clamp(1.19rem,1.56vw,1.6rem);letter-spacing:-.02em;line-height:1.3;margin:2.1rem 0 .75rem;color:var(--ink);scroll-margin-top:calc(var(--bar) + 1.5rem);text-wrap:pretty}
+.original-body .original-title {font-size:clamp(1.22rem,1.7vw,1.85rem);margin-top:1.7rem}
+.original-body ul,.original-body ol,.enrol-checklist {padding-inline-start:1.55em;margin:1.05rem 0;list-style:disc}
+.original-body ol {list-style:decimal}
+.original-body li {padding-inline-start:.34rem;margin:.5rem 0}
+.original-body li::marker,.enrol-checklist li::marker {color:var(--deep);font-weight:600}
+.original-body a {color:var(--deep);text-decoration:underline;text-underline-offset:.2em}
+.original-body strong {color:var(--ink);font-weight:600}
 .policy-links {display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.1em;margin-block:.8rem 1.45rem;font-size:.95rem;line-height:1.45}
 .policy-links svg {transform:rotate(-45deg);width:1em;height:1em;margin-left:.1em}
 .policy-form {margin-block:1.65rem;color:#48484b}
@@ -57,6 +72,20 @@
 .guide-copy section {border-top:1px solid var(--rule);padding-top:1.15rem;margin-top:1.65rem}
 .guide-copy h3 {font-size:clamp(1.24rem,1.62vw,1.85rem);margin:0 0 .55rem;line-height:1.24}
 .guide-copy p {margin:.3rem 0;color:#464648;line-height:1.64}
+.school-extract {margin:2.7rem 0;overflow-wrap:anywhere}
+.school-extract h2 {font-size:clamp(1.7rem,2.7vw,2.75rem);letter-spacing:-.035em;margin-bottom:1.6rem}
+.school-extract h3 {font-size:clamp(1.24rem,1.62vw,1.85rem);line-height:1.23;margin:0 0 1.1rem}
+.school-extract p {line-height:1.65;margin:0;color:#404043;max-width:65ch}
+.school-extract p a {color:var(--deep);text-decoration:underline;text-underline-offset:.18em}
+.school-extract summary {font-size:clamp(1.05rem,1.32vw,1.35rem);line-height:1.36}
+.school-extract summary svg {flex:none}
+.archive-entry {margin:1.8rem 0}
+.archive-entry h3 {margin-bottom:.55rem}
+.archive-timeline .archive-entry {margin:0 0 0 .4rem;position:relative;padding:0 0 2.1rem 1.65rem;border-left:1px solid var(--rule)}
+.archive-timeline .archive-entry:before {content:"";position:absolute;left:-.38rem;top:.44rem;width:.7rem;aspect-ratio:1;border-radius:50%;background:var(--red)}
+.archive-timeline .archive-entry:last-of-type {border-left-color:transparent;padding-bottom:0}
+.archive-credit {display:inline-flex;align-items:center;gap:.45rem;color:var(--deep);font-size:.96rem;margin-top:1rem;min-height:2.75rem}
+.archive-credit svg {width:1rem;transform:rotate(-45deg)}
 @media (max-width:1050px){
   .policy-groups {grid-template-columns:repeat(2,minmax(0,1fr))}
   .policy-layout {grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:5%}
@@ -90,7 +119,9 @@
   body:has(.policy-page):not(:has(dialog[open])) > main#content {display:block!important}
   .policy-page {width:100%;padding:0}
   .policy-layout {display:block}
-  .policy-page :is(.policy-top,nav,.policy-related,.line,svg) {display:none}
+  .policy-page :is(.policy-top,nav,.policy-related,.line,svg,.policy-toggle,.original-contents,.policy-skip) {display:none}
+  .policy-page #policy-toc {display:block}
+  .original-body h3 {break-after:avoid;font-size:13pt}
   .policy-heading,.policy-layout article section {padding:.75rem 0}
   .policy-heading h1 {font-size:22pt}
   .policy-layout article h2 {font-size:15pt;break-after:avoid}

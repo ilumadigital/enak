@@ -1,0 +1,1114 @@
+{
+  "beach": {
+    "faq": true,
+    "versions": [
+      {
+        "url": "https://enak.gr/beach-lifeguard/",
+        "entries": [
+          {
+            "title": "Πόσο διαρκεί η εκπαίδευση;",
+            "runs": [
+              {
+                "text": "Τρεις (3) εβδομάδες."
+              }
+            ]
+          },
+          {
+            "title": "Ποια είναι τα δικαιολογητικά;",
+            "runs": [
+              {
+                "text": "Πιστοποιητικά υγείας, φωτοτυπία αστυνομικής ταυτότητας και φωτογραφία προσώπου, που προσκομίζονται στη Γραμματεία πριν από τα μαθήματα. "
+              },
+              {
+                "text": "Δες τα αναλυτικά",
+                "href": "https://enak.gr/%ce%b1%cf%80%ce%b1%ce%b9%cf%84%ce%bf%cf%8d%ce%bc%ce%b5%ce%bd%ce%b1-%ce%b4%ce%b9%ce%ba%ce%b1%ce%b9%ce%bf%ce%bb%ce%bf%ce%b3%ce%b7%cf%84%ce%b9%ce%ba%ce%ac-%ce%b1%ce%ba%cf%84%ce%ae%cf%82/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/coast-lifeguard/?lang=en",
+        "entries": [
+          {
+            "title": "How long is the training?",
+            "runs": [
+              {
+                "text": "Three (3) weeks."
+              }
+            ]
+          },
+          {
+            "title": "Which documents are required?",
+            "runs": [
+              {
+                "text": "Health certificates, a photocopy of your identity card and a face photograph, submitted to the administration before the classes. "
+              },
+              {
+                "text": "See the full list",
+                "href": "https://enak.gr/required-documents-for-coast-lifeguard-training/?lang=en"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pool": {
+    "faq": true,
+    "versions": [
+      {
+        "url": "https://enak.gr/pool-lifeguard/",
+        "entries": [
+          {
+            "title": "Χρειάζεται να είμαι δεινός κολυμβητής για να γίνω ναυαγοσώστης πισίνας;",
+            "runs": [
+              {
+                "text": "Όχι. Δεν απαιτείται επίπεδο πρωταθλητισμού ή αθλητικής κολύμβησης — αρκούν απλές, βασικές γνώσεις κολύμβησης και άνεση στο νερό. Κατά τη διάρκεια της πρακτικής εκπαίδευσης στις κλειστές θερμαινόμενες πισίνες, οι εκπαιδευτές της ΕΝΑΚ σε καθοδηγούν βήμα-βήμα στην τεχνική διάσωσης και την προετοιμασία για τις εξετάσεις. Αν έχεις οποιαδήποτε αμφιβολία για το επίπεδό σου, "
+              },
+              {
+                "text": "συμπλήρωσε τη φόρμα ενδιαφέροντος",
+                "href": "https://enak.gr/lead-form/?program=pool"
+              },
+              {
+                "text": " ή κάλεσέ μας στο 210 9575 470 (Δευτ.–Παρ. 10:00–18:00) για να σε καθοδηγήσουμε."
+              }
+            ]
+          },
+          {
+            "title": "Ποια είναι τα δικαιολογητικά;",
+            "runs": [
+              {
+                "text": "Πιστοποιητικό υγείας ΕΝΑΚ, φωτοτυπία αστυνομικής ταυτότητας και φωτογραφία προσώπου, που προσκομίζονται στη Γραμματεία πριν από τα μαθήματα. "
+              },
+              {
+                "text": "Δες τα αναλυτικά",
+                "href": "https://enak.gr/%ce%b1%cf%80%ce%b1%ce%b9%cf%84%ce%bf%cf%8d%ce%bc%ce%b5%ce%bd%ce%b1-%ce%b4%ce%b9%ce%ba%ce%b1%ce%b9%ce%bf%ce%bb%ce%bf%ce%b3%ce%b7%cf%84%ce%b9%ce%ba%ce%ac-%cf%80%ce%b9%cf%83%ce%af%ce%bd%ce%b1%cf%82/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "Πώς αποκτώ πρόσβαση E-Class;",
+            "runs": [
+              {
+                "text": "Μετά την εγγραφή σου μπορείς να μελετάς στο "
+              },
+              {
+                "text": "E-Class",
+                "href": "https://enak.gr/e-class/"
+              },
+              {
+                "text": " της ΕΝΑΚ. Για τα στοιχεία πρόσβασης επικοινώνησε με τη Γραμματεία στο 210 9575 470 ή στο info@enak.gr (Δευτέρα–Παρασκευή 10:00–18:00)."
+              }
+            ]
+          },
+          {
+            "title": "Πώς με υποστηρίζει η ΕΝΑΚ στην αναζήτηση εργασίας;",
+            "runs": [
+              {
+                "text": "Η ΕΝΑΚ συνεργάζεται με ξενοδοχεία και επιχειρήσεις για την κάλυψη θέσεων ναυαγοσώστη και δημοσιεύει "
+              },
+              {
+                "text": "ευκαιρίες καριέρας",
+                "href": "https://enak.gr/%ce%b5%cf%85%ce%ba%ce%b1%ce%b9%cf%81%ce%af%ce%b5%cf%82-%ce%ba%ce%b1%cf%81%ce%b9%ce%ad%cf%81%ce%b1%cf%82/"
+              },
+              {
+                "text": " και αγγελίες εργασίας για αποφοίτους."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/pool-lifeguard/?lang=en",
+        "entries": [
+          {
+            "title": "Do I need to be an advanced swimmer to become a pool lifeguard?",
+            "runs": [
+              {
+                "text": "No. Competitive or advanced swimming is not required — basic swimming skills and comfort in the water are enough. During practical training at the indoor heated pools, ENAK instructors guide you step by step through rescue techniques and exam preparation. If you are unsure about your swimming level, "
+              },
+              {
+                "text": "complete the interest form",
+                "href": "https://enak.gr/interest-form/?lang=en&program=pool"
+              },
+              {
+                "text": " or call us at +30 210 9575 470 (Mon–Fri 10:00–18:00) for personal guidance."
+              }
+            ]
+          },
+          {
+            "title": "Which documents are required?",
+            "runs": [
+              {
+                "text": "ENAK health certificate, photocopy of identity card and a face photograph, submitted to the administration before the classes. "
+              },
+              {
+                "text": "See the full list",
+                "href": "https://enak.gr/required-documents-for-pool-lifeguard-training/?lang=en"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "How do I get access to E-Class?",
+            "runs": [
+              {
+                "text": "After enrolment you can study with ENAK "
+              },
+              {
+                "text": "E-Class",
+                "href": "https://enak.gr/e-class-en/?lang=en"
+              },
+              {
+                "text": ". For access details, contact the administration team on 210 9575 470 or at info@enak.gr (Monday–Friday 10:00–18:00)."
+              }
+            ]
+          },
+          {
+            "title": "How does ENAK support me in finding a job?",
+            "runs": [
+              {
+                "text": "ENAK works with hotels and businesses to fill lifeguard positions and publishes "
+              },
+              {
+                "text": "career opportunities",
+                "href": "https://enak.gr/career-opportunities/?lang=en"
+              },
+              {
+                "text": " and job ads for graduates."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "swim": {
+    "faq": true,
+    "versions": [
+      {
+        "url": "https://enak.gr/swim-learning/",
+        "entries": [
+          {
+            "title": "Έχω φόβο για το νερό. Μπορώ να ξεκινήσω;",
+            "runs": [
+              {
+                "text": "Ναι. Η προσέγγιση είναι σταδιακή και εξατομικευμένη: ξεκινά από τη σωστή αναπνοή, την επίπλευση και την άνεση στα ρηχά νερά, πριν περάσουμε στην τεχνική των στυλ κολύμβησης. Ο ρυθμός προσαρμόζεται σε εσένα, με τον εκπαιδευτή της ΕΝΑΚ δίπλα σου."
+              }
+            ]
+          },
+          {
+            "title": "Πόσο διαρκεί ένα μάθημα;",
+            "runs": [
+              {
+                "text": "Κάθε μάθημα είναι δομημένο ιδιαίτερο, εξατομικευμένο μάθημα, προσαρμοσμένο στο επίπεδό σου και στους στόχους σου. Οι ακριβείς λεπτομέρειες για τη διάρκεια και το πρόγραμμα επιβεβαιώνονται στην αρχική αξιολόγηση κολυμβητικών ικανοτήτων ή από τη Γραμματεία της ΕΝΑΚ."
+              }
+            ]
+          },
+          {
+            "title": "Πόσα μαθήματα χρειάζονται για να μάθω κολύμβηση;",
+            "runs": [
+              {
+                "text": "Εξαρτάται από το πόσο άνετα νιώθεις στο νερό όταν ξεκινάς, από τους στόχους σου και από τη συνέπεια στην εξάσκηση. Γι’ αυτό δεν υπάρχει εγγυημένος, σταθερός αριθμός μαθημάτων· το εξατομικευμένο πλάνο εκμάθησης διαμορφώνεται μετά την αρχική αξιολόγηση."
+              }
+            ]
+          },
+          {
+            "title": "Τι εξοπλισμό χρειάζομαι για τα μαθήματα;",
+            "runs": [
+              {
+                "text": "Χρειάζεσαι μαγιό, σκουφάκι κολύμβησης, γυαλάκια, σαγιονάρες και πετσέτα ή μπουρνούζι."
+              }
+            ]
+          },
+          {
+            "title": "Είναι ο εκπαιδευτής μέσα στην πισίνα μαζί μου;",
+            "runs": [
+              {
+                "text": "Ναι. Έμπειρος εκπαιδευτής της ΕΝΑΚ σε καθοδηγεί από κοντά σε κάθε βήμα, με υποστήριξη μέσα στο νερό όταν χρειάζεται, ιδιαίτερα για τους αρχάριους. Τα μαθήματα γίνονται σε θερμαινόμενη κλειστή πισίνα."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/swimming-learning/?lang=en",
+        "entries": [
+          {
+            "title": "I am afraid of the water. Can I start?",
+            "runs": [
+              {
+                "text": "Yes. The approach is gradual and individualised: it starts with correct breathing, floating and feeling comfortable in shallow water, before moving on to stroke technique. The pace is adapted to you, with your ENAK instructor by your side."
+              }
+            ]
+          },
+          {
+            "title": "How long is a lesson?",
+            "runs": [
+              {
+                "text": "Each lesson is a structured private, personalised session, tailored to your level and goals. The exact details of duration and scheduling are confirmed at the initial swimming skills assessment or by the ENAK Secretariat."
+              }
+            ]
+          },
+          {
+            "title": "How many lessons do I need to learn to swim?",
+            "runs": [
+              {
+                "text": "It depends on how comfortable you feel in the water when you start, on your goals and on how consistently you practise. That is why there is no guaranteed, fixed number of lessons; your personalised learning plan is shaped after the initial assessment."
+              }
+            ]
+          },
+          {
+            "title": "What equipment do I need for the lessons?",
+            "runs": [
+              {
+                "text": "You need a swimsuit, a swimming cap, goggles, flip-flops and a towel or bathrobe."
+              }
+            ]
+          },
+          {
+            "title": "Is the instructor in the pool with me?",
+            "runs": [
+              {
+                "text": "Yes. An experienced ENAK instructor guides you closely at every step, including in-water support when needed, especially for beginners. Lessons take place in a heated indoor pool."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "aid": {
+    "faq": true,
+    "versions": [
+      {
+        "url": "https://enak.gr/first-aid/",
+        "entries": [
+          {
+            "title": "Πόσο διαρκεί η εκπαίδευση;",
+            "runs": [
+              {
+                "text": "Μία (1) ημέρα | 7 ώρες."
+              }
+            ]
+          },
+          {
+            "title": "Πόσο κοστίζει;",
+            "runs": [
+              {
+                "text": "Ζήτησε ενημέρωση για το επόμενο τμήμα. Η Γραμματεία θα σε ενημερώσει για το κόστος του επόμενου τμήματος."
+              }
+            ]
+          },
+          {
+            "title": "Χρειάζομαι προηγούμενες γνώσεις;",
+            "runs": [
+              {
+                "text": "Όχι, δεν απαιτείται κανένα ιδιαίτερο προσόν."
+              }
+            ]
+          },
+          {
+            "title": "Ποιο πιστοποιητικό αποκτώ;",
+            "runs": [
+              {
+                "text": "Διαθέσιμες χωριστές επιλογές εκπαίδευσης και πιστοποίησης Πρώτων Βοηθειών. Η Γραμματεία θα σε ενημερώσει για το πρόγραμμα που ταιριάζει στις ανάγκες σου, τις προϋποθέσεις και το κόστος."
+              }
+            ]
+          },
+          {
+            "title": "Μπορεί να γίνει η εκπαίδευση στον χώρο μας;",
+            "runs": [
+              {
+                "text": "Ναι. Η εκπαίδευση EFR μπορεί να πραγματοποιηθεί στον χώρο σας σε όλη την Ελλάδα, στην Κύπρο και στο εξωτερικό. "
+              },
+              {
+                "text": "Επικοινώνησε μαζί μας",
+                "href": "https://enak.gr/%ce%b5%cf%80%ce%b9%ce%ba%ce%bf%ce%b9%ce%bd%cf%89%ce%bd%ce%af%ce%b1/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/first-aid-training/?lang=en",
+        "entries": [
+          {
+            "title": "How long is the training?",
+            "runs": [
+              {
+                "text": "One (1) day | 7 hours."
+              }
+            ]
+          },
+          {
+            "title": "How much does it cost?",
+            "runs": [
+              {
+                "text": "Request info for the next class. The administration team will inform you about the cost of the next class."
+              }
+            ]
+          },
+          {
+            "title": "Do I need previous knowledge?",
+            "runs": [
+              {
+                "text": "No, no special qualifications are needed."
+              }
+            ]
+          },
+          {
+            "title": "Which certificate do I receive?",
+            "runs": [
+              {
+                "text": "Separate first aid training and certification options are available. Our administration team can help you choose the right programme and confirm its requirements and fees."
+              }
+            ]
+          },
+          {
+            "title": "Can the training take place at our premises?",
+            "runs": [
+              {
+                "text": "Yes. EFR training can be carried out at your premises anywhere in Greece, in Cyprus and abroad. "
+              },
+              {
+                "text": "Contact us",
+                "href": "https://enak.gr/contact-us/?lang=en"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "faq": true,
+    "versions": [
+      {
+        "url": "https://enak.gr/enak-lifeguard-services/",
+        "entries": [
+          {
+            "title": "Πώς ζητάω προσφορά για ναυαγοσωστική κάλυψη;",
+            "runs": [
+              {
+                "text": "Μέσω της "
+              },
+              {
+                "text": "σελίδας επικοινωνίας",
+                "href": "https://enak.gr/%ce%b5%cf%80%ce%b9%ce%ba%ce%bf%ce%b9%ce%bd%cf%89%ce%bd%ce%af%ce%b1/"
+              },
+              {
+                "text": ", στο τηλέφωνο 210 9575 470 ή στο email info@enak.gr (Δευτέρα–Παρασκευή 10:00–18:00)."
+              }
+            ]
+          },
+          {
+            "title": "Μπορεί το ξενοδοχείο να προσλάβει ναυαγοσώστη απευθείας;",
+            "runs": [
+              {
+                "text": "Ναι. Στέλνετε τη θέση με τη "
+              },
+              {
+                "text": "φόρμα για ξενοδοχεία",
+                "href": "https://enak.gr/hotels-personel-form/"
+              },
+              {
+                "text": " και η ΕΝΑΚ την προωθεί σε αποφοίτους και κατόχους βεβαίωσης ή άδειας. Η επιλογή και η πρόσληψη γίνονται από το ξενοδοχείο."
+              }
+            ]
+          },
+          {
+            "title": "Με ποιον εξοπλισμό γίνεται η κάλυψη πισίνας;",
+            "runs": [
+              {
+                "text": "Με πλήρη ναυαγοσωστικό εξοπλισμό της ΕΝΑΚ ή με τον ναυαγοσωστικό εξοπλισμό της επιχείρησης."
+              }
+            ]
+          },
+          {
+            "title": "Καλύπτει η ΕΝΑΚ παραλίες Δήμων;",
+            "runs": [
+              {
+                "text": "Ναι. Η ΕΝΑΚ αναλαμβάνει τη ναυαγοσωστική κάλυψη πολυσύχναστων παραλιών σε όλη τη χώρα, για παράλιους Δήμους με πολυσύχναστες παραλίες ή παραλίες που έχουν χαρακτηριστεί επικίνδυνες."
+              }
+            ]
+          },
+          {
+            "title": "Μπορεί να γίνει εκπαίδευση Πρώτων Βοηθειών στον χώρο του ξενοδοχείου;",
+            "runs": [
+              {
+                "text": "Ναι. Η εκπαίδευση Πρώτων Βοηθειών για το προσωπικό ξενοδοχείων μπορεί να γίνει και στον χώρο σας."
+              }
+            ]
+          },
+          {
+            "title": "Τι περιλαμβάνει η σύμβαση ναυαγοσωστικής κάλυψης;",
+            "runs": [
+              {
+                "text": "Η ΕΝΑΚ αναλαμβάνει συνολικά την οργάνωση της ναυαγοσωστικής κάλυψης: στελέχωση με καταρτισμένους ναυαγοσώστες, οργάνωση ωραρίων και αντικαταστάσεων, επιχειρησιακή εποπτεία προσωπικού, παροχή ναυαγοσωστικού εξοπλισμού, έλεγχο ισχύος αδειών και πιστοποιητικών και εφαρμογή των πιστοποιημένων συστημάτων διαχείρισης ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 και ISO 22301:2019. Οι υπηρεσίες και το ακριβές εύρος παροχών διαμορφώνονται ανάλογα με τους όρους κάθε σύμβασης. Δείτε την ενότητα "
+              },
+              {
+                "text": "«Τι περιλαμβάνει η ναυαγοσωστική κάλυψη της ΕΝΑΚ»",
+                "href": "https://enak.gr/enak-lifeguard-services/#enak-coverage-scope"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "Πώς αντιμετωπίζεται η απουσία ενός ναυαγοσώστη;",
+            "runs": [
+              {
+                "text": "Η ΕΝΑΚ οργανώνει τα ωράρια και τις αντικαταστάσεις: προγραμματισμός βαρδιών και έγκαιρη κάλυψη αντικαταστάσεων, ώστε να διατηρείται η συμφωνημένη παρουσία ναυαγοσωστών, με επιχειρησιακή εποπτεία του προσωπικού. Η οργάνωση αυτή υποστηρίζεται από το πιστοποιημένο σύστημα διαχείρισης επιχειρησιακής συνέχειας ISO 22301:2019. Οι λεπτομέρειες της αντικατάστασης ορίζονται στους όρους κάθε σύμβασης."
+              }
+            ]
+          },
+          {
+            "title": "Παρέχει η ΕΝΑΚ τον απαραίτητο εξοπλισμό;",
+            "runs": [
+              {
+                "text": "Ναι, ανάλογα με το συμφωνημένο πακέτο. Η κάλυψη γίνεται με πλήρη ναυαγοσωστικό εξοπλισμό της ΕΝΑΚ ή, όπου συμφωνηθεί, με τον ναυαγοσωστικό εξοπλισμό της επιχείρησης. Για ακτές Δήμων και αγώνες στο νερό διατίθενται, όπου προβλέπεται από τη σύμβαση, ναυαγοσωστικά σκάφη και διασωστικά Jet Ski."
+              }
+            ]
+          },
+          {
+            "title": "Αναλαμβάνει κάλυψη σε νησιά και στην υπόλοιπη Ελλάδα;",
+            "runs": [
+              {
+                "text": "Ναι. Η ΕΝΑΚ έχει πανελλαδική επιχειρησιακή δραστηριότητα και αναλαμβάνει ναυαγοσωστική κάλυψη σε όλη τη χώρα, σε νησιά και ηπειρωτική Ελλάδα, όπως δείχνουν οι ενδεικτικές συμβάσεις με Δήμους νησιών (π.χ. Τήνος, Άνδρος, Σαντορίνη) στην ενότητα "
+              },
+              {
+                "text": "«Ενδεικτικά έργα & συνεργασίες»",
+                "href": "https://enak.gr/enak-lifeguard-services/#enak-showcase-projects"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "Πώς υπολογίζεται το κόστος;",
+            "runs": [
+              {
+                "text": "Δεν υπάρχει ενιαία τιμή. Η προσφορά διαμορφώνεται για κάθε εγκατάσταση ή εκδήλωση, με βάση το είδος της υπηρεσίας, την περιοχή, την περίοδο και τη διάρκεια της κάλυψης, τον αριθμό των θέσεων ή των ναυαγοσωστών, το ωράριο των βαρδιών και τον εξοπλισμό που απαιτείται. Για στοχευμένη προσφορά, αναφέρετε αυτά τα στοιχεία στο αίτημά σας."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/lifeguard-coverage/?lang=en",
+        "entries": [
+          {
+            "title": "How do I request a quote for lifeguard coverage?",
+            "runs": [
+              {
+                "text": "Via the "
+              },
+              {
+                "text": "contact page",
+                "href": "https://enak.gr/contact-us/?lang=en"
+              },
+              {
+                "text": ", by phone on +30 210 9575 470 or by email at info@enak.gr (Monday–Friday 10:00–18:00)."
+              }
+            ]
+          },
+          {
+            "title": "Can a hotel hire a lifeguard directly?",
+            "runs": [
+              {
+                "text": "Yes. Send the position using the "
+              },
+              {
+                "text": "hotel form",
+                "href": "https://enak.gr/hotel-lifeguard-staffing-form/?lang=en"
+              },
+              {
+                "text": " and ENAK shares it with graduates and certificate or licence holders. The hotel chooses and hires the person."
+              }
+            ]
+          },
+          {
+            "title": "Which equipment is used for pool coverage?",
+            "runs": [
+              {
+                "text": "With full ENAK lifeguard equipment or with the business’s own lifeguard equipment."
+              }
+            ]
+          },
+          {
+            "title": "Does ENAK cover municipal beaches?",
+            "runs": [
+              {
+                "text": "Yes. ENAK provides lifeguard coverage for busy beaches across Greece, for coastal municipalities with busy beaches or beaches designated as dangerous."
+              }
+            ]
+          },
+          {
+            "title": "Can First Aid training take place at the hotel?",
+            "runs": [
+              {
+                "text": "Yes. First Aid training for hotel staff can also take place on your premises."
+              }
+            ]
+          },
+          {
+            "title": "What does a lifeguard coverage contract include?",
+            "runs": [
+              {
+                "text": "ENAK takes overall responsibility for organising lifeguard coverage: staffing with qualified lifeguards, shift scheduling and replacements, operational supervision of personnel, provision of lifeguard equipment, verification of valid licences and certificates, and implementation of the certified ISO management systems ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and ISO 22301:2019. Services and the exact scope of deliverables are tailored according to the terms of each contract. See the section "
+              },
+              {
+                "text": "“What ENAK’s Lifeguard Coverage Includes”",
+                "href": "https://enak.gr/lifeguard-coverage/?lang=en#enak-coverage-scope"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "How is a lifeguard’s absence handled?",
+            "runs": [
+              {
+                "text": "ENAK organises shifts and replacements: shift planning and timely replacement cover, so the agreed lifeguard presence is maintained, with operational supervision of personnel. This organisation is supported by the certified business continuity management system ISO 22301:2019. The details of replacement are set out in the terms of each contract."
+              }
+            ]
+          },
+          {
+            "title": "Does ENAK provide the required equipment?",
+            "runs": [
+              {
+                "text": "Yes, depending on the agreed package. Coverage is provided with full ENAK lifeguard equipment or, where agreed, with the business’s own lifeguard equipment. For municipal beaches and water sports events, lifeguard boats and rescue Jet Skis are available where the contract provides for them."
+              }
+            ]
+          },
+          {
+            "title": "Does ENAK cover islands and the rest of Greece?",
+            "runs": [
+              {
+                "text": "Yes. ENAK operates nationwide and provides lifeguard coverage across Greece, on the islands and the mainland, as shown by the selected contracts with island municipalities (e.g. Tinos, Andros, Santorini) in the section "
+              },
+              {
+                "text": "“Selected Projects & Partnerships”",
+                "href": "https://enak.gr/lifeguard-coverage/?lang=en#enak-showcase-projects"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "How is the cost calculated?",
+            "runs": [
+              {
+                "text": "There is no single price. Each quote is prepared for the specific facility or event, based on the type of service, the location, the coverage period and duration, the number of posts or lifeguards, the shift schedule and the equipment required. For a targeted quote, please include these details in your request."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "eclass": {
+    "faq": true,
+    "versions": [
+      {
+        "url": "https://enak.gr/e-class/",
+        "entries": [
+          {
+            "title": "Πώς κάνω εγγραφή στο E-Class;",
+            "runs": [
+              {
+                "text": "Η εγγραφή είναι ελεύθερη. Μετά την εγγραφή, η Γραμματεία της ΕΝΑΚ εγκρίνει την εγγραφή σου και τότε συνεχίζεις στα μαθήματα του προγράμματός σου."
+              }
+            ]
+          },
+          {
+            "title": "Πόσο διαρκεί η πρόσβαση σε κάθε πρόγραμμα;",
+            "runs": [
+              {
+                "text": "Πτυχίο Ακτής: 21 ημέρες. Πτυχίο Πισίνας: 4 ημέρες. Σχολή Ταχύπλοων: 10 ημέρες. Πρώτες Βοήθειες – Ελληνικό: 1 ημέρα. Διεθνές πιστοποιητικό EFR: 1 ημέρα."
+              }
+            ]
+          },
+          {
+            "title": "Πώς προχωράω από μάθημα σε μάθημα;",
+            "runs": [
+              {
+                "text": "Πατάς στον τίτλο του μαθήματος και το ακούς. Στο τέλος κάθε μαθήματος υπάρχει τεστ 10 ερωτήσεων, που επιλέγονται τυχαία από τράπεζα 20–30 ερωτήσεων του μαθήματος. Με τουλάχιστον 8 σωστές απαντήσεις ανοίγει το επόμενο μάθημα. Αν δεν πετύχεις τη βάση, ξαναβλέπεις το μάθημα και δοκιμάζεις ξανά."
+              }
+            ]
+          },
+          {
+            "title": "Αρκεί η θεωρία στο E-Class;",
+            "runs": [
+              {
+                "text": "Όχι. Η θεωρία γίνεται στο E-Class και η πρακτική εκπαίδευση δια ζώσης στη σχολή. Ορισμένα θεωρητικά μαθήματα γίνονται και δια ζώσης στη σχολή. Η ηλεκτρονική θεωρία δεν υποκαθιστά την πρακτική εκπαίδευση ή την εξέταση."
+              }
+            ]
+          },
+          {
+            "title": "Τι παίρνω όταν ολοκληρώσω ένα πρόγραμμα στο E-Class;",
+            "runs": [
+              {
+                "text": "Μια βεβαίωση ολοκλήρωσης της ενότητας. Δεν είναι το Πτυχίο Ακτής ή Πισίνας ούτε το διεθνές πιστοποιητικό EFR· αυτά απαιτούν και την πρακτική εκπαίδευση στη σχολή."
+              }
+            ]
+          },
+          {
+            "title": "Ποια είναι η διαφορά ανάμεσα στις Πρώτες Βοήθειες – Ελληνικό και το EFR;",
+            "runs": [
+              {
+                "text": "Είναι δύο διαφορετικά προγράμματα. Οι Πρώτες Βοήθειες – Ελληνικό είναι το πρόγραμμα βασικών Πρώτων Βοηθειών της ΕΝΑΚ, με υποχρεωτική πρακτική σε ΚΑΡΠΑ. Το Διεθνές πιστοποιητικό EFR καλύπτει πρωτοβάθμια και δευτεροβάθμια φροντίδα, με ΚΑΡΠΑ και AED."
+              }
+            ]
+          },
+          {
+            "title": "Είναι υποχρεωτική η πρακτική σε ΚΑΡΠΑ;",
+            "runs": [
+              {
+                "text": "Ναι. Στις Πρώτες Βοήθειες – Ελληνικό η πρακτική σε ΚΑΡΠΑ είναι υποχρεωτική και γίνεται δια ζώσης στη σχολή."
+              }
+            ]
+          },
+          {
+            "title": "Έχω πρόβλημα με την είσοδο. Τι κάνω;",
+            "runs": [
+              {
+                "text": "Επικοινώνησε με τη Γραμματεία της ΕΝΑΚ στο info@enak.gr ή στο 210 9575 470."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/e-class-en/?lang=en",
+        "entries": [
+          {
+            "title": "How do I register for the E-Class?",
+            "runs": [
+              {
+                "text": "Registration is free of charge. After you register, the ENAK Secretariat approves your registration, and you then continue with the lessons in your program."
+              }
+            ]
+          },
+          {
+            "title": "How long does access last for each program?",
+            "runs": [
+              {
+                "text": "Beach Lifeguard: 21 days. Pool Lifeguard: 4 days. Speedboat Operator School: 10 days. First Aid – Greek program: 1 day. EFR International Certificate: 1 day."
+              }
+            ]
+          },
+          {
+            "title": "How do I move from one lesson to the next?",
+            "runs": [
+              {
+                "text": "Open the lesson title and listen to it. At the end of each lesson there is a test of 10 questions, drawn at random from a bank of 20–30 questions for that lesson. With at least 8 correct answers the next lesson unlocks. If you do not reach the pass mark, watch the lesson again and try once more."
+              }
+            ]
+          },
+          {
+            "title": "Is the E-Class theory enough?",
+            "runs": [
+              {
+                "text": "No. Theory is covered in the E-Class and practical training takes place in person at the training center. Some theory lessons are also taught in person at the training center. Online theory does not replace practical training or the examination."
+              }
+            ]
+          },
+          {
+            "title": "What do I receive when I complete a program in the E-Class?",
+            "runs": [
+              {
+                "text": "A confirmation of completion of the unit. It is not the Beach Lifeguard qualification or the Pool Lifeguard qualification, nor the international EFR certificate; those also require the in-person practical training at the training center."
+              }
+            ]
+          },
+          {
+            "title": "What is the difference between First Aid – Greek program and EFR?",
+            "runs": [
+              {
+                "text": "They are two different programs. First Aid – Greek program is ENAK’s basic first aid program, with required in-person CPR practice. The EFR International Certificate covers primary and secondary care, including CPR and AED."
+              }
+            ]
+          },
+          {
+            "title": "Is in-person CPR practice required?",
+            "runs": [
+              {
+                "text": "Yes. In First Aid – Greek program, in-person CPR practice is required and takes place at the training center."
+              }
+            ]
+          },
+          {
+            "title": "I have a problem signing in. What should I do?",
+            "runs": [
+              {
+                "text": "Contact the ENAK Secretariat at info@enak.gr or 210 9575 470."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "academy": {
+    "faq": false,
+    "versions": [
+      {
+        "url": "https://enak.gr/enak/",
+        "entries": [
+          {
+            "title": "Αποστολή",
+            "runs": [
+              {
+                "text": "Η προστασία της ανθρώπινης ζωής μέσα από την ποιοτική εκπαίδευση, την πρόληψη και την παροχή επαγγελματικών υπηρεσιών διάσωσης."
+              }
+            ]
+          },
+          {
+            "title": "Όραμα",
+            "runs": [
+              {
+                "text": "Η διαρκής αναβάθμιση της ναυαγοσωστικής, της υδάτινης ασφάλειας και της εκπαίδευσης Πρώτων Βοηθειών στην Ελλάδα."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/enak-profile-2/?lang=en",
+        "entries": [
+          {
+            "title": "Mission",
+            "runs": [
+              {
+                "text": "Protecting human life through quality education, prevention, and the provision of professional rescue services."
+              }
+            ]
+          },
+          {
+            "title": "Vision",
+            "runs": [
+              {
+                "text": "The continuous upgrading of lifeguarding, water safety, and First Aid training in Greece."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "history": {
+    "faq": false,
+    "versions": [
+      {
+        "url": "https://enak.gr/enak/",
+        "entries": [
+          {
+            "title": "Η αρχή της ΕΝΑΚ",
+            "runs": [
+              {
+                "text": "Το 1996 ξεκινά η δραστηριότητα της ΕΝΑΚ, με ιδρυτή τον Νίκο Γιοβανίδη. Η άδεια σχολής ναυαγοσωστικής εκπαίδευσης από το Υπουργείο Ναυτιλίας και το Λιμενικό Σώμα είναι του 1997 (Αρ. Πρωτ. Μ.Φ. 111.4/1/97/2699)."
+              }
+            ]
+          },
+          {
+            "title": "Ανάπτυξη εκπαιδευτικών προγραμμάτων και θεσμικών αναγνωρίσεων",
+            "runs": [
+              {
+                "text": "Εκπαίδευση Ναυαγοσώστη Ακτής και Πισίνας και Πρώτες Βοήθειες ως επίσημο εκπαιδευτικό κέντρο EFR – Emergency First Response (EFR Center No. 28559). Αναγνώριση με Αρ. Πρωτ. 2118.6/02/02, ΑΤ. 580441. Επίσημο μέλος της ΕΣΝΕ και του ΣΕΚΑΠΛΑΣ/ΠΕΕΥ. Η ΕΝΑΚ ήταν η πρώτη ναυαγοσωστική σχολή στην Ελλάδα που ίδρυσε ειδικά προγράμματα Junior Lifeguard για παιδιά 9–14 ετών."
+              }
+            ]
+          },
+          {
+            "title": "Διεθνείς συμμετοχές και διακρίσεις",
+            "runs": [
+              {
+                "text": "Πτυχιούχοι της ΕΝΑΚ αποτέλεσαν την Εθνική Ομάδα Αθλητικής Ναυαγοσωστικής που έλαβε μέρος, για πρώτη φορά στην ιστορία της Ελλάδας, στους Παγκόσμιους Αγώνες Ναυαγοσωστικής – Rescue στην Αυστραλία. Η ΕΝΑΚ συμμετέχει σε πανευρωπαϊκά συνέδρια και συνεργάζεται με οργανισμούς και ινστιτούτα του εξωτερικού."
+              }
+            ]
+          },
+          {
+            "title": "Επέκταση σε ναυαγοσωστική κάλυψη και εξοπλισμό",
+            "runs": [
+              {
+                "text": "Ναυαγοσωστική κάλυψη ακτών, κολυμβητικών δεξαμενών και εκδηλώσεων, καθώς και πανελλήνιων, διεθνών και παγκόσμιων πρωταθλημάτων και αγώνων στη χώρα, με ιδιόκτητο στόλο 46 σκαφών (8 μεγάλα και 38 μικρά) και 5 Jet Ski. Εξειδικευμένος ναυαγοσωστικός εξοπλισμός για τους ναυαγοσωστικούς σταθμούς της Ελλάδας και μέσω του "
+              },
+              {
+                "text": "shop.enak.gr",
+                "href": "https://shop.enak.gr/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "Ψηφιακή εκπαίδευση και ψηφιακά βιβλία",
+            "runs": [
+              {
+                "text": "Ηλεκτρονική πλατφόρμα εκπαίδευσης "
+              },
+              {
+                "text": "ENAK E-Class",
+                "href": "https://enak.gr/e-class/"
+              },
+              {
+                "text": " και ψηφιακά εκπαιδευτικά βιβλία "
+              },
+              {
+                "text": "ENAK BOOKS",
+                "href": "https://enak.gr/enak-books/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "30 χρόνια ΕΝΑΚ – Από το 1996",
+            "runs": [
+              {
+                "text": "Το 2026 η ΕΝΑΚ συμπληρώνει 30 χρόνια από το 1996, με πάνω από 11.500 αποφοίτους και 4 πιστοποιήσεις ISO: ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 και ISO 22301:2019."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/enak-profile-2/?lang=en",
+        "entries": [
+          {
+            "title": "The beginning of ENAK",
+            "runs": [
+              {
+                "text": "In 1996 ENAK began its activity, founded by Nikos Giovanidis. The lifeguard training school licence from the Ministry of Maritime Affairs and the Hellenic Coast Guard dates from 1997 (Ref. No. M.F. 111.4/1/97/2699)."
+              }
+            ]
+          },
+          {
+            "title": "Development of training programmes and institutional recognitions",
+            "runs": [
+              {
+                "text": "Beach and Pool Lifeguard training and First Aid as an official EFR – Emergency First Response training centre (EFR Center No. 28559). Recognition under Ref. No. 2118.6/02/02, AT. 580441. Official member of ESNE and of SEKAPLAS/PEEY. ENAK was the first lifeguard school in Greece to establish special Junior Lifeguard programmes for children aged 9–14."
+              }
+            ]
+          },
+          {
+            "title": "International participation and achievements",
+            "runs": [
+              {
+                "text": "ENAK graduates formed the Greek National Lifesaving Team that took part, for the first time in the history of Greece, in the Lifesaving World Championships – Rescue in Australia. ENAK takes part in pan-European conferences and cooperates with organisations and institutes abroad."
+              }
+            ]
+          },
+          {
+            "title": "Expansion into lifeguard coverage and equipment",
+            "runs": [
+              {
+                "text": "Lifeguard coverage of beaches, swimming pools and events, as well as national, international and world championships and competitions held in Greece, with an own fleet of 46 boats (8 large and 38 small) and 5 Jet Skis. Specialised lifesaving equipment for lifeguard stations across Greece and through "
+              },
+              {
+                "text": "shop.enak.gr",
+                "href": "https://shop.enak.gr/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "title": "Digital training and digital books",
+            "runs": [
+              {
+                "text": "The "
+              },
+              {
+                "text": "ENAK E-Class",
+                "href": "https://enak.gr/e-class-en/?lang=en"
+              },
+              {
+                "text": " online training platform and the "
+              },
+              {
+                "text": "ENAK BOOKS",
+                "href": "https://enak.gr/enak-books/?lang=en"
+              },
+              {
+                "text": " digital training books."
+              }
+            ]
+          },
+          {
+            "title": "30 years of ENAK – Since 1996",
+            "runs": [
+              {
+                "text": "In 2026 ENAK marks 30 years since 1996, with more than 11,500 graduates and 4 ISO certifications: ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and ISO 22301:2019."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rescue": {
+    "faq": false,
+    "versions": [
+      {
+        "url": "https://enak.gr/enak-rescue-team/",
+        "entries": [
+          {
+            "title": "Ταυτότητα της ENAK Rescue Team",
+            "runs": [
+              {
+                "text": "Η "
+              },
+              {
+                "text": "ENAK RESCUE TEAM",
+                "strong": true
+              },
+              {
+                "text": " αποτελείται από εθελοντές ναυαγοσώστες, αποφοίτους της σχολής "
+              },
+              {
+                "text": "ΕΝΑΚ – Ελληνική Ναυαγοσωστική Ακαδημία",
+                "strong": true
+              },
+              {
+                "text": " και όσους ασπάζονται τους σκοπούς της."
+              }
+            ]
+          },
+          {
+            "title": "09 Νοεμβρίου 2015 – τέλος Φεβρουαρίου 2016",
+            "runs": [
+              {
+                "text": "Η ENAK RESCUE TEAM N.G.O. – ΕΝΑΚ ΟΜΑΔΑ ΔΙΑΣΩΣΗΣ Μ.Κ.Ο. συμμετείχε εθελοντικά στη διάσωση προσφύγων στη Μυτιλήνη, συνεχώς από τις 09 Νοεμβρίου 2015 έως το τέλος Φεβρουαρίου του 2016, μετά από πρόσκληση του Υπουργείου Ναυτιλίας στην ΕΣΝΕ / Ένωση Σχολών Ναυαγοσωστικής Ελλάδας."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/enak-rescue-team/?lang=en",
+        "entries": [
+          {
+            "title": "Identity of ENAK Rescue Team",
+            "runs": [
+              {
+                "text": "The "
+              },
+              {
+                "text": "ENAK RESCUE TEAM",
+                "strong": true
+              },
+              {
+                "text": " is made up of volunteer lifeguards, graduates of the "
+              },
+              {
+                "text": "ENAK – Hellenic Lifeguard Academy",
+                "strong": true
+              },
+              {
+                "text": " school, and those who share its purposes."
+              }
+            ]
+          },
+          {
+            "title": "9 November 2015 – end of February 2016",
+            "runs": [
+              {
+                "text": "The ENAK RESCUE TEAM N.G.O. took part voluntarily in the rescue of refugees on Lesvos (Mytilene), continuously from 9 November 2015 until the end of February 2016, after an invitation from the Ministry of Maritime Affairs to ESNE / the Union of Lifeguard Schools of Greece."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "career": {
+    "faq": false,
+    "versions": [
+      {
+        "url": "https://enak.gr/ευκαιρίες-καριέρας/",
+        "entries": [
+          {
+            "title": "Ναυαγοσώστες Ακτής & Πισίνας",
+            "runs": [
+              {
+                "text": "Εποχικές και ετήσιες τοποθετήσεις σε ξενοδοχειακές μονάδες, waterparks, δήμους, οργανωμένες παραλίες και κολυμβητήρια σε όλη την Ελλάδα."
+              }
+            ]
+          },
+          {
+            "title": "Εκπαιδευτές Ναυαγοσωστικής & Πρώτων Βοηθειών",
+            "runs": [
+              {
+                "text": "Εκπαιδευτικοί ρόλοι στην Ελληνική Ναυαγοσωστική Ακαδημία για θεωρητική και πρακτική κατάρτιση ναυαγοσωστών, ΚΑΡΠΑ/AED και Πρώτων Βοηθειών."
+              }
+            ]
+          },
+          {
+            "title": "Διοικητικό / Γραμματεία / Υποστήριξη Επιχειρήσεων",
+            "runs": [
+              {
+                "text": "Ρόλοι γραμματειακής υποστήριξης, εξυπηρέτησης σπουδαστών, συντονισμού προγραμμάτων και υποστήριξης των επιχειρησιακών λειτουργιών της ΕΝΑΚ."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://enak.gr/career-opportunities/?lang=en",
+        "entries": [
+          {
+            "title": "Beach & Pool Lifeguards",
+            "runs": [
+              {
+                "text": "Seasonal and year-round placements at hotels, resorts, waterparks, municipalities, organized beaches, and swimming pools across Greece."
+              }
+            ]
+          },
+          {
+            "title": "Lifeguard & First Aid Instructors",
+            "runs": [
+              {
+                "text": "Teaching roles at the Hellenic Lifeguard Academy covering theoretical and practical lifeguard training, CPR/AED, and First Aid programs."
+              }
+            ]
+          },
+          {
+            "title": "Administration, Secretariat & Operations",
+            "runs": [
+              {
+                "text": "Roles in secretariat support, student services, shift coordination, and business operations supporting ENAK Academy activities."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

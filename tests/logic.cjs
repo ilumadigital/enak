@@ -62,7 +62,8 @@ async function test() {
     for (const id of ids) {
       go(lang + id);
       assert($('main h1'), id);
-      assert(!/404|undefined|\[object Object\]/.test($('main').textContent), lang + id);
+      // The privacy policy includes the Google postal address in CA 94043.
+      assert(!/\b404\b|undefined|\[object Object\]/.test($('main').textContent), lang + id);
       for (const a of all('a[href^="#/"]')) links.add(a.hash.replace(/^#\/(en\/)?/, ''));
       assert.equal(new Set(all('[id]').map((x) => x.id)).size, all('[id]').length);
     }
