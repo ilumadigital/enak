@@ -84,6 +84,7 @@ function applyFilter(id) {
 }
 function perform(a) {
   const [action, v, k, n] = a.split(':');
+  if (['policyToggle', 'policySection', 'policyPrint', 'downloadNotice'].includes(action)) return policyAction(action, v);
   const i = +v;
   switch (action) {
     case 'instructors':
@@ -240,7 +241,7 @@ document.addEventListener('click', (e) => {
     content.focus();
     return;
   }
-  if (target.hash?.startsWith('#/') && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+  if (target.target !== '_blank' && target.hash?.startsWith('#/') && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     e.preventDefault();
     closePanel();
     mega();
@@ -268,6 +269,7 @@ document.addEventListener('focusin', (e) => {
 });
 document.addEventListener('input', (e) => {
   const el = e.target;
+  if (el.id === 'policy-query') filterPolicies(el.value);
   if (el.id === 'query') {
     searchTerm = el.value;
     $('#filtered').innerHTML = page === 'search' || page === 'sitemap' ? siteResults() : mediaGrid();

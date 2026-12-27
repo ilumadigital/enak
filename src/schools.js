@@ -91,7 +91,7 @@ function schoolsPage() {
 function comparePage() {
   return (
     pageTitle(L('compare'), L('schools')) +
-    `<section class="wrap pad">${note()}<div class="split">${join(['beach', 'pool'], (id) => {
+    `<section class="wrap pad">${note()}${pageGuide('compare')}<div class="split">${join(['beach', 'pool'], (id) => {
       const s = schools[id];
       return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${introText(id,tr(s.intro))}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
     })}</div></section>`
@@ -158,6 +158,8 @@ function schoolPage(id) {
  ${fold(L('documents'), t('Συμπλήρωσε την αίτηση και έλεγξε με τη γραμματεία ποια έγγραφα χρειάζονται πριν από την πρώτη συνάντηση.', 'Complete the form and check what you need before your first meeting.') + '<br>' + more(docs))}
  ${test ? fold(L('exams'), more(test) + '<br>' + more('renew')) : ''}
  ${fold(t('Πώς επιλέγω τμήμα;', 'How do I choose a class?'), t('Διάλεξε πρόγραμμα και ημερομηνία. Μπορείς να τα αλλάξεις και στη Λίστα πριν από την εικονική αγορά.', 'Choose a programme and starting date. You can edit both in your list before the demo purchase.'))}
+ ${pageGuide(id)}
+ ${policyLinks(['training-terms','student-privacy','payment','refunds'])}
  <div class="team-mini"><h3>${t('Γνώρισε την ομάδα', 'Meet the team')}</h3>${teamGrid(s.people)}${more('team')}</div></div>
  <aside class="booking" id="booking">${booking(id)}</aside></div>
  <div class="fixedbuy">${bottomBuy(id)}</div>

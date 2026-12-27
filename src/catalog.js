@@ -71,13 +71,8 @@ const labels = {
   faq: ['Συχνές ερωτήσεις', 'FAQ'],
   sitemap: ['Χάρτης ιστοτόπου', 'Sitemap'],
   search: ['Αναζήτηση', 'Search'],
-  terms: ['Όροι χρήσης', 'Terms of use'],
-  privacy: ['Απόρρητο', 'Privacy'],
-  cookies: 'Cookies',
-  refunds: ['Επιστροφές', 'Refunds'],
-  payment: ['Τρόποι πληρωμής', 'Payment methods'],
-  delivery: ['Παράδοση', 'Delivery'],
-  legal: ['Πολιτικές', 'Policies'],
+  ...Object.fromEntries(Object.entries(legalDocs).map(([id,doc]) => [id,doc.title])),
+  legal: ['Όροι και πολιτικές', 'Terms and policies'],
   announcements: ['Ανακοινώσεις', 'Notices'],
   downloads: ['Λήψεις', 'Downloads'],
   login: ['Είσοδος μαθητή', 'Student login'],
@@ -105,7 +100,7 @@ const groups = {
   explore: ['gallery', 'videos', 'lessons', 'news', 'events', 'training', 'features', 'tips'],
   eclass: ['books', 'shop', 'login', 'profile', 'downloads'],
   support: ['contact', 'faq', 'announcements', 'search', 'sitemap'],
-  legal: ['terms', 'privacy', 'cookies', 'refunds', 'payment', 'delivery'],
+  legal: ['training-terms', 'student-privacy', 'privacy', 'cookies', 'terms', 'refunds', 'payment', 'shop-terms'],
 };
 const schools = {
   beach: {

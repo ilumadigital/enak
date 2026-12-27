@@ -19,7 +19,7 @@ https://enak.gr/enak-lifeguard-services/,#/coverage,ui
 https://enak.gr/enak-rescue-team/,#/rescue,ui
 https://enak.gr/enak-rescue-team/?lang=en,#/en/rescue,ui
 https://enak.gr/enak/,#/academy,ui
-https://enak.gr/epistrofes/,#/refunds,ui
+https://enak.gr/epistrofes/,#/shop-returns,ui
 https://enak.gr/ereuna-enak/,#/survey,ui
 https://enak.gr/first-aid/,#/aid,ui
 https://enak.gr/first-aid/#workplace-first-aid,#/business,ui
@@ -31,13 +31,13 @@ https://enak.gr/i-omada-mas/,#/team,ui
 https://enak.gr/job-application-beach-lifeguard/?lang=en,#/en/jobsBeach,ui
 https://enak.gr/lead-form/,#/contact,ui
 https://enak.gr/login/,#/login,ui
-https://enak.gr/oroi-xrisis/,#/terms,ui
+https://enak.gr/oroi-xrisis/,#/shop-terms,ui
 https://enak.gr/photo-gallery/,#/gallery,ui
-https://enak.gr/pliromes/,#/payment,ui
-https://enak.gr/politiki-paradosis/,#/delivery,ui
+https://enak.gr/pliromes/,#/shop-payment,ui
+https://enak.gr/politiki-paradosis/,#/shop-delivery,ui
 https://enak.gr/pool-lifeguard/,#/pool,ui
-https://enak.gr/privacy-policy/?lang=en,#/en/privacy,ui
-https://enak.gr/product-delivery-policy/?lang=en,#/en/delivery,ui
+https://enak.gr/privacy-policy/?lang=en,#/en/student-privacy,ui
+https://enak.gr/product-delivery-policy/?lang=en,#/en/shop-delivery,ui
 https://enak.gr/profile/,#/profile,ui
 https://enak.gr/registration/,#/registration,ui
 https://enak.gr/required-documents-for-coast-lifeguard-training/?lang=en,#/en/shoreDocs,ui
@@ -116,3 +116,8 @@ https://sxolitaxiploon.gr/diploma-taxiploo-skafos/,https://sxolitaxiploon.gr/dip
 "https://enak.gr/h-αστυνομική-ρεπόρτερ-νάντια-αλεξίου-σ/",#/post/43,summary_and_original
 "https://enak.gr/οι-άγγελοι-με-τα-κόκκινα/",#/post/44,summary_and_original
 "https://enak.gr/νέος-νόμος-ναυαγοσώστη-πισίνας/",#/post/45,summary_and_original
+https://enak.gr/πολιτική-απορρήτου/,#/student-privacy,ui
+https://enak.gr/e-shop-terms-of-use/?lang=en,#/en/shop-terms,ui
+https://enak.gr/returns-cancellations-policy/?lang=en,#/en/shop-returns,ui
+https://enak.gr/payment-methods/?lang=en,#/en/shop-payment,ui
+https://enak.gr/gdpr/?lang=en,#/en/privacy,ui

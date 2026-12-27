@@ -3384,6 +3384,108 @@ html:has(#intro:not([hidden])) {
     top: 0;
   }
 }
+/* Public policies use the site's type, spacing, and two ENAK colours. */
+.policy-mast {background:#17191e;color:#fff}
+.policy-mast .wrap {display:grid;grid-template-columns:minmax(0,1fr) 24%;align-items:center;gap:6%;padding-block:clamp(3rem,5vw,6rem)}
+.policy-mast .eyebrow {color:#f3f3f3}
+.policy-mast .eyebrow:before {background:#ed4251}
+.policy-mast h1,.policy-heading h1 {font-size:clamp(2.35rem,5.25vw,6.6rem);line-height:1.04;letter-spacing:-.05em;max-width:23ch;margin:.28em 0}
+.policy-mast p,.policy-heading p {font-size:clamp(1.05rem,1.42vw,1.4rem);line-height:1.5;margin:1.05rem 0 0;max-width:56ch}
+.policy-mast p {color:#e0e0e2}
+.policy-mast .buoy {width:100%;height:auto;max-width:350px;justify-self:end}
+.policy-search {display:flex;align-items:center;max-width:38rem;margin:2rem 0 0;background:white;gap:.8rem;color:var(--ink);padding:0 1.15rem;border-radius:.32rem}
+.policy-search:focus-within {outline:3px solid #e84e59;outline-offset:3px}
+.policy-search input {width:100%;min-width:0;color:var(--ink);background:none;border:0;border-radius:0;outline:none;min-height:3.6rem;padding:0;font:inherit;font-size:1rem}
+.policy-search input::placeholder {color:#555}
+.policy-count:not(:empty) {padding-top:2rem;color:var(--grey)}
+.policy-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.7rem,4vw,5rem) 4%;margin-top:clamp(2.5rem,4vw,5rem)}
+.policy-groups section {border-top:2px solid currentColor}
+.policy-band,.policy-top,.policy-item,.policy-external,.policy-help {display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.policy-band {color:var(--red);font-size:.875rem;letter-spacing:.04em;font-weight:600;margin:1.15rem 0}
+.policy-band svg {width:1.75rem;height:1.75rem}
+.policy-groups h2,.policy-layout article h2 {font-size:clamp(1.35rem,2.1vw,2.5rem);line-height:1.17;letter-spacing:-.035em;margin:0 0 1rem}
+.policy-item {padding:.91rem 0;border-bottom:1px solid var(--rule);line-height:1.4;font-size:clamp(1rem,1.13vw,1.23rem)}
+.policy-item svg {color:var(--red);width:1em}
+.policy-help {font-size:clamp(1.09rem,1.54vw,1.5rem);background:var(--light);margin-top:4rem;padding:clamp(1.4rem,3vw,3rem);flex-wrap:wrap}
+.policy-help strong {margin-right:auto}
+.policy-help a {color:var(--deep);margin-right:1rem}
+.policy-note {display:flex;align-items:flex-start;gap:.95rem;background:#fbf4f3;padding:1.2rem 1.4rem;border-left:3px solid var(--red);font-size:.95rem;line-height:1.5;color:#44373a}
+.policy-note svg {margin-top:.05rem;color:var(--deep)}
+.policy-note strong {display:block;margin-bottom:.2rem;color:var(--deep)}
+.policy-index .policy-note {margin-top:2rem}
+.policy-top {padding-block:1.5rem;border-bottom:1px solid var(--rule);font-size:.96rem;flex-wrap:wrap}
+.policy-top :is(a,button) {display:inline-flex;align-items:center;gap:.55rem;min-height:2em}
+.policy-top svg {color:var(--red);width:1.2em}
+.policy-heading {padding-block:clamp(2.5rem,5vw,5rem)}
+.policy-heading p {color:#505052}
+.policy-layout {display:grid;grid-template-columns:minmax(0,26%) minmax(0,52rem);gap:clamp(3rem,8vw,10rem);align-items:start}
+.policy-layout aside {position:sticky;top:calc(var(--bar) + 1.5rem);max-height:calc(100dvh - var(--bar) - 3rem);overflow:auto;padding-right:.3rem}
+.policy-layout aside h2,.policy-form {font-size:.95rem;letter-spacing:0;line-height:1.5}
+.policy-layout aside h2 {border-top:2px solid var(--ink);padding:1rem 0 .45rem;font-weight:600}
+.policy-toggle{display:none}
+.policy-layout nav button,.policy-external {display:flex;align-items:baseline;width:100%;gap:.8rem;padding:.68rem .1rem;border-bottom:1px solid var(--rule);font-size:.95rem;line-height:1.32}
+.policy-layout nav span,.policy-layout article h2 span {flex-shrink:0;white-space:nowrap;font-size:.84rem;color:var(--red);font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.policy-layout aside :focus-visible {outline-offset:-2px}
+.policy-sources {margin-top:1.8rem}
+.policy-external svg {transform:rotate(-45deg);width:1em;height:1em;color:var(--red)}
+.policy-layout article section {padding:2.4rem 0;border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + .5rem)}
+.policy-layout article h2 {display:flex;gap:1rem;align-items:baseline;text-wrap:pretty}
+.policy-layout article p,.original-body {font-size:clamp(1.04rem,1.22vw,1.23rem);margin:.7rem 0 0;line-height:1.76;color:#38383a;max-width:70ch;text-wrap:pretty}
+.policy-layout article p a,.policy-links a {color:var(--deep);text-decoration:underline;text-underline-offset:.2em}
+.policy-layout section .line {margin-top:1.25rem}
+.policy-related {padding:2rem;background:var(--light);margin-top:3rem}
+.policy-related .policy-item:last-child {color:var(--red);border:none;padding-bottom:0}
+.original-body {white-space:pre-wrap;overflow-wrap:anywhere}
+.policy-links {display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.1em;margin-block:.8rem 1.45rem;font-size:.95rem;line-height:1.45}
+.policy-links svg {transform:rotate(-45deg);width:1em;height:1em;margin-left:.1em}
+.policy-form {margin-block:1.65rem;color:#48484b}
+.guide-copy {margin:2rem 0}
+.guide-copy section {border-top:1px solid var(--rule);padding-top:1.15rem;margin-top:1.65rem}
+.guide-copy h3 {font-size:clamp(1.24rem,1.62vw,1.85rem);margin:0 0 .55rem;line-height:1.24}
+.guide-copy p {margin:.3rem 0;color:#464648;line-height:1.64}
+@media (max-width:1050px){
+  .policy-groups {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .policy-layout {grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:5%}
+}
+@media (max-width:760px){
+  .policy-mast .wrap {grid-template-columns:1fr;padding-block:2.5rem}
+  .policy-mast .buoy {display:none}
+  .policy-search {padding-inline:.8rem}
+  .policy-top {font-size:.875rem;padding-block:1rem}
+  .policy-layout {display:block}
+  .policy-layout aside {position:static;max-height:none;overflow:visible;padding-right:0;margin-bottom:2rem}
+  .policy-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:3.3rem;font-weight:600;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+  .policy-toggle svg{color:var(--red)}
+  .policy-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+  .policy-toggle[aria-expanded=false] + #policy-toc{display:none}
+  .policy-layout nav h2{display:none}
+  .policy-layout nav button,.policy-external {min-height:44px}
+  .policy-heading {padding-block:2rem}
+  .policy-heading h1 {font-size:clamp(2rem,8vw,3.8rem)}
+  .policy-related,.policy-note {padding:1.15rem}
+  .policy-layout article section {padding:1.9rem 0}
+  .policy-layout article h2 {gap:.6rem}
+}
+@media(max-width:600px){
+  .policy-groups {grid-template-columns:1fr;gap:2rem}
+  .policy-help {flex-direction:column;align-items:start}
+  .policy-index .policy-note svg,.policy-top svg {display:none}
+  .policy-mast h1 {font-size:clamp(2.12rem,9vw,3.2rem)}
+}
+@media print{
+  body:has(.policy-page):not(:has(dialog[open])) > main#content {display:block!important}
+  .policy-page {width:100%;padding:0}
+  .policy-layout {display:block}
+  .policy-page :is(.policy-top,nav,.policy-related,.line,svg) {display:none}
+  .policy-heading,.policy-layout article section {padding:.75rem 0}
+  .policy-heading h1 {font-size:22pt}
+  .policy-layout article h2 {font-size:15pt;break-after:avoid}
+  .policy-page p,.original-body,.policy-note {font-size:11pt!important}
+  .policy-layout aside {max-height:none;position:static}
+  .policy-sources {margin:0 0 .75rem}
+  .policy-sources a {display:block;font-size:9pt}
+  .policy-sources a:after {content:" · " attr(href)}
+}
 
 .native-copy { min-width:0; overflow-wrap:anywhere; line-height:1.75; }
 .native-copy img { display:block; width:100%; height:auto; margin:1.6em 0; }
@@ -3424,6 +3526,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.
 <div id="paper"></div>
 <script>
 'use strict';
+const policyOriginals = {};
 // Curved foam body and a separately swept, woven strap. WebGL is optional.
 function mount(canvas){
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
@@ -3760,7 +3863,7 @@ const legacy = {
   'enak-lifeguard-services': 'coverage',
   'enak-rescue-team': 'rescue',
   enak: 'academy',
-  epistrofes: 'refunds',
+  epistrofes: 'shop-returns',
   'ereuna-enak': 'survey',
   'first-aid': 'aid',
   'first-aid/#workplace-first-aid': 'business',
@@ -3771,13 +3874,18 @@ const legacy = {
   'i-omada-mas': 'team',
   'job-application-beach-lifeguard': 'jobsBeach',
   'lead-form': 'contact',
-  'oroi-xrisis': 'terms',
+  'oroi-xrisis': 'shop-terms',
+  'e-shop-terms-of-use': 'shop-terms',
+  'returns-cancellations-policy': 'shop-returns',
+  'payment-methods': 'shop-payment',
+  gdpr: 'privacy',
+  'πολιτική-απορρήτου': 'student-privacy',
   'photo-gallery': 'gallery',
-  pliromes: 'payment',
-  'politiki-paradosis': 'delivery',
+  pliromes: 'shop-payment',
+  'politiki-paradosis': 'shop-delivery',
   'pool-lifeguard': 'pool',
-  'privacy-policy': 'privacy',
-  'product-delivery-policy': 'delivery',
+  'privacy-policy': 'student-privacy',
+  'product-delivery-policy': 'shop-delivery',
   'required-documents-for-coast-lifeguard-training': 'shoreDocs',
   'sitemap_index.xml': 'sitemap',
   'student-registration': 'registration',
@@ -3801,6 +3909,1213 @@ const legacy = {
 archive.forEach(([, slug], i) => {
   legacy[slug.replace(/\/$/, '')] = 'post/' + i;
 });
+
+// Editorial guides for the preview. Original documents are maintained separately.
+const legalDocs = {
+  "terms": {
+    "title": [
+      "Όροι χρήσης ιστοτόπου",
+      "Website terms of use"
+    ],
+    "summary": [
+      "Ο φορέας της σχολής, η χρήση του υλικού και οι κανόνες για τις ηλεκτρονικές υπηρεσίες.",
+      "The school operator, use of learning materials and rules for online services."
+    ],
+    "source": [
+      "https://enak.gr/",
+      "https://enak.gr/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Ποιοι είμαστε",
+          "Who we are"
+        ],
+        [
+          "Η Ελληνική Ναυαγοσωστική Ακαδημία (ΕΝΑΚ), με φορέα τον Νικόλαο Κ. Γιοβανίδη, παρουσιάζει εδώ προγράμματα, υπηρεσίες και εκδόσεις. Μπορείς να επικοινωνείς μαζί μας στη Μαντζαγριωτάκη 72, 176 72 Καλλιθέα, στο 210 957 5470 ή στο info@enak.gr.",
+          "The Hellenic Lifeguard Academy (ENAK), operated by Nikolaos K. Giovanidis, presents its courses, services and publications here. Contact us at 72 Mantzagriotaki Street, Kallithea 176 72, Greece, on +30 210 957 5470 or at info@enak.gr."
+        ]
+      ],
+      [
+        [
+          "Χρήση της ιστοσελίδας",
+          "Using the website"
+        ],
+        [
+          "Χρησιμοποίησε τις φόρμες για τον σκοπό που αναγράφουν. Δώσε ακριβή στοιχεία και συμπλήρωσε δεδομένα τρίτου προσώπου μόνο αν έχεις δικαίωμα να το κάνεις. Μην επιχειρείς πρόσβαση σε λογαριασμούς ή αρχεία άλλων.",
+          "Use forms for the purpose described. Provide accurate information and only submit another person’s data if you are entitled to do so. Respect other people’s accounts and files."
+        ]
+      ],
+      [
+        [
+          "Υλικό και εξωτερικές πηγές",
+          "Materials and sources"
+        ],
+        [
+          "Τα κείμενα, οι φωτογραφίες, τα σήματα και τα εκπαιδευτικά έργα ανήκουν στους αντίστοιχους δικαιούχους. Για αναδημοσίευση πέρα από όσα επιτρέπει ο νόμος ή η άδεια χρήσης επικοινώνησε μαζί μας. Για επίσημες διαδικασίες συμβουλεύσου και την αρμόδια αρχή.",
+          "Texts, photographs, trademarks and course materials belong to their respective owners. Contact us for uses outside the licence or the law. Check official procedures with the competent authority."
+        ]
+      ],
+      [
+        [
+          "Πριν προχωρήσεις",
+          "Before proceeding"
+        ],
+        [
+          "Η περιήγηση και η αποστολή ερωτήματος δεν δεσμεύουν θέση. Οι όροι του συγκεκριμένου προγράμματος, της έκδοσης ή του καταστήματος εμφανίζονται πριν αναλάβεις υποχρέωση πληρωμής. Κράτησε την έκδοση που έλαβες με την επιβεβαίωσή σου.",
+          "Browsing or asking a question does not reserve a place. Check the terms for your course, book or order before committing to payment. Keep the terms that accompany your confirmation."
+        ]
+      ]
+    ]
+  },
+  "privacy": {
+    "title": [
+      "Πολιτική απορρήτου",
+      "Privacy policy"
+    ],
+    "summary": [
+      "Ποια στοιχεία χρειάζεται η ΕΝΑΚ, για ποιον σκοπό και πώς ασκείς τα δικαιώματά σου.",
+      "What ENAK needs, why it is used and how to exercise your rights."
+    ],
+    "source": [
+      "https://enak.gr/gdpr-γκππδ/",
+      "https://enak.gr/gdpr/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Επικοινωνία για τα δεδομένα σου",
+          "Who is responsible"
+        ],
+        [
+          "Για τις πράξεις της ΕΝΑΚ που περιγράφονται εδώ, υπεύθυνος επεξεργασίας είναι ο Νικόλαος Κ. Γιοβανίδης, Ελληνική Ναυαγοσωστική Ακαδημία, Μαντζαγριωτάκη 72, Καλλιθέα 176 72. Για ερωτήσεις ή αιτήματα χρησιμοποίησε το info@enak.gr.",
+          "For the activities described here, contact the controller, Nikolaos K. Giovanidis, Hellenic Lifeguard Academy, 72 Mantzagriotaki Street, Kallithea 176 72, Greece, at info@enak.gr."
+        ]
+      ],
+      [
+        [
+          "Όταν στέλνεις ερώτημα",
+          "When you contact us"
+        ],
+        [
+          "Χρησιμοποιούμε το όνομα, το στοιχείο επικοινωνίας που επιλέγεις και το αίτημά σου για να απαντήσουμε. Για προσφορά ή εγγραφή ενεργούμε μετά από δικό σου αίτημα πριν από τη σύναψη σύμβασης. Για γενική αλληλογραφία στηριζόμαστε στο έννομο συμφέρον μας να εξυπηρετούμε όσους επικοινωνούν μαζί μας, εφόσον δεν υπερισχύουν τα δικά τους δικαιώματα.",
+          "We use your name, preferred contact details and question to respond. Course and quotation requests may require steps at your request before entering a contract. General correspondence serves our legitimate interest in responding, subject to your rights."
+        ]
+      ],
+      [
+        [
+          "Αν δεν ολοκληρώσεις εγγραφή",
+          "Enquiries without enrolment"
+        ],
+        [
+          "Στην πολιτική της ΕΝΑΚ για τα αιτήματα ενδιαφέροντος προβλέπεται τήρηση των στοιχείων επικοινωνίας και του αιτήματος για 12 μήνες από την τελευταία επικοινωνία, εφόσον δεν ακολουθήσει εγγραφή. Μπορείς να ζητήσεις νωρίτερα τη διαγραφή τους στο info@enak.gr. Άλλοι χρόνοι ισχύουν για παραστατικά και μαθητικούς φακέλους.",
+          "The published ENAK policy specifies 12 months from last contact for enquiries that do not result in enrolment. You may request earlier deletion at info@enak.gr. Different rules apply to financial records and student files."
+        ]
+      ],
+      [
+        [
+          "Όταν αγοράζεις ή εγγράφεσαι",
+          "When you enrol or buy"
+        ],
+        [
+          "Τα στοιχεία παραγγελίας, επικοινωνίας και παράδοσης εξυπηρετούν την εκτέλεση της σύμβασης. Χρησιμοποιούμε τα φορολογικά στοιχεία που απαιτούνται για τα παραστατικά και την εκπλήρωση νόμιμων υποχρεώσεων. Χωρίς τα αναγκαία στοιχεία μπορεί να μην ολοκληρωθεί το αντίστοιχο αίτημα.",
+          "Registration, contact and delivery details enable us to fulfil the contract. Tax information is needed for receipts and legal obligations. Missing required details may prevent us from completing the request."
+        ]
+      ],
+      [
+        [
+          "Παραγγελίες στο ENAK Shop",
+          "ENAK Shop orders"
+        ],
+        [
+          "Για την εκτέλεση της παραγγελίας σου χρησιμοποιούμε τα είδη που επέλεξες, τη διεύθυνση παράδοσης, στοιχεία επικοινωνίας και την κατάσταση της πληρωμής. Στον μεταφορέα δίνουμε τα αναγκαία στοιχεία για την παράδοση. Ο πάροχος πληρωμών ενημερώνει χωριστά για επεξεργασίες που πραγματοποιεί με δική του ευθύνη. Για επιστροφή χρησιμοποιούμε τα στοιχεία της αγοράς και του αιτήματός σου.",
+          "The order, address, contact details and payment status let us fulfil the purchase. Delivery partners receive the necessary delivery details. The payment provider explains processing under its own responsibility separately. For returns we use the purchase and request details."
+        ]
+      ],
+      [
+        [
+          "Ενημερωτικά μηνύματα",
+          "Mailing list"
+        ],
+        [
+          "Αν επιλέξεις να λαμβάνεις νέα, χρησιμοποιούμε το στοιχείο επικοινωνίας που δήλωσες με τη συγκατάθεσή σου. Μπορείς να διαγραφείς από τον σύνδεσμο του μηνύματος ή να μας γράψεις. Θα εξακολουθείς να λαμβάνεις τις αναγκαίες ειδοποιήσεις για την εγγραφή ή την παραγγελία σου.",
+          "If you opt in to updates, your contact details are used with your consent. Unsubscribe via the link in each message or contact us. Essential course or order messages are separate."
+        ]
+      ],
+      [
+        [
+          "Ποιοι έχουν πρόσβαση και για πόσο",
+          "Access and retention"
+        ],
+        [
+          "Ανάλογα με την υπηρεσία, τα αναγκαία στοιχεία μπορεί να λαμβάνουν εξουσιοδοτημένο προσωπικό, πάροχοι φιλοξενίας, επικοινωνίας, πληρωμών, λογιστικής υποστήριξης και μεταφοράς, καθώς και οι αρμόδιες αρχές όταν το απαιτεί ο νόμος. Τα στοιχεία εξυπηρέτησης ακολουθούν τον κύκλο του αιτήματος. Τα παραστατικά τηρούνται για τον νόμιμο χρόνο. Όταν υπάρχει εκκρεμής αξίωση, κρατάμε μόνο τα σχετικά στοιχεία για όσο χρειάζεται για τη διευθέτησή της.",
+          "Access depends on the service and may include authorised staff, hosting, communications, payment, accounting and delivery providers, or authorities where required. We keep correspondence as needed to resolve requests, accounting records for the statutory period and relevant records for outstanding claims."
+        ]
+      ],
+      [
+        [
+          "Προστασία λογαριασμού και αρχείων",
+          "Protecting accounts and records"
+        ],
+        [
+          "Η δημοσιευμένη πολιτική περιγράφει ελέγχους πρόσβασης, μέτρα για τη διαβίβαση των στοιχείων και καταγραφή ενεργειών. Για να διορθώσεις μια παραγγελία, χρησιμοποίησε τον αριθμό της. Για θέμα σύνδεσης, δώσε το μήνυμα λάθους χωρίς να αποκαλύψεις κωδικό ή στοιχεία ασφαλείας.",
+          "The published policy describes access controls, protected data transmission and activity records. Use the reference for order corrections. For login support, describe the error without sharing passwords or authentication details."
+        ]
+      ],
+      [
+        [
+          "Οι επιλογές σου",
+          "Your rights"
+        ],
+        [
+          "Μπορείς να ζητήσεις πρόσβαση, διόρθωση και, όπου ισχύει, διαγραφή, περιορισμό ή φορητότητα. Μπορείς να εναντιωθείς στην επεξεργασία υπό τις νόμιμες προϋποθέσεις και πάντοτε στην απευθείας εμπορική προώθηση. Η ανάκληση συγκατάθεσης ισχύει για το μέλλον. Γράψε μας στο info@enak.gr με το αίτημά σου. Έχεις επίσης δικαίωμα καταγγελίας στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα, www.dpa.gr.",
+          "You may request access, correction and, where applicable, erasure, restriction or portability. You may object under the applicable conditions, and always to direct marketing. Withdrawal of consent applies to future processing. Write to info@enak.gr or lodge a complaint with the Hellenic Data Protection Authority at www.dpa.gr."
+        ]
+      ],
+      [
+        [
+          "Πώς εξετάζεται ένα αίτημα",
+          "How we handle requests"
+        ],
+        [
+          "Προσδιόρισε το δικαίωμα που ασκείς και την υπηρεσία στην οποία αναφέρεσαι. Κράτησε αντίγραφο με την ημερομηνία αποστολής. Αν χρειάζεται, μπορεί να σου ζητηθούν πρόσθετα στοιχεία για να επιβεβαιωθεί η ταυτότητά σου. Η απάντηση δίνεται κατά κανόνα μέσα σε έναν μήνα από την παραλαβή. Για περίπλοκα ή πολυάριθμα αιτήματα μπορεί να χρειαστούν έως δύο επιπλέον μήνες. Σε αυτή την περίπτωση θα ενημερωθείς εντός του πρώτου μήνα για την παράταση και τον λόγο της.",
+          "Specify the service and right you want to exercise. Keep a dated copy. If needed, additional information may be requested to confirm identity. The normal response period is one month from receipt. Numerous or complex requests can require up to two extra months. In that case you will be informed of the extension and the reasons during the first month."
+        ]
+      ]
+    ]
+  },
+  "cookies": {
+    "title": [
+      "Cookies και απόρρητο",
+      "Cookies and privacy"
+    ],
+    "summary": [
+      "Τι φορτώνει αυτή η σελίδα και τι αλλάζει όταν ανοίγεις βίντεο ή συνδέεσαι σε άλλη υπηρεσία.",
+      "What loads on this site and what changes when you play an external video or sign in."
+    ],
+    "source": [
+      "https://enak.gr/gdpr-γκππδ/",
+      "https://enak.gr/gdpr/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Η δημόσια προεπισκόπηση",
+          "This preview"
+        ],
+        [
+          "Οι επιλογές προγράμματος και τα δοκιμαστικά στοιχεία παραμένουν στη μνήμη της σελίδας μέχρι να την ανανεώσεις. Η δημόσια προεπισκόπηση δεν ορίζει διαφημιστικά cookies. Οι υπηρεσίες του καταστήματος και η ιδιωτική περιοχή μαθητών διαχειρίζονται χωριστά τη σύνδεσή σου.",
+          "The public preview keeps selections and sample form fields in page memory. It does not set advertising cookies. Reloading clears those entries. Private student and shop services have their own sessions and notices."
+        ]
+      ],
+      [
+        [
+          "Βίντεο και εξωτερικοί σύνδεσμοι",
+          "Videos and links"
+        ],
+        [
+          "Το βίντεο της αρχικής φορτώνεται από τον ίδιο ιστότοπο. Ο εξωτερικός παίκτης του YouTube φορτώνεται όταν επιλέγεις σχετικό βίντεο. Τότε η συσκευή σου επικοινωνεί με τον πάροχο, ο οποίος μπορεί να επεξεργαστεί τεχνικά δεδομένα, όπως η διεύθυνση IP σου.",
+          "The homepage film loads from this website. The external player only loads when you select a YouTube video. You then connect to the external provider, which may process technical details such as your network address."
+        ]
+      ],
+      [
+        [
+          "Οι επιλογές σου",
+          "Your choices"
+        ],
+        [
+          "Αν θέλεις να αποφύγεις τη σύνδεση με τον εξωτερικό πάροχο, μπορείς να αφήσεις κλειστά τα ενσωματωμένα βίντεο. Από τις ρυθμίσεις του προγράμματος περιήγησης διαχειρίζεσαι τα αποθηκευμένα δεδομένα των ιστοτόπων. Έλεγξε και τις επιλογές που παρέχει κάθε υπηρεσία όταν τη χρησιμοποιείς.",
+          "Leave embedded videos unopened if you prefer not to connect to the provider. You can manage stored site data in your browser. Review the settings provided by each separate service you visit."
+        ]
+      ]
+    ]
+  },
+  "accessibility": {
+    "title": [
+      "Προσβασιμότητα",
+      "Accessibility"
+    ],
+    "summary": [
+      "Πώς ζητάς βοήθεια για αίτηση, έγγραφο ή αγορά.",
+      "How to ask for help with an application, a document or a purchase."
+    ],
+    "source": [
+      "https://enak.gr/επικοινωνία/"
+    ],
+    "sections": [
+      [
+        [
+          "Βοήθεια για τη χρήση των υπηρεσιών",
+          "Getting help"
+        ],
+        [
+          "Αν συναντήσεις εμπόδιο στην ανάγνωση ενός οδηγού, στην αίτηση ή στο ταμείο, επικοινώνησε στο 210 957 5470 ή στο info@enak.gr. Μπορείς να ζητήσεις βοήθεια για συγκεκριμένο βήμα ή πληροφορία σε άλλη μορφή.",
+          "If you encounter a barrier when reading a guide, enrolling or checking out, contact +30 210 957 5470 or info@enak.gr. You can ask for help with a specific step or information in a different format."
+        ]
+      ],
+      [
+        [
+          "Τι θα μας βοηθήσει",
+          "What to include"
+        ],
+        [
+          "Πες μας ποια σελίδα χρησιμοποιείς, τι ήθελες να κάνεις και σε ποιο σημείο σταμάτησες. Αν θέλεις, ανέφερε τη συσκευή ή το βοήθημα που χρησιμοποιείς. Μην κοινοποιήσεις κωδικούς, στοιχεία κάρτας ή ιατρικές πληροφορίες.",
+          "Tell us the page, the action you were trying to take and where you got stuck. You may mention the device or assistive technology used. Omit passwords, payment details and medical information."
+        ]
+      ]
+    ]
+  },
+  "training-terms": {
+    "title": [
+      "Όροι εγγραφής και φοίτησης",
+      "Enrolment and course terms"
+    ],
+    "summary": [
+      "Από την επιλογή τμήματος μέχρι την πρακτική, τις εξετάσεις και την άδεια.",
+      "From choosing a class through practical training, assessment and licensing."
+    ],
+    "source": [
+      "https://enak.gr/registration/",
+      "https://enak.gr/student-registration/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Επιλογή τμήματος",
+          "Choosing a course"
+        ],
+        [
+          "Πριν στείλεις αίτηση, έλεγξε ποιο πρόγραμμα επέλεξες, τις ημερομηνίες, τον τόπο, τα μαθήματα, τις προϋποθέσεις και τι ακριβώς περιλαμβάνουν τα δίδακτρα. Αν κάτι διαφέρει από όσα συμφώνησες με τη γραμματεία, ζήτησε διόρθωση πριν πληρώσεις.",
+          "Check dates, location, modules, entry requirements and what tuition covers. If the details differ from what you agreed with the school, ask for a correction before paying."
+        ]
+      ],
+      [
+        [
+          "Αίτηση και θέση",
+          "Application and place"
+        ],
+        [
+          "Συμπλήρωσε ακριβή στοιχεία. Η ειδοποίηση ότι παραλάβαμε την αίτηση διαφέρει από την επιβεβαίωση της θέσης. Δες στην επιβεβαίωση του τμήματος πότε ξεκινάς και ποια δικαιολογητικά εκκρεμούν. Αν χρειάζεται κηδεμόνας, επικοινώνησε πρώτα με τη γραμματεία.",
+          "Give accurate details. Acknowledgement of an application is separate from confirmation of a place. Check your confirmation for start dates and outstanding documents. Contact the office first if a guardian is needed."
+        ]
+      ],
+      [
+        [
+          "Δήλωση συμμετοχής",
+          "Participation statement"
+        ],
+        [
+          "Για τα πρακτικά προγράμματα στο νερό διάβασε προσεκτικά τη δήλωση της αίτησης. Έλεγξε το όριο ηλικίας, τις απαιτήσεις για κολύμβηση χωρίς βοήθημα και υποβρύχια κίνηση, καθώς και τις προϋποθέσεις υγείας του προγράμματος. Για απορίες επικοινώνησε με τη γραμματεία πριν δηλώσεις συμμετοχή.",
+          "For water-based courses, read the declaration on the application. Check the age requirement, unaided and underwater swimming requirements and course health requirements. Contact the office about any doubts before signing."
+        ]
+      ],
+      [
+        [
+          "Πρακτικά μαθήματα",
+          "Practical sessions"
+        ],
+        [
+          "Ακολούθησε τις οδηγίες των εκπαιδευτών και τον κανονισμό του χώρου. Πριν από την πρακτική πρέπει να έχεις ολοκληρώσει τον απαιτούμενο έλεγχο καταλληλότητας για το συγκεκριμένο πρόγραμμα. Ενημέρωσε αμέσως τον εκπαιδευτή αν δυσκολεύεσαι να συνεχίσεις με ασφάλεια.",
+          "Follow the instructor and venue rules. Complete the suitability checks required for your course before practical training. Tell the instructor immediately if you are unable to continue safely."
+        ]
+      ],
+      [
+        [
+          "Ολοκλήρωση και εξετάσεις",
+          "Completion and assessment"
+        ],
+        [
+          "Οι απαιτούμενες παρουσίες, οι δοκιμασίες και η διαδικασία επανεξέτασης καθορίζονται στον κανονισμό του τμήματος. Η ολοκλήρωση μαθημάτων, η επιτυχία σε εξετάσεις και η έκδοση επαγγελματικής άδειας είναι διαφορετικά στάδια. Όπου αρμόδια είναι δημόσια αρχή, εκείνη αποφασίζει για την άδεια.",
+          "Check the class rules for attendance, assessment and resits. Completing training, passing an assessment and receiving a professional licence are separate stages. Where applicable, licensing decisions belong to the relevant public authority."
+        ]
+      ]
+    ]
+  },
+  "student-privacy": {
+    "title": [
+      "Απόρρητο μαθητών",
+      "Student privacy"
+    ],
+    "summary": [
+      "Τι περιλαμβάνει ο μαθητικός φάκελος και ποιος έχει πρόσβαση στα δικαιολογητικά.",
+      "What your student file contains and who may see supporting documents."
+    ],
+    "source": [
+      "https://enak.gr/πολιτική-απορρήτου/",
+      "https://enak.gr/privacy-policy/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Ποια στοιχεία χρειαζόμαστε",
+          "What is needed"
+        ],
+        [
+          "Η ΕΝΑΚ χρησιμοποιεί στοιχεία ταυτοποίησης, επικοινωνίας και επιλογής τμήματος για να εξετάσει το αίτημά σου και να οργανώσει τη φοίτηση. Ανάλογα με το πρόγραμμα, μπορεί να χρειαστούν φωτογραφία φακέλου, τίτλοι, παρουσίες και αποτελέσματα αξιολόγησης. Για τιμολόγιο ζητάμε επιπλέον τα αντίστοιχα φορολογικά στοιχεία.",
+          "ENAK uses identity, contact and course details to assess your application and organise training. Depending on the programme we may need an ID photo, qualifications, attendance and results. Business billing requires the relevant tax details."
+        ]
+      ],
+      [
+        [
+          "Πώς χρησιμοποιούνται τα δικαιολογητικά",
+          "Supporting documents"
+        ],
+        [
+          "Κάθε πρόγραμμα έχει τη δική του λίστα δικαιολογητικών. Όταν απαιτείται βεβαίωση καταλληλότητας, στείλε αποκλειστικά το ζητούμενο έγγραφο μέσω του διαύλου που σου υποδεικνύει η γραμματεία. Μην καταχωρίζεις ιατρικό ιστορικό στο πεδίο σχολίων.",
+          "Each course has its own checklist. If a fitness certificate is required, submit only the requested document through the channel specified by the office. Leave medical history out of the comments field."
+        ]
+      ],
+      [
+        [
+          "Πρόσβαση στον φάκελο",
+          "Access to files"
+        ],
+        [
+          "Οι αρμόδιοι για την εγγραφή, τη διδασκαλία και την αξιολόγηση χρησιμοποιούν τα στοιχεία που χρειάζονται για τον ρόλο τους. Όπου το πρόγραμμα το απαιτεί, συγκεκριμένα δικαιολογητικά διαβιβάζονται στον αρμόδιο φορέα εξετάσεων ή πιστοποίησης. Η φωτογραφία του φακέλου δεν αποτελεί άδεια για διαφήμιση.",
+          "Staff involved in enrolment, teaching and assessment see the information relevant to their role. Where required, specified documents go to the examination or certification body. An ID photo does not grant permission for advertising."
+        ]
+      ],
+      [
+        [
+          "Πιστοποιήσεις και συνεργάτες",
+          "Certificates and training partners"
+        ],
+        [
+          "Η εκπαίδευση μπορεί να περιλαμβάνει συνεργασία με εκπαιδευτές, φορείς πιστοποίησης ή ασφαλιστικό φορέα. Για να μάθεις ποιος έχει την ευθύνη σε κάθε στάδιο του δικού σου προγράμματος ή να ζητήσεις πληροφορίες για κοινή ευθύνη επεξεργασίας, επικοινώνησε με την ΕΝΑΚ αναφέροντας το τμήμα και την περίοδο φοίτησης.",
+          "Some programmes involve instructors, certifying organisations or an insurer. For details of responsibilities at each stage or a joint controller arrangement, tell the office the course and study period."
+        ]
+      ],
+      [
+        [
+          "Αν διακοπεί η εκπαίδευση",
+          "If studies are interrupted"
+        ],
+        [
+          "Η δημοσιευμένη ενημέρωση της σχολής προβλέπει απενεργοποίηση του λογαριασμού όταν περάσουν 12 μήνες από την εγγραφή χωρίς ολοκλήρωση εκπαίδευσης και πιστοποίηση. Για το τι παραμένει στον φάκελο ή για συνέχιση των μαθημάτων, επικοινώνησε με τη γραμματεία.",
+          "The published school notice provides for account deactivation if training and certification have not been completed within 12 months of enrolment. Ask the office what records are retained and how you can continue."
+        ]
+      ],
+      [
+        [
+          "Μετά τη φοίτηση",
+          "After your course"
+        ],
+        [
+          "Η πρόσβαση στον λογαριασμό, η τήρηση των παραστατικών και το αρχείο πιστοποιήσεων ακολουθούν διαφορετικούς κανόνες. Για πρόσβαση ή διόρθωση γράψε στο info@enak.gr. Στη γενική πολιτική απορρήτου θα βρεις τα στοιχεία του υπευθύνου, τα δικαιώματά σου και τον τρόπο υποβολής καταγγελίας.",
+          "Account access, financial records and certification files follow separate retention rules. Contact info@enak.gr to request access or correction. See the privacy policy for controller details, your rights and complaints."
+        ]
+      ]
+    ]
+  },
+  "media-consent": {
+    "title": [
+      "Φωτογραφίες και βίντεο",
+      "Photography and video"
+    ],
+    "summary": [
+      "Η φωτογραφία φακέλου και η προαιρετική συμμετοχή σε υλικό προβολής εξυπηρετούν διαφορετικούς σκοπούς.",
+      "Your student ID photograph and optional appearances in promotional material serve different purposes."
+    ],
+    "source": [
+      "https://enak.gr/registration/",
+      "https://enak.gr/student-registration/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Εσύ επιλέγεις",
+          "Your choice"
+        ],
+        [
+          "Σε ορισμένες δραστηριότητες η ΕΝΑΚ μπορεί να ζητήσει να φωτογραφηθείς ή να εμφανιστείς σε βίντεο για την παρουσίαση του προγράμματος. Μπορείς να αρνηθείς χωρίς συνέπεια για την εγγραφή, τη φοίτηση ή την αξιολόγησή σου.",
+          "ENAK may ask to photograph or film you during a specific activity to present the course. Declining has no effect on enrolment, training or assessment."
+        ]
+      ],
+      [
+        [
+          "Πού θα εμφανίζεται το υλικό",
+          "Where material appears"
+        ],
+        [
+          "Η επιλογή σου αφορά τη συγκεκριμένη λήψη, τη χρήση, το διάστημα και τα κανάλια που εμφανίζονται δίπλα της. Όταν ένα βίντεο ή μια φωτογραφία δημοσιεύεται δημόσια, τρίτοι μπορεί να αντιγράψουν ή να κοινοποιήσουν το υλικό.",
+          "Your choice applies to the recording, purpose, duration and channels described alongside it. Publicly available material may be copied or shared by others."
+        ]
+      ],
+      [
+        [
+          "Αλλαγή επιλογής",
+          "Changing your choice"
+        ],
+        [
+          "Μπορείς να ανακαλέσεις τη συγκατάθεσή σου στο info@enak.gr αναφέροντας τη δραστηριότητα ή τον σύνδεσμο του υλικού. Η ανάκληση ισχύει για το μέλλον. Θα σταματήσουμε τη χρήση που βασίζεται σε αυτή και θα χειριστούμε την απόσυρση από τα μέσα που ελέγχουμε.",
+          "Contact info@enak.gr with the activity or link to withdraw your consent for future use. We will discontinue use based on that consent and address removal from channels we control."
+        ]
+      ]
+    ]
+  },
+  "account-terms": {
+    "title": [
+      "MyENAK και eClass",
+      "MyENAK and eClass"
+    ],
+    "summary": [
+      "Προσωπική πρόσβαση, εκπαιδευτικό υλικό και δοκιμαστικά τεστ.",
+      "Personal access, learning materials and practice tests."
+    ],
+    "source": [
+      "https://enak.gr/e-class/",
+      "https://enak.gr/e-class-en/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Ο λογαριασμός σου",
+          "Your account"
+        ],
+        [
+          "Η πρόσβαση στο εκπαιδευτικό περιβάλλον είναι προσωπική. Χρησιμοποίησε το μέσο σύνδεσης που σου έχει δοθεί, αποσυνδέσου από κοινόχρηστες συσκευές και ενημέρωσε τη γραμματεία αν υποψιάζεσαι πρόσβαση τρίτου.",
+          "Use only your own login, sign out on shared devices and notify the office if you suspect someone else has gained access."
+        ]
+      ],
+      [
+        [
+          "Πρόσβαση σε μαθήματα",
+          "Course materials"
+        ],
+        [
+          "Η περίοδος πρόσβασης και το διαθέσιμο εκπαιδευτικό υλικό εξαρτώνται από το πρόγραμμα που παρακολουθείς. Χρησιμοποίησε τα αρχεία για την προσωπική σου μελέτη σύμφωνα με την άδειά τους. Απόφυγε κοινοποίηση συνδέσμων, απαντήσεων, λήψεων οθόνης ή δεδομένων συμφοιτητών.",
+          "The programme determines access duration and materials. Use the files for personal study under their licence. Keep access links, answers, screenshots and other students’ data private."
+        ]
+      ],
+      [
+        [
+          "Τεστ και υποστήριξη",
+          "Practice and support"
+        ],
+        [
+          "Τα τεστ εξάσκησης σε βοηθούν να προετοιμαστείς. Για επίσημα αποτελέσματα ακολούθησε τη διαδικασία του προγράμματος. Αν δεν βλέπεις μάθημα ή έχεις πρόβλημα σύνδεσης, ανέφερε στη γραμματεία το τμήμα και το μήνυμα που εμφανίστηκε, χωρίς να στείλεις τον κωδικό σου.",
+          "Practice tests help you prepare. Use the programme’s official procedure for results. If a course is missing or a login fails, tell the office the class and error message without sharing your password."
+        ]
+      ]
+    ]
+  },
+  "payment": {
+    "title": [
+      "Δίδακτρα και πληρωμές",
+      "Tuition and payments"
+    ],
+    "summary": [
+      "Ποιο ποσό αφορά το πρόγραμμα, ποιες χρεώσεις είναι χωριστές και πώς ζητάς παραστατικό.",
+      "What the programme covers, separate charges and how to request an invoice."
+    ],
+    "source": [
+      "https://enak.gr/registration/",
+      "https://enak.gr/student-registration/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Πριν πληρώσεις",
+          "Before paying"
+        ],
+        [
+          "Έλεγξε το πρόγραμμα, το συνολικό ποσό, πόσα πληρώνεις τώρα και αν απομένει υπόλοιπο. Στην ανάλυση κόστους αναφέρονται οι παροχές της σχολής και όσα καταβάλλονται χωριστά σε τρίτους, εφόσον απαιτούνται.",
+          "Check the course, total, amount due now and any balance. Review what tuition includes and any amounts payable separately to third parties."
+        ]
+      ],
+      [
+        [
+          "Πληρωμή και επιβεβαίωση",
+          "Payment confirmation"
+        ],
+        [
+          "Χρησιμοποίησε έναν από τους διαθέσιμους τρόπους πληρωμής της συγκεκριμένης εγγραφής. Αν επιλέξεις κατάθεση, ακολούθησε τις οδηγίες αντιστοίχισης που έλαβες. Φύλαξε το αποδεικτικό σου. Αν η πληρωμή φαίνεται στην τράπεζα αλλά δεν έλαβες επιβεβαίωση, επικοινώνησε μαζί μας πριν επαναλάβεις τη συναλλαγή.",
+          "Use a method offered for the specific enrolment. For transfers, follow the reference instructions and keep proof. If you see a debit without confirmation, contact us before paying again."
+        ]
+      ],
+      [
+        [
+          "Παραστατικό",
+          "Invoices"
+        ],
+        [
+          "Για τιμολόγιο συμπλήρωσε εγκαίρως τα σωστά στοιχεία της επιχείρησης. Για διόρθωση δώσε στη γραμματεία τον κωδικό αναφοράς. Μη στέλνεις με email φωτογραφία κάρτας, κωδικό ασφαλείας ή κωδικούς μιας χρήσης.",
+          "Provide accurate billing information in time for the invoice. Quote the reference for corrections. Never email a card image, security code or one-time password."
+        ]
+      ]
+    ]
+  },
+  "refunds": {
+    "title": [
+      "Αλλαγές και ακυρώσεις μαθημάτων",
+      "Course changes and cancellations"
+    ],
+    "summary": [
+      "Αλλαγή τμήματος, ακύρωση από τη σχολή και υπαναχώρηση από υπηρεσίες.",
+      "Changing class, cancellations by the school and withdrawal from services."
+    ],
+    "source": [
+      "https://enak.gr/registration/",
+      "https://enak.gr/student-registration/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Αλλαγή ημερομηνίας ή ακύρωση",
+          "Requesting a change"
+        ],
+        [
+          "Στείλε στο info@enak.gr το ονοματεπώνυμό σου, τον κωδικό εγγραφής, το τμήμα και την αλλαγή που ζητάς. Η γραμματεία θα σου γνωστοποιήσει τις διαθέσιμες θέσεις, τον τρόπο μεταφοράς της πληρωμής και τυχόν διαφορά σύμφωνα με τους όρους που έλαβες.",
+          "Email info@enak.gr with your name, reference, class and requested change. The office will explain availability, transfer of any payment and any difference under the terms you received."
+        ]
+      ],
+      [
+        [
+          "Αλλαγή από τη σχολή",
+          "Changes by the school"
+        ],
+        [
+          "Αν η σχολή μεταφέρει ή ακυρώσει μάθημα, θα ενημερωθείς στα στοιχεία που έχεις δηλώσει για τη νέα ημερομηνία και τις διαθέσιμες λύσεις, συμπεριλαμβανομένης της επιστροφής χρημάτων όπου δικαιούσαι. Τα δικαιώματα που σου παρέχει ο νόμος διατηρούνται.",
+          "If lessons move or are cancelled, the school will contact you about the new date and options, including refunds where due. Statutory rights remain unaffected."
+        ]
+      ],
+      [
+        [
+          "Συμβάσεις υπηρεσιών από απόσταση",
+          "Distance contracts"
+        ],
+        [
+          "Αν ενεργείς ως καταναλωτής και η σύμβασή σου καλύπτεται από το δικαίωμα υπαναχώρησης, έχεις κανονικά 14 ημερολογιακές ημέρες από τη σύναψή της για να μας γνωστοποιήσεις την απόφασή σου, χωρίς αιτιολογία. Μπορείς να χρησιμοποιήσεις τη δήλωση υπαναχώρησης ή άλλη σαφή δήλωση.",
+          "If you are a consumer with a right to withdraw, the usual period for services is 14 calendar days from contract conclusion. Send an unambiguous statement without needing to give reasons. The model form is optional."
+        ]
+      ],
+      [
+        [
+          "Αν το τμήμα ξεκινά νωρίτερα",
+          "Starting early"
+        ],
+        [
+          "Όταν ζητήσεις ρητά να αρχίσει η υπηρεσία μέσα στην περίοδο υπαναχώρησης και στη συνέχεια υπαναχωρήσεις, μπορεί να οφείλεις το αναλογικό ποσό για την υπηρεσία που ήδη έλαβες, εφόσον έχουν τηρηθεί οι νόμιμες προϋποθέσεις. Για πληρωμένη υπηρεσία, μετά την πλήρη εκτέλεση χάνεις το δικαίωμα εφόσον έχεις προηγουμένως συναινέσει ρητά στην έναρξη και αναγνωρίσει αυτή τη συνέπεια.",
+          "After an express request to start early, a proportionate amount may be due for work already performed if you withdraw and the legal conditions are met. For a paid service, the right may be lost on full performance with prior express consent and acknowledgement."
+        ]
+      ]
+    ]
+  },
+  "recruitment-privacy": {
+    "title": [
+      "Απόρρητο υποψηφίων",
+      "Applicant privacy"
+    ],
+    "summary": [
+      "Πώς εξετάζεται μια αίτηση εργασίας και ποια στοιχεία ζητούνται μετά την επιλογή.",
+      "How job applications are assessed and what follows selection."
+    ],
+    "source": [
+      "https://enak.gr/αίτηση-πρόσληψης/",
+      "https://enak.gr/career-opportunities/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Η αίτησή σου",
+          "Your application"
+        ],
+        [
+          "Χρησιμοποιούμε τα στοιχεία επικοινωνίας, τα προσόντα, την εμπειρία και τη διαθεσιμότητά σου για να εξετάσουμε την υποψηφιότητά σου για τη θέση που επέλεξες και να επικοινωνήσουμε μαζί σου στο πλαίσιο των ενεργειών πριν από πιθανή πρόσληψη. Μην επισυνάπτεις σε αυτό το στάδιο φορολογικά, τραπεζικά ή ιατρικά στοιχεία.",
+          "We use your contact details, qualifications, experience and availability to consider your application and contact you before possible employment. Do not send tax, banking or medical documents at this stage."
+        ]
+      ],
+      [
+        [
+          "Ποιος βλέπει την αίτηση",
+          "Who sees your details"
+        ],
+        [
+          "Η ομάδα που αξιολογεί τη συγκεκριμένη θέση έχει πρόσβαση στα στοιχεία που χρειάζεται. Αν πρόκειται να διαβιβαστεί η αίτηση σε συνεργαζόμενο εργοδότη, θα ενημερωθείς για τον αποδέκτη, τον σκοπό και τη διαδικασία πριν από τη διαβίβαση.",
+          "Reviewers for the role see the information they need. Before any referral to a partner employer you will receive details about the recipient, purpose and process."
+        ]
+      ],
+      [
+        [
+          "Επόμενα βήματα",
+          "Next steps"
+        ],
+        [
+          "Αν επιλεγείς, θα σου δοθούν χωριστές οδηγίες για τα δικαιολογητικά πρόσληψης. Η διατήρηση του βιογραφικού για μελλοντικές θέσεις με δική σου επιλογή είναι προαιρετική. Για αλλαγή στοιχείων, ανάκληση ή άσκηση των δικαιωμάτων σου απευθύνσου στο info@enak.gr. Περισσότερες πληροφορίες θα βρεις στην πολιτική απορρήτου της ΕΝΑΚ.",
+          "Selected candidates receive separate onboarding instructions. Keeping a CV for future roles by consent is optional. Contact info@enak.gr for updates, withdrawal of consent or rights requests. See the privacy policy for further details."
+        ]
+      ]
+    ]
+  },
+  "quote-terms": {
+    "title": [
+      "Προσφορές και στελέχωση",
+      "Quotations and staffing"
+    ],
+    "summary": [
+      "Τι χρειαζόμαστε για κάλυψη, ομαδική εκπαίδευση ή εταιρικές άδειες χρήσης.",
+      "What we need to discuss patrols, group training or organisational licences."
+    ],
+    "source": [
+      "https://enak.gr/hotels-personel-form/"
+    ],
+    "sections": [
+      [
+        [
+          "Για να ετοιμάσουμε προσφορά",
+          "Requesting a quotation"
+        ],
+        [
+          "Πες μας ποιος φορέας ενδιαφέρεται, το είδος της υπηρεσίας, τον τόπο, την περίοδο και τις ανάγκες κάλυψης ή εκπαίδευσης. Χρησιμοποίησε στοιχεία επαγγελματικής επικοινωνίας και απόφυγε την αποστολή ονομάτων πελατών, λουομένων ή εργαζομένων.",
+          "Tell us the organisation, service, location, period and coverage or training needs. Use business contact details and avoid sending the names of clients, swimmers or employees."
+        ]
+      ],
+      [
+        [
+          "Πότε υπάρχει συμφωνία",
+          "Reaching an agreement"
+        ],
+        [
+          "Η αποστολή του αιτήματος ξεκινά την επικοινωνία για την προσφορά. Η κάλυψη, το προσωπικό, το πρόγραμμα, το τίμημα, οι άδειες χρήσης και οι υποχρεώσεις κάθε πλευράς ορίζονται στην έγγραφη συμφωνία που θα ακολουθήσει.",
+          "The request starts a discussion. Coverage, staffing, scheduling, price, licences and each party’s responsibilities are specified in a subsequent written agreement."
+        ]
+      ]
+    ]
+  },
+  "books-terms": {
+    "title": [
+      "Όροι αγοράς ENAK Books",
+      "ENAK Books purchase terms"
+    ],
+    "summary": [
+      "Προσωπική άδεια PDF, δώρο, εταιρική χρήση και άμεση ψηφιακή παράδοση.",
+      "Personal PDF licences, gifts, organisational use and early digital supply."
+    ],
+    "source": [
+      "https://enak.gr/enak-books/",
+      "https://enak.gr/enak-books/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Τι αγοράζεις",
+          "The product"
+        ],
+        [
+          "Το ENAK Book είναι ψηφιακό αρχείο PDF. Στην καρτέλα του θα βρεις τον τίτλο, τη γλώσσα, την έκδοση, το περιεχόμενο και την τελική τιμή. Χρειάζεσαι συσκευή με εφαρμογή ανάγνωσης PDF και ενεργό email παραλαβής. Για την ψηφιακή αποστολή δεν υπάρχουν μεταφορικά.",
+          "Check the title, language, edition, contents and final price. You will need a device with a PDF reader and an active email account. There is no physical shipping charge."
+        ]
+      ],
+      [
+        [
+          "Γλώσσες, συλλογή και αναγνωριστικό",
+          "Languages, collections and references"
+        ],
+        [
+          "Πριν επιλέξεις δύο γλώσσες, δες αν ο τίτλος προσφέρεται ως ενιαία δίγλωσση έκδοση. Ο κωδικός με κατάληξη -BI δηλώνει τη συγκεκριμένη έκδοση. Η συλλογή SET01 περιλαμβάνει τρεις τίτλους με δική της τιμή. Χρησιμοποίησε τον κωδικό που αναγράφει η καρτέλα της επιλογής σου.",
+          "Check whether both languages are available as one bilingual edition. The -BI suffix identifies that edition. SET01 is a separately priced collection of three titles. Use the reference on the relevant product card."
+        ]
+      ],
+      [
+        [
+          "Προσωπική χρήση",
+          "Personal use"
+        ],
+        [
+          "Η ατομική άδεια αφορά τον συγκεκριμένο αναγνώστη. Στις σελίδες του PDF εμφανίζεται υδατογράφημα με το email του αγοραστή και τον αριθμό της παραγγελίας. Η ανάρτηση του αρχείου στο διαδίκτυο, η μεταπώληση και η διανομή σε ομάδα απαιτούν κατάλληλη άδεια, με την επιφύλαξη των χρήσεων που επιτρέπει ο νόμος.",
+          "Individual licences cover the named reader. The pages carry a watermark with the buyer’s email address and order reference. Online posting, resale and group distribution require suitable permission, subject to uses allowed by law."
+        ]
+      ],
+      [
+        [
+          "Δώρο ή εταιρική χρήση",
+          "Gifts and teams"
+        ],
+        [
+          "Για δώρο έλεγξε προσεκτικά το email του παραλήπτη. Θα χρησιμοποιηθεί για την εξυπηρέτηση της παράδοσης, χωρίς αυτόματη εγγραφή σε προωθητικά μηνύματα. Για χρήση από ομάδα ή επιχείρηση ζήτησε γραπτή προσφορά με τον αριθμό χρηστών και τους τίτλους.",
+          "Check the recipient’s address carefully. Gift delivery does not sign the recipient up to marketing. For a group, request written terms specifying titles and the number of users."
+        ]
+      ],
+      [
+        [
+          "Στοιχεία παραγγελίας δώρου",
+          "Details for a gift order"
+        ],
+        [
+          "Για δώρο με τραπεζική κατάθεση ακολούθησε τις οδηγίες της έκδοσης. Δήλωσε στην αιτιολογία ποιος αγοράζει, τον κωδικό και την ένδειξη «ΔΩΡΟ». Στείλε στη γραμματεία το αποδεικτικό, το όνομα του παραλήπτη, το email του και, αν θέλεις, μια ευχή. Το υδατογράφημα του αρχείου φέρει στοιχεία του αγοραστή.",
+          "For a gift by bank transfer follow the publisher’s instructions. Identify the buyer, title reference and the word “ΔΩΡΟ” in the transfer reference. Supply proof, the recipient’s name and email and, optionally, a greeting. The buyer’s details appear on the watermark."
+        ]
+      ],
+      [
+        [
+          "Άμεση ψηφιακή παροχή",
+          "Immediate supply"
+        ],
+        [
+          "Σε εξ αποστάσεως αγορά επί πληρωμή από καταναλωτή, η προθεσμία υπαναχώρησης είναι κανονικά 14 ημέρες από τη σύναψη της σύμβασης. Αν ζητήσεις ρητά να ξεκινήσει νωρίτερα η ψηφιακή παροχή και αναγνωρίσεις την απώλεια του δικαιώματος, το δικαίωμα χάνεται με την έναρξη της παροχής, εφόσον έχεις λάβει και την απαιτούμενη επιβεβαίωση σε σταθερό μέσο.",
+          "For paid digital content sold remotely to consumers, the usual withdrawal period is 14 days from contract conclusion. If you expressly consent to earlier supply and acknowledge the loss of the right, it is lost when supply begins, provided you have also received the required durable confirmation."
+        ]
+      ],
+      [
+        [
+          "Αν υπάρχει πρόβλημα",
+          "Problems with the file"
+        ],
+        [
+          "Για λάθος τίτλο, κατεστραμμένο αρχείο ή αδυναμία λήψης, γράψε στο info@enak.gr τον αριθμό παραγγελίας και περιέγραψε το πρόβλημα. Τα δικαιώματά σου για μη παράδοση ή μη ανταπόκριση του περιεχομένου στη σύμβαση διατηρούνται.",
+          "For a wrong title, damaged file or failed download, send your reference and a description to info@enak.gr. Your rights in case of non-delivery or non-conformity remain unaffected."
+        ]
+      ]
+    ]
+  },
+  "delivery": {
+    "title": [
+      "Ψηφιακή παράδοση",
+      "Digital delivery"
+    ],
+    "summary": [
+      "Πού θα βρεις τον οδηγό σου ή την πρόσβαση στο μάθημα.",
+      "Where to find a digital guide or access your class."
+    ],
+    "source": [
+      "https://enak.gr/enak-books/",
+      "https://enak.gr/enak-books/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Παραλαβή ψηφιακού οδηγού",
+          "Digital guides"
+        ],
+        [
+          "Δήλωσε το email όπου θέλεις να λάβεις το PDF. Η παράδοση ακολουθεί την επιβεβαίωση της πληρωμής και την επιλογή έναρξης που έκανες. Δες τον προβλεπόμενο χρόνο στην περίληψη της παραγγελίας.",
+          "Provide the address where you want the PDF delivered. Delivery follows payment confirmation and the start option you selected. Check the expected delivery time on your order."
+        ]
+      ],
+      [
+        [
+          "Για αγορά με κατάθεση",
+          "Bank transfer purchases"
+        ],
+        [
+          "Οι οδηγίες των ENAK Books αναφέρουν συνήθη χρόνο αποστολής 24 ωρών από την επιβεβαίωση της κατάθεσης. Για την εορταστική περίοδο από 16 Δεκεμβρίου 2026 έως 10 Ιανουαρίου 2027 αναφέρουν έως 48 ώρες. Έλεγξε την επιλεγμένη ημερομηνία παροχής και τις οδηγίες για την αποστολή αποδεικτικού, κωδικού έκδοσης, στοιχείων παραστατικού και email παραλαβής.",
+          "ENAK Books lists a usual delivery time of 24 hours after deposit confirmation. The seasonal notice for 16 December 2026 to 10 January 2027 allows up to 48 hours. Check the agreed start of supply and instructions for proof of payment, title reference, billing information and delivery address."
+        ]
+      ],
+      [
+        [
+          "Δεν βρίσκεις το email",
+          "Missing email"
+        ],
+        [
+          "Έλεγξε την ανεπιθύμητη αλληλογραφία και τη διεύθυνση που δήλωσες. Αν πέρασε ο χρόνος παράδοσης, στείλε στο info@enak.gr τον τίτλο και τον κωδικό παραγγελίας για να ελέγξουμε την αποστολή.",
+          "Check spam and the address supplied. If delivery is overdue, send the title and order reference to info@enak.gr."
+        ]
+      ],
+      [
+        [
+          "Εκπαίδευση και εξοπλισμός",
+          "Classes and equipment"
+        ],
+        [
+          "Για πρόσβαση σε μάθημα δες τις οδηγίες ενεργοποίησης του τμήματός σου. Για αποστολή εξοπλισμού με μεταφορική εταιρεία, δες τους τρόπους αποστολής του ENAK Shop.",
+          "For course access, use the class activation instructions. For equipment shipped by carrier, see ENAK Shop delivery terms."
+        ]
+      ]
+    ]
+  },
+  "shop-terms": {
+    "title": [
+      "Όροι πώλησης eShop",
+      "Shop terms of sale"
+    ],
+    "summary": [
+      "Όσα ελέγχεις πριν αγοράσεις εξοπλισμό και πού απευθύνεσαι μετά την αγορά.",
+      "What to check before ordering equipment and how to get support."
+    ],
+    "source": [
+      "https://enak.gr/oroi-xrisis/",
+      "https://enak.gr/e-shop-terms-of-use/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Πριν την παραγγελία",
+          "Before ordering"
+        ],
+        [
+          "Έλεγξε τα χαρακτηριστικά του προϊόντος, το μέγεθος, την ποσότητα και τη διαθεσιμότητα. Πριν ολοκληρώσεις την αγορά δες το συνολικό ποσό, τους φόρους, τα έξοδα αποστολής και κάθε πρόσθετη χρέωση που επέλεξες. Μπορείς να διορθώσεις το καλάθι και τα στοιχεία παράδοσης πριν δεσμευτείς.",
+          "Check the specifications, size, quantity, availability, total, taxes, shipping and any extra charges. Correct basket and address details before placing a binding order."
+        ]
+      ],
+      [
+        [
+          "Τελική τιμή και διαθεσιμότητα",
+          "Price and availability"
+        ],
+        [
+          "Οι τιμές που αναφέρει το κατάστημα για τους καταναλωτές περιλαμβάνουν τον αναλογούντα ΦΠΑ. Έλεγξε χωριστά μεταφορικά και τυχόν κόστος αντικαταβολής. Αν ένα είδος εμφανίζεται διαθέσιμο και προκύψει έλλειψη, επικοινώνησε με το κατάστημα για τον αναμενόμενο χρόνο και τις επιλογές σου.",
+          "Consumer prices shown by the shop include applicable VAT. Check shipping and any cash-on-delivery fee separately. If an item becomes unavailable, ask the store about the expected date and your options."
+        ]
+      ],
+      [
+        [
+          "Επιβεβαίωση",
+          "Confirmation"
+        ],
+        [
+          "Στο email που δήλωσες θα λάβεις ενημέρωση με την παραγγελία σου. Έλεγξε αν πρόκειται για βεβαίωση λήψης ή για οριστική αποδοχή. Κράτησε τον αριθμό παραγγελίας, τους όρους και το παραστατικό. Αν δεις λάθος επικοινώνησε αμέσως μαζί μας.",
+          "Check whether the email acknowledges receipt or confirms acceptance. Keep the order number, terms and receipt. Contact the shop promptly about any error."
+        ]
+      ],
+      [
+        [
+          "Διόρθωση μετά την υποβολή",
+          "Editing a submitted order"
+        ],
+        [
+          "Έλεγξε το email επιβεβαίωσης μόλις το λάβεις. Αν εντοπίσεις λάθος, οι οδηγίες του καταστήματος προβλέπουν τηλεφωνικό αίτημα αλλαγής μέσα σε τρεις ώρες από την ηλεκτρονική υποβολή. Έχε έτοιμο τον κωδικό και τα στοιχεία που θέλεις να διορθώσεις.",
+          "Read the order email when it arrives. The shop asks that changes be requested by phone within three hours of submission. Have the order reference and corrected details ready."
+        ]
+      ],
+      [
+        [
+          "Ποιότητα και εξυπηρέτηση",
+          "Quality and support"
+        ],
+        [
+          "Ο πωλητής ευθύνεται για την ανταπόκριση των αγαθών στη σύμβαση σύμφωνα με τον νόμο. Τυχόν πρόσθετη εμπορική εγγύηση ισχύει σύμφωνα με τους όρους της και αφήνει ακέραια τα νόμιμα δικαιώματά σου. Για λάθος αποστολή, ελάττωμα ή επιστροφή ακολούθησε τη σχετική διαδικασία.",
+          "The seller is responsible for conformity with the contract as required by law. Additional commercial warranties leave statutory rights intact. Use the appropriate process for incorrect items, defects or returns."
+        ]
+      ],
+      [
+        [
+          "Ασφάλεια και επικοινωνία",
+          "Transaction security"
+        ],
+        [
+          "Χρησιμοποίησε μόνο τους τρόπους πληρωμής του καταστήματος. Για απορίες σχετικά με τη συναλλαγή απευθύνσου στο info@enak.gr ή στο 210 957 5470 αναφέροντας τον αριθμό παραγγελίας. Για ανεπίλυτο ζήτημα δες τη διαδικασία παραπόνων και εξωδικαστικής επίλυσης.",
+          "Use only the shop’s payment channels. Quote your order number at info@enak.gr or +30 210 957 5470. For unresolved issues, see the complaints procedure."
+        ]
+      ]
+    ],
+    "store": "https://shop.enak.gr/terms/"
+  },
+  "shop-payment": {
+    "title": [
+      "Πληρωμές eShop",
+      "Shop payments"
+    ],
+    "summary": [
+      "Μέσα πληρωμής, αντικαταβολή και έλεγχος χρεώσεων.",
+      "Payment options, cash on delivery and checking charges."
+    ],
+    "source": [
+      "https://enak.gr/pliromes/",
+      "https://enak.gr/payment-methods/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Επιλογή πληρωμής",
+          "Payment selection"
+        ],
+        [
+          "Στο ταμείο θα δεις τους τρόπους που είναι διαθέσιμοι για το καλάθι και τον τόπο αποστολής σου. Όταν διατίθεται αντικαταβολή, η τυχόν επιβάρυνση αναγράφεται χωριστά πριν από την ολοκλήρωση.",
+          "Checkout shows methods available for your basket and destination. Where cash on delivery is offered, the extra charge is listed separately before ordering."
+        ]
+      ],
+      [
+        [
+          "Τρόποι που αναφέρει το κατάστημα",
+          "Methods listed by the store"
+        ],
+        [
+          "Το κατάστημα περιγράφει πληρωμή με κάρτα και αντικαταβολή. Έλεγξε στο ταμείο ποιος πάροχος θα εκτελέσει τη συναλλαγή και ποιες επιλογές εμφανίζονται για το δικό σου καλάθι.",
+          "The store describes card payments and cash on delivery. Check which provider and methods are available during checkout for your particular order."
+        ]
+      ],
+      [
+        [
+          "Ηλεκτρονική συναλλαγή",
+          "Online payment"
+        ],
+        [
+          "Για πληρωμή με κάρτα ακολούθησε τα βήματα του παρόχου πληρωμής και την επιβεβαίωση που ζητά η τράπεζά σου. Μην κοινοποιείς τους κωδικούς σου στην ομάδα εξυπηρέτησης.",
+          "Follow the payment provider’s steps and bank authentication. Keep your credentials private, including from customer service."
+        ]
+      ],
+      [
+        [
+          "Πληρωμή μέσω τράπεζας ή πορτοφολιού",
+          "Bank or wallet payments"
+        ],
+        [
+          "Στην ενημέρωση του καταστήματος αναφέρονται επίσης το IRIS και επιλογές ψηφιακού πορτοφολιού. Αν εμφανιστεί τέτοια επιλογή στο ταμείο, έλεγξε προσεκτικά τον δικαιούχο και το ποσό στην οθόνη επιβεβαίωσης. Κράτησε την αναφορά της συναλλαγής.",
+          "The shop also lists IRIS and digital wallets. When available at checkout, verify the payee and amount on the confirmation screen. Keep your payment reference."
+        ]
+      ],
+      [
+        [
+          "Έλεγχος χρέωσης",
+          "Checking a charge"
+        ],
+        [
+          "Αν δεν ολοκληρώθηκε η διαδικασία ή βλέπεις διπλή κίνηση, επικοινώνησε με το κατάστημα αναφέροντας ημερομηνία, ποσό και αριθμό παραγγελίας, αν υπάρχει. Πριν επαναλάβεις την πληρωμή έλεγξε αν έχει επιβεβαιωθεί η πρώτη συναλλαγή.",
+          "If payment failed or appears twice, contact the shop with the date, amount and order number if available. Check the first payment before trying again."
+        ]
+      ]
+    ],
+    "store": "https://shop.enak.gr/payments/"
+  },
+  "shop-delivery": {
+    "title": [
+      "Αποστολές εξοπλισμού",
+      "Equipment delivery"
+    ],
+    "summary": [
+      "Μεταφορικά, παραλαβή και υποστήριξη για καθυστέρηση ή φθορά.",
+      "Delivery costs, receiving parcels and resolving delays or damage."
+    ],
+    "source": [
+      "https://enak.gr/politiki-paradosis/",
+      "https://enak.gr/product-delivery-policy/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Τρόπος και χρόνος",
+          "Method and timing"
+        ],
+        [
+          "Συμπλήρωσε πλήρη διεύθυνση, ταχυδρομικό κώδικα και τηλέφωνο παραλαβής. Η μέθοδος αποστολής εξαρτάται από τον προορισμό, το βάρος και τις διαστάσεις. Άλλο στάδιο είναι η παράδοση στη μεταφορική και άλλο η παραλαβή από εσένα.",
+          "Supply a complete address, postal code and phone number. Shipping depends on destination, weight and size. Dispatch to the carrier and receipt by the customer are distinct stages."
+        ]
+      ],
+      [
+        [
+          "Ποιον χρόνο να υπολογίσεις",
+          "Planning for delivery"
+        ],
+        [
+          "Η σελίδα αποστολών αναφέρει διάστημα δύο έως τριών εργάσιμων ημερών, ενώ στους γενικούς όρους αναφέρονται δύο. Πριν υποβάλεις παραγγελία που χρειάζεσαι για συγκεκριμένη ημερομηνία, ζήτησε από το κατάστημα γραπτή επιβεβαίωση για τον προορισμό σου.",
+          "The shipping page indicates two to three working days, while the general terms refer to two. If timing is important, ask the store to confirm the expected arrival at your destination in writing before ordering."
+        ]
+      ],
+      [
+        [
+          "Κόστος",
+          "Cost"
+        ],
+        [
+          "Έλεγξε τα μεταφορικά στην περίληψη της αγοράς. Αν το προϊόν χρειάζεται ειδική μεταφορά, θα ενημερωθείς για το κόστος ή τον τρόπο υπολογισμού του και τους όρους παράδοσης πριν δεσμευτείς.",
+          "Check shipping in the order summary. For specialist transport, check the amount or calculation method and terms before committing."
+        ]
+      ],
+      [
+        [
+          "Ογκώδη αντικείμενα",
+          "Oversized parcels"
+        ],
+        [
+          "Για μεγάλα είδη ζήτησε από το κατάστημα να επιβεβαιώσει τα μεταφορικά για τον ταχυδρομικό σου κώδικα και τον χρόνο μέχρι την παραλαβή. Ρώτησε αν το ποσό περιλαμβάνει παράδοση στον χώρο σου ή παραλαβή από πρακτορείο.",
+          "Ask the store to confirm costs for your postal code and expected arrival. Check whether the quoted service includes delivery to your premises or collection from a depot."
+        ]
+      ],
+      [
+        [
+          "Καθυστέρηση ή φθορά",
+          "Delays or damage"
+        ],
+        [
+          "Αν η συμφωνημένη ημερομηνία περάσει χωρίς παράδοση, επικοινώνησε μαζί μας με τον αριθμό παραγγελίας. Αν διαπιστώσεις φθορά, περιέγραψε τι παρέλαβες και, αν είναι εύκολο, κράτησε φωτογραφίες για τον έλεγχο. Η ενημέρωση βοηθά τη διερεύνηση χωρίς να περιορίζει τα δικαιώματά σου.",
+          "If delivery is overdue, quote your order number. Describe any damage and keep photos if convenient. Reporting helps with investigation without limiting your rights."
+        ]
+      ]
+    ],
+    "store": "https://shop.enak.gr/delivery/"
+  },
+  "shop-returns": {
+    "title": [
+      "Επιστροφές προϊόντων",
+      "Product returns"
+    ],
+    "summary": [
+      "Πώς διαφέρουν η ακύρωση αποστολής, η αλλαγή γνώμης και η επιστροφή ελαττωματικού είδους.",
+      "Stopping dispatch, changing your mind and reporting a faulty item."
+    ],
+    "source": [
+      "https://enak.gr/epistrofes/",
+      "https://enak.gr/returns-cancellations-policy/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Πριν φύγει το δέμα",
+          "Before dispatch"
+        ],
+        [
+          "Αν θέλεις να σταματήσουμε την αποστολή, επικοινώνησε αμέσως με τον αριθμό παραγγελίας. Θα ελέγξουμε αν προλαβαίνουμε να την ανακόψουμε. Αυτή η διευκόλυνση είναι ανεξάρτητη από τα δικαιώματά σου ως καταναλωτή.",
+          "Contact the shop immediately with your order number to check whether dispatch can be stopped. This service is separate from consumer rights."
+        ]
+      ],
+      [
+        [
+          "Η διαδικασία πριν από την αποστολή",
+          "Early cancellation window"
+        ],
+        [
+          "Το κατάστημα αναφέρει δυνατότητα να ζητήσεις ακύρωση μέσα σε τρεις ώρες από την παραγγελία. Αν περάσει αυτό το διάστημα, έλεγξε χωριστά αν δικαιούσαι υπαναχώρηση ή αν η περίπτωση αφορά πρόβλημα με το προϊόν.",
+          "The store describes a three-hour cancellation window after placing an order. If that window has passed, check the separate rights for withdrawal and faulty goods."
+        ]
+      ],
+      [
+        [
+          "Αλλαγή γνώμης",
+          "Changing your mind"
+        ],
+        [
+          "Για αγορά αγαθών από απόσταση ως καταναλωτής, κατά κανόνα μπορείς να υπαναχωρήσεις χωρίς αιτιολογία εντός 14 ημερολογιακών ημερών από την παραλαβή από εσένα ή τρίτο που όρισες, εκτός του μεταφορέα. Για χωριστές παραδόσεις αγαθών της ίδιας παραγγελίας η προθεσμία ξεκινά από το τελευταίο αγαθό. Τυχόν νόμιμες εξαιρέσεις γνωστοποιούνται πριν αγοράσεις.",
+          "For distance purchases of goods, consumers can generally withdraw without reasons within 14 calendar days of receipt by themselves or a designated third party other than the carrier. For goods ordered together and delivered separately, the last item starts the period. Check applicable exceptions before purchase."
+        ]
+      ],
+      [
+        [
+          "Πώς επιστρέφεις το προϊόν",
+          "Returning goods"
+        ],
+        [
+          "Στείλε σαφή δήλωση ή χρησιμοποίησε τη λειτουργία υπαναχώρησης. Εφόσον δεν έχουμε προσφερθεί να το παραλάβουμε, στείλε το προϊόν πίσω εντός 14 ημερών από τη δήλωση και φύλαξε το αποδεικτικό. Επιβαρύνεσαι με το άμεσο κόστος επιστροφής μόνο εφόσον έχεις ενημερωθεί σχετικά και δεν το έχουμε αναλάβει εμείς. Χειρισμός πέρα από τον αναγκαίο έλεγχο μπορεί να επιφέρει ευθύνη για μείωση αξίας υπό τις νόμιμες προϋποθέσεις.",
+          "Send a clear statement or use the withdrawal facility. Unless collection is offered, return goods within 14 days of notice and keep proof. Direct return costs generally fall to you only if disclosed in advance and not assumed by us. Excessive handling may make you liable for diminished value under applicable law."
+        ]
+      ],
+      [
+        [
+          "Επιστροφή χρημάτων",
+          "Refunds"
+        ],
+        [
+          "Σε πλήρη νόμιμη υπαναχώρηση επιστρέφουμε το τίμημα και το κόστος της οικονομικότερης συνήθους παράδοσης που προσφέραμε. Η επιπλέον χρέωση ταχύτερης μεθόδου που επέλεξες εξαιρείται. Η επιστροφή γίνεται χωρίς αδικαιολόγητη καθυστέρηση και εντός 14 ημερών από την ενημέρωσή μας, με το ίδιο μέσο πληρωμής εκτός αν συμφωνήσεις ρητά σε άλλο χωρίς επιβάρυνση. Αν δεν έχουμε προσφερθεί να παραλάβουμε το προϊόν, μπορούμε να περιμένουμε ώσπου να το λάβουμε ή να λάβουμε απόδειξη αποστολής, όποιο συμβεί πρώτο.",
+          "On full statutory withdrawal the refund includes the price and the least expensive standard delivery offered. Extra express charges are excluded. Refunds are due without undue delay and within 14 days of notice, by the original means unless you agree otherwise at no cost. Unless collection is offered, we may wait for the goods or dispatch evidence, whichever comes first."
+        ]
+      ],
+      [
+        [
+          "Λάθος ή ελαττωματικό είδος",
+          "Incorrect or defective goods"
+        ],
+        [
+          "Ενημέρωσέ μας για το είδος και το πρόβλημα. Θα σου εξηγήσουμε πώς θα γίνει ο έλεγχος και η χωρίς χρέωση αποκατάσταση, όπως επισκευή ή αντικατάσταση, ή πότε δικαιούσαι μείωση τιμήματος ή λύση της σύμβασης. Η διαδικασία αυτή διαφέρει από την αλλαγή γνώμης.",
+          "Report the item and problem. We will explain inspection and remedies such as free repair or replacement, or when price reduction or termination is available. These rights are separate from a change of mind."
+        ]
+      ]
+    ],
+    "store": "https://shop.enak.gr/return-policy/"
+  },
+  "withdrawal": {
+    "title": [
+      "Δικαίωμα υπαναχώρησης",
+      "Right of withdrawal"
+    ],
+    "summary": [
+      "Πότε μπορείς να υπαναχωρήσεις και τι να γράψεις στη δήλωσή σου.",
+      "When withdrawal may apply and what to put in your notice."
+    ],
+    "source": [
+      "https://enak.gr/epistrofes/",
+      "https://enak.gr/returns-cancellations-policy/?lang=en"
+    ],
+    "sections": [
+      [
+        [
+          "Τρόποι γνωστοποίησης",
+          "How to give notice"
+        ],
+        [
+          "Αν η σύμβασή σου καλύπτεται από δικαίωμα υπαναχώρησης, γνωστοποίησέ μας την απόφασή σου μέσα στην προβλεπόμενη προθεσμία. Μπορείς να στείλεις σαφή δήλωση στο info@enak.gr ή στην ταχυδρομική διεύθυνση του πωλητή. Το υπόδειγμα είναι προαιρετικό. Δεν χρειάζεται να αναφέρεις λόγο.",
+          "Where you have a right of withdrawal, notify the seller within the relevant period. You can send an unambiguous statement to info@enak.gr or the seller’s postal address. Giving a reason or using the sample text is optional."
+        ]
+      ],
+      [
+        [
+          "Ηλεκτρονική υποβολή",
+          "Online notice"
+        ],
+        [
+          "Για επιλέξιμη σύμβαση που σύναψες online, αναζήτησε τη λειτουργία υπαναχώρησης εκεί όπου έκανες τη συναλλαγή. Έλεγξε το ονοματεπώνυμο, τα στοιχεία της σύμβασης και το μέσο ηλεκτρονικής επιβεβαίωσης πριν επιβεβαιώσεις την υπαναχώρηση. Φύλαξε τη βεβαίωση με τη δήλωση, την ημερομηνία και την ώρα υποβολής. Η παρούσα προεπισκόπηση δεν αποστέλλει δηλώσεις.",
+          "For eligible online contracts, use the withdrawal function where you made the purchase. Review your name, contract reference and electronic confirmation details before confirming withdrawal. Keep the acknowledgement showing the notice, date and time. This preview does not send notices."
+        ]
+      ],
+      [
+        [
+          "Ενδεικτική δήλωση για αποστολή",
+          "Example notice"
+        ],
+        [
+          "Προς Νικόλαο Κ. Γιοβανίδη, Ελληνική Ναυαγοσωστική Ακαδημία, Μαντζαγριωτάκη 72, Καλλιθέα 176 72, info@enak.gr. Σας γνωστοποιώ ότι υπαναχωρώ από τη σύμβαση για [αγαθό, υπηρεσία ή ψηφιακό περιεχόμενο]. Αριθμός αναφοράς εφόσον υπάρχει [___]. Ημερομηνία παραγγελίας ή σύναψης [___]. Ημερομηνία παραλαβής εφόσον αφορά αγαθό [___]. Ονοματεπώνυμο καταναλωτή ή καταναλωτών [___]. Διεύθυνση [___]. Ημερομηνία δήλωσης [___]. Υπογραφή μόνο για έντυπη υποβολή [___].",
+          "To Nikolaos K. Giovanidis, Hellenic Lifeguard Academy, 72 Mantzagriotaki Street, Kallithea 176 72, Greece, info@enak.gr. I hereby withdraw from the contract for [item, service or digital content]. Reference if available [___]. Order or contract date [___]. Receipt date for goods [___]. Consumer name(s) [___]. Address [___]. Date [___]. Signature for paper notices only [___]."
+        ]
+      ]
+    ],
+    "store": "https://shop.enak.gr/return-policy/"
+  },
+  "complaints": {
+    "title": [
+      "Παράπονα και επίλυση διαφορών",
+      "Complaints and dispute resolution"
+    ],
+    "summary": [
+      "Πώς επικοινωνείς με την ΕΝΑΚ και πού απευθύνεσαι αν το θέμα παραμένει ανοιχτό.",
+      "How to contact ENAK and where to turn if the issue remains unresolved."
+    ],
+    "source": [
+      "https://enak.gr/επικοινωνία/"
+    ],
+    "sections": [
+      [
+        [
+          "Πώς θα μας βρεις",
+          "Contact us"
+        ],
+        [
+          "Στείλε στο info@enak.gr σύντομη περιγραφή, τον κωδικό παραγγελίας ή εγγραφής, την ημερομηνία και τη λύση που ζητάς. Επισύναψε μόνο όσα έγγραφα είναι απαραίτητα, αφού αφαιρέσεις άσχετα προσωπικά στοιχεία. Κράτησε αντίγραφο της επικοινωνίας μας.",
+          "Email a short description, order or enrolment reference, date and the outcome you seek to info@enak.gr. Redact unrelated personal data from supporting records and keep copies of correspondence."
+        ]
+      ],
+      [
+        [
+          "Αν το ζήτημα μείνει ανοικτό",
+          "Unresolved disputes"
+        ],
+        [
+          "Για καταναλωτική διαφορά μπορείς να ελέγξεις αν εμπίπτει στην αρμοδιότητα του Συνηγόρου του Καταναλωτή και να διαβάσεις τα κριτήρια και τις προθεσμίες υποβολής αναφοράς στο www.synigoroskatanaloti.gr. Διατηρείς το δικαίωμα δικαστικής προστασίας.",
+          "For consumer issues, check the remit of the Greek Consumer Ombudsman, eligibility and filing deadlines at www.synigoroskatanaloti.gr. Your right to go to court remains unaffected."
+        ]
+      ],
+      [
+        [
+          "Για ζητήματα δεδομένων",
+          "Privacy complaints"
+        ],
+        [
+          "Αν το αίτημα αφορά προσωπικά δεδομένα, ακολούθησε τα βήματα της πολιτικής απορρήτου. Για καταγγελία σχετικά με επεξεργασία δεδομένων μπορείς να απευθυνθείς στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα.",
+          "Follow the privacy policy for data requests. You can complain about processing to the Hellenic Data Protection Authority."
+        ]
+      ],
+      [
+        [
+          "Παλαιές παραπομπές",
+          "Older references"
+        ],
+        [
+          "Η ευρωπαϊκή πλατφόρμα Ηλεκτρονικής Επίλυσης Διαφορών έπαψε να λειτουργεί στις 20 Ιουλίου 2025. Για αναφορά στην Ελλάδα δες τις ισχύουσες οδηγίες του Συνηγόρου του Καταναλωτή.",
+          "The EU Online Dispute Resolution platform closed on 20 July 2025. Consult the current Greek Consumer Ombudsman instructions for filing a complaint in Greece."
+        ]
+      ]
+    ],
+    "store": "https://shop.enak.gr/contact/"
+  }
+};
 
 // Fees in cents and indicative intakes. No live inventory, billing or personal data store.
 let en = false;
@@ -3875,13 +5190,8 @@ const labels = {
   faq: ['Συχνές ερωτήσεις', 'FAQ'],
   sitemap: ['Χάρτης ιστοτόπου', 'Sitemap'],
   search: ['Αναζήτηση', 'Search'],
-  terms: ['Όροι χρήσης', 'Terms of use'],
-  privacy: ['Απόρρητο', 'Privacy'],
-  cookies: 'Cookies',
-  refunds: ['Επιστροφές', 'Refunds'],
-  payment: ['Τρόποι πληρωμής', 'Payment methods'],
-  delivery: ['Παράδοση', 'Delivery'],
-  legal: ['Πολιτικές', 'Policies'],
+  ...Object.fromEntries(Object.entries(legalDocs).map(([id,doc]) => [id,doc.title])),
+  legal: ['Όροι και πολιτικές', 'Terms and policies'],
   announcements: ['Ανακοινώσεις', 'Notices'],
   downloads: ['Λήψεις', 'Downloads'],
   login: ['Είσοδος μαθητή', 'Student login'],
@@ -3909,7 +5219,7 @@ const groups = {
   explore: ['gallery', 'videos', 'lessons', 'news', 'events', 'training', 'features', 'tips'],
   eclass: ['books', 'shop', 'login', 'profile', 'downloads'],
   support: ['contact', 'faq', 'announcements', 'search', 'sitemap'],
-  legal: ['terms', 'privacy', 'cookies', 'refunds', 'payment', 'delivery'],
+  legal: ['training-terms', 'student-privacy', 'privacy', 'cookies', 'terms', 'refunds', 'payment', 'shop-terms'],
 };
 const schools = {
   beach: {
@@ -4149,6 +5459,539 @@ One Morning · ΕΝΑΚ|One Morning · ENAK
   .split('\n')
   .map((s) => (s.includes('|') ? s.split('|') : s));
 const filmGroup = (i) => [6, 11, 17, 22, 27, 38, 41].findIndex((x) => i < x);
+
+// Public fallback copy. Published ILUMADMIN introductions take precedence.
+const courseIntroductions = {
+  "beach": [
+    "Θέλεις να εργαστείς σε παραλία; Σε τρεις εβδομάδες συνδυάζεις θεωρία στην Καλλιθέα με πρακτική στην πισίνα και στη θάλασσα. Δες τι χρειάζεται μετά τη σχολή για να προχωρήσεις στις εξετάσεις.",
+    "Want to work on a beach? Combine three weeks of classroom training in Kallithea with practical sessions in the pool and at sea. See what comes next before you take your exams."
+  ],
+  "pool": [
+    "Ετοιμάσου για εργασία σε πισίνα ξενοδοχείου ή κολυμβητηρίου. Σε τέσσερις ημέρες εξασκείσαι στην επιτήρηση και τη διάσωση και προετοιμάζεσαι για την εξέταση.",
+    "Train for a lifeguard role at a hotel pool or swimming centre. Over four days, you’ll practise pool surveillance and rescue skills and prepare for the assessment."
+  ],
+  "aid": [
+    "Μέσα σε μία ημέρα εξασκείσαι με εκπαιδευτή σε σενάρια πρώτων βοηθειών. Σύγκρινε το ελληνικό πιστοποιητικό με το διεθνές EFR ή ζήτησε πληροφορίες για εκπαίδευση που αφορά παιδιά.",
+    "Practise first aid scenarios with an instructor in a one-day course. Compare the Greek certificate with the international EFR option or ask about training focused on children."
+  ],
+  "swim": [
+    "Ξεκίνα από το επίπεδό σου. Είτε θέλεις να νιώσεις άνετα στο νερό είτε να βελτιώσεις την τεχνική σου για τις εξετάσεις, η πρώτη αξιολόγηση βοηθά τον εκπαιδευτή να σχεδιάσει τα μαθήματά σου.",
+    "Start at your own level. Whether you want to feel at ease in the water or improve your technique for a swimming test, an initial assessment helps your instructor plan your lessons."
+  ],
+  "academy": [
+    "Από το 1996 η ΕΝΑΚ εκπαιδεύει ναυαγοσώστες στην Καλλιθέα. Η δουλειά της συνεχίζεται στις ακτές και στις πισίνες, με ομάδες επιτήρησης και δράσεις πρόληψης για το κοινό.",
+    "Based in Kallithea since 1996, the Hellenic Lifeguard Academy trains lifeguards, provides beach and pool patrols and runs water safety activities for the public."
+  ],
+  "history": [
+    "Η ΕΝΑΚ ξεκίνησε το 1996 στην Καλλιθέα και πήρε άδεια σχολής το 1997. Ακολούθησαν διεθνείς συμμετοχές, αποστολές διάσωσης και νέα προγράμματα εκπαίδευσης.",
+    "The Academy opened in Kallithea in 1996 and received its school licence in 1997. Explore the international events, rescue missions and new courses that followed."
+  ],
+  "rescue": [
+    "Η εθελοντική ENAK Rescue Team συμμετέχει σε αποστολές διάσωσης και δράσεις πρόληψης. Γνώρισε την πορεία της ομάδας και μάθε πώς μπορείς να συμμετάσχεις.",
+    "The volunteer ENAK Rescue Team takes part in rescue missions and community water safety events. Explore its work and find out how to get involved."
+  ],
+  "world": [
+    "Βρες οργανισμούς που ασχολούνται με τη ναυαγοσωστική, την έρευνα και την πρόληψη πνιγμών. Δες σε ποιον τομέα δραστηριοποιείται ο καθένας και πού δημοσιεύει το υλικό του.",
+    "Explore organisations working in lifesaving, research and drowning prevention around the world. Find out what each one does and where to access its resources."
+  ],
+  "coverage": [
+    "Η ΕΝΑΚ οργανώνει ναυαγοσωστική κάλυψη για παραλίες, πισίνες και εκδηλώσεις. Περιγράψτε τον χώρο, την περίοδο και τις ώρες λειτουργίας του για να συζητήσουμε τη στελέχωση και τον εξοπλισμό.",
+    "We organise lifeguard services for beaches, pools and events. Tell us about your site, operating dates and opening hours so we can discuss staffing and equipment."
+  ]
+};
+const pageGuides = {
+  "beach": [
+    [
+      [
+        "Από το πρώτο μάθημα στην ακτή",
+        "From your first class to the shoreline"
+      ],
+      [
+        "Στην αίθουσα μαθαίνεις πώς οργανώνεται το πόστο και πώς συνεργάζεται η ομάδα. Στην πισίνα εξασκείσαι στην κολύμβηση και στη ρυμούλκηση. Στη θάλασσα δουλεύεις με σωστικά μέσα, σε διαφορετικές συνθήκες από εκείνες του κολυμβητηρίου.",
+        "In class, explore how a patrol station is organised and how the team works together. Practise swimming and towing in the pool, then handle rescue equipment in the different conditions of open water."
+      ]
+    ],
+    [
+      [
+        "Μετά τη σχολή",
+        "After training"
+      ],
+      [
+        "Η ολοκλήρωση της εκπαίδευσης είναι ένα βήμα προς την άδεια. Δες χωριστά τις οδηγίες για την αίτηση, τις εξετάσεις και τα δικαιολογητικά. Αν δεν έχεις ήδη άδεια ταχυπλόου, ζήτησε από τη γραμματεία να σου εξηγήσει τον συνδυασμό των δύο προγραμμάτων.",
+        "Review the application, exams and paperwork for a professional licence separately. If you have not obtained a powerboat licence, ask the office how to combine the two courses."
+      ]
+    ]
+  ],
+  "pool": [
+    [
+      [
+        "Από το πόστο στην πρακτική",
+        "From observation to practice"
+      ],
+      [
+        "Πώς κρατάς οπτική επαφή με τους λουόμενους όταν η πισίνα γεμίζει; Στη θεωρία δουλεύεις την οργάνωση της επιτήρησης. Στην πρακτική εξασκείσαι με τον εξοπλισμό της πισίνας και προετοιμάζεσαι για τις δοκιμασίες.",
+        "How do you keep swimmers in sight when the pool gets busy? Plan supervision in the classroom, practise with pool rescue equipment and prepare for the assessment."
+      ]
+    ],
+    [
+      [
+        "Τι περιλαμβάνει το κόστος",
+        "What the price includes"
+      ],
+      [
+        "Στον υπολογισμό θα δεις χωριστά τα δίδακτρα και τα εξέταστρα. Αν ανήκεις σε κατηγορία με έκπτωση, ζήτησε πριν από την εγγραφή να μάθεις ποιο αποδεικτικό χρειάζεται. Η έκπτωση υπολογίζεται στα δίδακτρα.",
+        "Check the separate tuition and examination lines. If you qualify for the pool discount, ask which proof you need before enrolling. The reduction applies to tuition."
+      ]
+    ]
+  ],
+  "aid": [
+    [
+      [
+        "Ποια επιλογή σου ταιριάζει",
+        "Choosing a certificate"
+      ],
+      [
+        "Αν χρειάζεσαι πιστοποιητικό για συγκεκριμένη εργασία, έλεγξε πρώτα ποιο ζητά ο φορέας σου. Μπορείς να επιλέξεις το ελληνικό, το διεθνές EFR ή τον συνδυασμό τους. Η γραμματεία θα σε ενημερώσει χωριστά για το πρόγραμμα Care for Children και το εκπαιδευτικό υλικό.",
+        "Ask your employer which certificate is required before choosing a Greek certificate, the international EFR option or both. Contact the office about Care for Children and learning materials."
+      ]
+    ]
+  ],
+  "swim": [
+    [
+      [
+        "Τι γίνεται στην πρώτη συνάντηση",
+        "Your first session"
+      ],
+      [
+        "Ξεκινάμε συζητώντας τι θέλεις να πετύχεις και πώς νιώθεις στο νερό. Ο εκπαιδευτής παρατηρεί την κίνησή σου στην πισίνα και σου προτείνει πλάνο μαθημάτων. Αν προετοιμάζεσαι για εξετάσεις, φέρε μαζί σου τις απαιτήσεις της δοκιμασίας.",
+        "Tell your instructor about your goals and how comfortable you feel in water. The instructor will observe you in the pool and suggest a plan. Bring the test requirements if you are preparing for an assessment."
+      ]
+    ]
+  ],
+  "compare": [
+    [
+      [
+        "Πριν διαλέξεις σχολή",
+        "Before choosing a course"
+      ],
+      [
+        "Ξεκίνα από το πού θέλεις να εργαστείς. Στη συνέχεια σύγκρινε τον χρόνο εκπαίδευσης, την εξέταση που ακολουθεί και τις δαπάνες πέρα από τα δίδακτρα. Αν έχεις ήδη κάποιο πτυχίο, μίλησε με τη γραμματεία πριν ξεκινήσεις νέα αίτηση.",
+        "Start with the setting where you want to work. Compare training time, assessments and expenses beyond tuition. If you already hold a qualification, talk to the office before applying again."
+      ]
+    ]
+  ],
+  "academy": [
+    [
+      [
+        "Από την εκπαίδευση στο πόστο",
+        "From training to the workplace"
+      ],
+      [
+        "Η σχολή συνδέει τη θεωρία με εξάσκηση σε πισίνα και θάλασσα. Οι απόφοιτοι μπορούν να απευθυνθούν στο Κέντρο Καριέρας, ενώ οι επιχειρήσεις και οι δήμοι μπορούν να ζητήσουν υποστήριξη για τη στελέχωση των χώρων τους.",
+        "The programme connects classroom work with practical training in pools and at sea. Graduates can use the careers centre. Businesses and municipalities can ask for staffing support."
+      ]
+    ]
+  ],
+  "history": [
+    [
+      [
+        "Οι πρώτες δεκαετίες",
+        "The early decades"
+      ],
+      [
+        "Η πορεία της σχολής ξεκίνησε στην Καλλιθέα. Η συμμετοχή σε διοργανώσεις στην Ελλάδα και στο εξωτερικό έφερε την ομάδα σε επαφή με διαφορετικούς τρόπους εκπαίδευσης. Σήμερα οι μαθητές συνδυάζουν την πρακτική με υλικό που μπορούν να μελετήσουν και από το σπίτι.",
+        "From its beginnings in Kallithea, the school took part in events in Greece and abroad, discovering different training practices. Students now combine practical sessions with material they can study at home."
+      ]
+    ]
+  ],
+  "rescue": [
+    [
+      [
+        "Πώς μπορείς να βοηθήσεις",
+        "Get involved"
+      ],
+      [
+        "Η ομάδα έχει συμμετάσχει σε εθελοντικές αποστολές στη Μυτιλήνη και σε δράσεις ενημέρωσης. Για συμμετοχή, γράψε μας για την εκπαίδευση και τη διαθεσιμότητά σου. Αν οργανώνεις εκδήλωση και χρειάζεσαι επαγγελματική κάλυψη, χρησιμοποίησε τη φόρμα υπηρεσιών.",
+        "The team has joined volunteer missions in Mytilene and public awareness events. Tell us about your training and availability. For professional event coverage use the services form."
+      ]
+    ]
+  ],
+  "world": [
+    [
+      [
+        "Από πού να αρχίσεις",
+        "Where to start"
+      ],
+      [
+        "Αν σε ενδιαφέρει η εκπαίδευση στο εξωτερικό, ξεκίνησε από τον ναυαγοσωστικό φορέα της χώρας που σε ενδιαφέρει. Για μελέτη θεμάτων πρόληψης και αναζωογόνησης αναζήτησε τις δημοσιεύσεις των αντίστοιχων διεθνών οργανισμών.",
+        "For international training, start with the lifesaving organisation in the country that interests you. Explore publications by the relevant organisations to study prevention and resuscitation."
+      ]
+    ]
+  ],
+  "coverage": [
+    [
+      [
+        "Τι θα συζητήσουμε μαζί σας",
+        "Planning the service"
+      ],
+      [
+        "Για μια πισίνα μάς ενδιαφέρουν οι χώροι που λειτουργούν ταυτόχρονα και το ωράριο κάθε σημείου. Για μια ακτή χρειαζόμαστε τις ζώνες επιτήρησης και την περίοδο κάλυψης. Για εκδήλωση περιγράψτε τις δραστηριότητες στο νερό και πόσους συμμετέχοντες περιμένετε.",
+        "For pools, tell us which areas operate simultaneously and when. For beaches, specify patrol zones and dates. For an event, describe water activities and expected attendance."
+      ]
+    ]
+  ],
+  "hotels": [
+    [
+      [
+        "Η ΕΝΑΚ αναλαμβάνει την κάλυψη",
+        "An ENAK-managed service"
+      ],
+      [
+        "Αν θέλετε να αναθέσετε την οργάνωση της ναυαγοσωστικής υπηρεσίας, στείλτε μας τα σημεία επιτήρησης και τις ώρες λειτουργίας. Θα εξετάσουμε μαζί τις ανάγκες στελέχωσης, τον διαθέσιμο εξοπλισμό και το περιεχόμενο της συνεργασίας.",
+        "Send us your patrol locations and hours. We can review staffing, available equipment and the scope of service together."
+      ]
+    ],
+    [
+      [
+        "Το ξενοδοχείο προσλαμβάνει απευθείας",
+        "Direct hotel recruitment"
+      ],
+      [
+        "Αν θέλετε να επιλέξετε εσείς τον συνεργάτη σας, στείλτε τα στοιχεία της θέσης για να ενημερωθεί το δίκτυο αποφοίτων. Συμπεριλάβετε την περίοδο, τις αποδοχές και τυχόν παροχές διαμονής ή διατροφής. Η τελική επιλογή ανήκει στο ξενοδοχείο.",
+        "To recruit directly, share dates, pay and accommodation or meal arrangements with our graduate network. Your organisation makes the final hiring decision."
+      ]
+    ]
+  ],
+  "business": [
+    [
+      [
+        "Εκπαίδευση που ξεκινά από τον χώρο σας",
+        "Training at your workplace"
+      ],
+      [
+        "Η ομάδα μιας ξενοδοχειακής μονάδας αντιμετωπίζει διαφορετικές συνθήκες από μια ομάδα γραφείου. Πείτε μας ποιες βάρδιες θέλετε να καλύψετε, πόσα άτομα θα συμμετάσχουν και αν υπάρχει κατάλληλος χώρος για πρακτική στις εγκαταστάσεις σας.",
+        "Hotel and office teams encounter different situations. Tell us which shifts you need to cover, how many people will attend and whether you have space for practical training."
+      ]
+    ]
+  ],
+  "eclass": [
+    [
+      [
+        "Από τη θεωρία στην πρακτική",
+        "From theory to practice"
+      ],
+      [
+        "Ξεκίνα με το εισαγωγικό υλικό. Όταν η γραμματεία ενεργοποιήσει το τμήμα σου, ακολούθησε τα μαθήματα με τη σειρά και ολοκλήρωσε το τεστ κάθε ενότητας. Αν δεν ανοίγει το επόμενο μάθημα, σημείωσε την ενότητα και επικοινώνησε με τη γραμματεία.",
+        "Start with the introductory material. After activation, complete lessons in sequence and take the unit tests. If the next lesson is unavailable, note the unit and contact the office."
+      ]
+    ]
+  ],
+  "career": [
+    [
+      [
+        "Από το ενδιαφέρον στην πρόσληψη",
+        "From application to hiring"
+      ],
+      [
+        "Στην αρχική αίτηση περιγράφεις την εμπειρία και τη διαθεσιμότητά σου. Αν η ομάδα της ΕΝΑΚ εγκρίνει την υποψηφιότητά σου, θα λάβεις οδηγίες για το επόμενο στάδιο. Η φόρμα πρόσληψης χρησιμοποιείται μόνο αφού έχεις λάβει τη σχετική ενημέρωση.",
+        "Tell us about your experience and availability. If your application is approved, you will receive instructions. Use the onboarding form only after the team invites you."
+      ]
+    ]
+  ],
+  "contact": [
+    [
+      [
+        "Πώς θα μας βρεις",
+        "Finding the office"
+      ],
+      [
+        "Τα γραφεία βρίσκονται στην πλατεία Δαβάκη, στην Καλλιθέα. Αν έρχεσαι με συγκοινωνία, μπορείς να σχεδιάσεις τη διαδρομή σου από τον σταθμό Καλλιθέα. Για να οργανώσεις επίσκεψη σε περίοδο αργιών, δες πρώτα το έκτακτο ωράριο.",
+        "The office is near Davaki Square in Kallithea. Plan your route from Kallithea station if using public transport. Check special opening hours before visiting during holidays."
+      ]
+    ]
+  ],
+  "books": [
+    [
+      [
+        "Πριν παραγγείλεις",
+        "Before placing an order"
+      ],
+      [
+        "Έλεγξε τον τίτλο, τη γλώσσα και τον κωδικό του οδηγού. Αν έχεις επιλέξει συλλογή, δες ποια βιβλία περιλαμβάνει. Για να παραλάβεις το προσωπικό σου αντίτυπο, χρησιμοποίησε email στο οποίο έχεις πρόσβαση.",
+        "Check the title, language and reference. For a collection, check which guides it includes. Use a valid email account you can access to receive your personal copy."
+      ]
+    ]
+  ],
+  "boat": [
+    [
+      [
+        "Πώς συνδυάζεται με τη σχολή Ακτής",
+        "Combining courses"
+      ],
+      [
+        "Πριν κλείσεις τα δύο προγράμματα, έλεγξε με τη γραμματεία τι περιλαμβάνει η συνεργασία με τη σχολή ταχυπλόου. Ζήτησε το πρόγραμμα πρακτικής, τον τόπο εξέτασης και τα ποσά που καταβάλλονται χωριστά.",
+        "Ask the office what the partner powerboat school provides before booking both courses. Check the practice schedule, examination location and separately payable amounts."
+      ]
+    ]
+  ],
+  "municipal": [
+    [
+      [
+        "Οργάνωση ανά ακτή",
+        "Planning each beach"
+      ],
+      [
+        "Στείλτε μαζί με το αίτημα τις θέσεις εποπτείας ανά παραλία, τα σημεία πρόσβασης και τον διαθέσιμο εξοπλισμό. Αν η περίοδος ή το ωράριο αλλάζουν μέσα στη σεζόν, καταγράψτε τις ημερομηνίες ανά σημείο.",
+        "Include the patrol locations for each beach, access points and equipment. Indicate the dates and hours for each site if these change during the season."
+      ]
+    ]
+  ],
+  "facilities": [
+    [
+      [
+        "Πού θα πας για το μάθημα",
+        "Where to meet"
+      ],
+      [
+        "Η διεύθυνση της γραμματείας αφορά τα γραφεία της σχολής. Για το πρώτο πρακτικό μάθημα έλεγξε στην ενημέρωση του τμήματος την ώρα προσέλευσης, το ακριβές σημείο συνάντησης και τον εξοπλισμό που θα φέρεις.",
+        "The office address is for student services. Check your class notice for the meeting point, arrival time and equipment for the first practical session."
+      ]
+    ]
+  ],
+  "documents": [
+    [
+      [
+        "Πρώτη εγγραφή ή ανανέωση;",
+        "First application or renewal?"
+      ],
+      [
+        "Για αρχική εγγραφή, διάλεξε Ακτή ή Πισίνα. Για ανανέωση, έχε πρόχειρα τον υπάρχοντα τίτλο και την ημερομηνία λήξης. Πριν κλείσεις ραντεβού για βεβαιώσεις ζήτησε από τη γραμματεία τη λίστα για τη δική σου περίπτωση.",
+        "Choose Beach or Pool for a first application. For renewal, have your current qualification and expiry date to hand. Confirm your document checklist before booking appointments."
+      ]
+    ]
+  ],
+  "renew": [
+    [
+      [
+        "Πριν υποβάλεις αίτηση",
+        "Before applying"
+      ],
+      [
+        "Έλεγξε αν θέλεις να ανανεώσεις πτυχίο σχολής ή άδεια αρμόδιας αρχής. Για διαδικασίες Ακτής μπορείς να δεις τις υπηρεσίες αδειών στο gov.gr. Επικοινώνησε με τη γραμματεία για τον τίτλο Πισίνας.",
+        "Check whether you are renewing a school qualification or a licence issued by a public authority. For beach licences consult gov.gr. Ask the office about pool qualifications."
+      ]
+    ]
+  ],
+  "services": [
+    [
+      [
+        "Τι είδους υποστήριξη χρειάζεστε;",
+        "Which service do you need?"
+      ],
+      [
+        "Για κάλυψη εγκατάστασης περιγράψτε χώρους, ώρες και διάρκεια συνεργασίας. Για εύρεση προσωπικού αναφέρετε τις θέσεις και τους όρους εργασίας. Για εκπαίδευση ομάδας προσθέστε αριθμό συμμετεχόντων και βάρδιες.",
+        "For managed coverage, specify locations, schedules and dates. For recruitment, describe roles and working conditions. For team training, include numbers and shifts."
+      ]
+    ]
+  ],
+  "office": [
+    [
+      [
+        "Για πιο γρήγορη εξυπηρέτηση",
+        "Contacting the office"
+      ],
+      [
+        "Αν έχεις ήδη κάνει αίτηση, ανέφερε το τμήμα και τον κωδικό της. Αν σε ενδιαφέρει νέα εγγραφή, πες μας ποια σχολή σκέφτεσαι και πότε μπορείς να παρακολουθήσεις. Άφησε έξω από το μήνυμα τυχόν ιατρικά στοιχεία.",
+        "For an existing application, quote your class and reference. For a new enquiry, let us know the course and your availability. Omit medical details from general messages."
+      ]
+    ]
+  ],
+  "exams": [
+    [
+      [
+        "Πριν ξεκινήσεις την εξάσκηση",
+        "Before you practise"
+      ],
+      [
+        "Διάλεξε το τεστ που αντιστοιχεί στο πρόγραμμά σου. Η δοκιμαστική ερώτηση δείχνει τη μορφή της εξάσκησης. Για το πλήρες τεστ χρησιμοποίησε τον σύνδεσμο της ΕΝΑΚ και έλεγξε χωριστά τις οδηγίες για την επίσημη εξέταση.",
+        "Select the test for your course. The sample question demonstrates the format. Follow the ENAK link for the full practice test and check official examination instructions separately."
+      ]
+    ]
+  ]
+};
+function pageGuide(id) {
+  if (!Object.hasOwn(pageGuides,id)) return '';
+  return '<div class="guide-copy">' + join(pageGuides[id], ([heading,body]) =>
+    '<section><h3>'+esc(tr(heading))+'</h3><p>'+esc(tr(body))+'</p></section>') + '</div>';
+}
+
+// The menu uses a short list. The directory, search and sitemap expose every document.
+const policyGroups = [
+  [['Σχολή και φοίτηση', 'Training and enrolment'], 'book',
+    ['training-terms', 'payment', 'refunds', 'account-terms']],
+  [['Προσωπικά δεδομένα', 'Personal data'], 'lock',
+    ['privacy', 'student-privacy', 'media-consent', 'cookies']],
+  [['Ψηφιακά βιβλία', 'Digital books'], 'document', ['books-terms', 'delivery']],
+  [['Εξοπλισμός και eShop', 'Equipment and shop'], 'check',
+    ['shop-terms', 'shop-payment', 'shop-delivery', 'shop-returns']],
+  [['Εργασία και συνεργασίες', 'Jobs and partnerships'], 'user',
+    ['recruitment-privacy', 'quote-terms']],
+  [['Δικαιώματα και υποστήριξη', 'Rights and support'], 'calendar',
+    ['terms', 'withdrawal', 'complaints', 'accessibility']],
+];
+const linkedPolicies = {
+  'training-terms': ['student-privacy', 'payment', 'refunds', 'media-consent'],
+  'student-privacy': ['privacy', 'media-consent', 'account-terms'],
+  'terms': ['training-terms', 'shop-terms', 'books-terms', 'privacy'],
+  'privacy': ['student-privacy', 'recruitment-privacy', 'cookies', 'media-consent'],
+  'refunds': ['withdrawal', 'payment', 'training-terms', 'shop-returns'],
+  'withdrawal': ['refunds', 'books-terms', 'shop-returns', 'complaints'],
+  'delivery': ['books-terms', 'account-terms', 'shop-delivery'],
+  'payment': ['refunds', 'shop-payment', 'books-terms'],
+  'shop-returns': ['shop-delivery', 'withdrawal', 'complaints'],
+  'books-terms': ['delivery', 'withdrawal', 'privacy'],
+  'recruitment-privacy': ['privacy', 'quote-terms'],
+};
+const policyNumber = n => String(n + 1).padStart(2, '0');
+function policySources(id) {
+  const d = legalDocs[id];
+  const url = en && d.source[1] ? d.source[1] : d.source[0];
+  const links = [[url, d.store && id.startsWith('shop-')
+    ? t('Αρχικό κείμενο στο enak.gr', 'Original on enak.gr')
+    : t('Πηγή στο enak.gr', 'Source on enak.gr')]];
+  if (d.store) links.push([d.store, t('Σελίδα του καταστήματος', 'Shop page')]);
+  if (id === 'privacy' || id === 'student-privacy')
+    links.push(['https://www.dpa.gr/',t('Αρχή Προστασίας Δεδομένων', 'Hellenic Data Protection Authority')]);
+  if (id === 'complaints') links.push(['https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas',t('Συνήγορος του Καταναλωτή', 'Greek Consumer Ombudsman')]);
+  if (id === 'withdrawal') links.push(['https://eur-lex.europa.eu/legal-content/' + t('EL','EN') + '/TXT/?uri=CELEX%3A02011L0083-20260927',t('Ευρωπαϊκή οδηγία για τα δικαιώματα των καταναλωτών','EU Consumer Rights Directive')]);
+  return links;
+}
+// Related links are not the source text of another policy. Never insert store terms into enrolment.
+function originalPolicies(id) {
+  if (!['privacy', 'student-privacy', 'shop-terms', 'shop-payment', 'shop-delivery', 'shop-returns'].includes(id)) return [];
+  return policySources(id).filter(([url]) => Object.hasOwn(policyOriginals,url) &&
+    !(en && url.startsWith('https://shop.enak.gr/')));
+}
+function policySearchText(id) {
+  const doc = legalDocs[id];
+  return [L(id), tr(doc.summary), ...doc.sections.flat().map(tr),
+    ...originalPolicies(id).map(([url]) => policyOriginals[url])].join(' ');
+}
+function policyNotice() {
+  return `<div class="policy-note">${icon('document')}<div><strong>${t('Προσχέδιο προς έλεγχο','Draft for review')}</strong>
+  ${t('Η προεπισκόπηση δεν δέχεται πραγματικές εγγραφές, πληρωμές ή αιτήματα. Για συναλλαγές, έλεγξε τους όρους που σου δίνει η ΕΝΑΚ.', 'This preview does not process applications, payments or requests. Check the terms supplied by ENAK for your transaction.')}</div></div>`;
+}
+function policyIndex() {
+  const search = t('Αναζήτηση σε όλα τα κείμενα','Search all documents');
+  return `<div class="policy-index"><div class="policy-mast"><div class="wrap">
+    <div>${eye(t('Ελληνική Ναυαγοσωστική Ακαδημία','Hellenic Lifeguard Academy'))}
+    <h1>${t('Όροι και πολιτικές','Terms and policies')}</h1>
+    <p>${t('Πληροφορίες για την εγγραφή σου, τα δεδομένα σου και τις αγορές σου.', 'Find information about enrolment, your data or a purchase.')}</p>
+    <label class="policy-search">${icon('search')}<input id="policy-query" type="search" autocomplete="off" aria-label="${search}" placeholder="${search}"></label></div>
+    <svg class="buoy" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+      <g transform="rotate(-24 150 150)"><circle cx="150" cy="150" r="127" stroke="#f8eee7" stroke-width="2"/>
+      <circle cx="150" cy="150" r="93" stroke="#d42b3b" stroke-width="51"/>
+      <circle cx="150" cy="150" r="93" stroke="#fff9f0" stroke-width="51" stroke-dasharray="43 103.084" stroke-dashoffset="21.5"/>
+      <circle cx="150" cy="150" r="110" stroke="white" opacity=".35" stroke-width="1.5"/>
+      <path d="M142 19h16v16h-16zM142 265h16v16h-16zM19 142v16h16v-16zM265 142v16h16v-16z" fill="#fff9f0"/></g>
+      <path d="M112 144q10-8 20 0t20 0t20 0t20 0M112 156q10-8 20 0t20 0t20 0t20 0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div></div>
+  <div class="wrap pad">${policyNotice()}
+  <div class="policy-count" aria-live="polite"></div>
+  <div class="policy-groups">${join(policyGroups, ([name, symbol, ids], i) =>
+    `<section><div class="policy-band">${icon(symbol)}<span>${policyNumber(i)}</span></div>
+      <h2>${tr(name)}</h2>${join(ids,id => link(id,L(id)+icon('right'),'policy-item'))}</section>`)}
+  </div><div class="policy-help"><strong>${t('Χρειάζεσαι βοήθεια;', 'Need help?')}</strong>${phone} ${email}</div></div></div>`;
+}
+function filterPolicies(value) {
+  const terms = norm(value).trim().split(/\s+/);
+  let count = 0;
+  $$('.policy-groups section').forEach((group,i) => {
+    const [label,,ids] = policyGroups[i];
+    let any = false;
+    $$('.policy-item', group).forEach((a,j) => {
+      const haystack = norm(tr(label) + ' ' + policySearchText(ids[j]));
+      a.hidden = !terms.every(w => haystack.includes(w));
+      if (!a.hidden) { any = true; count++; }
+    });
+    group.hidden = !any;
+  });
+  $('.policy-count').textContent = !value.trim() ? '' : count
+    ? t('Αποτελέσματα', 'Matches') + ' · ' + count
+    : t('Δεν βρέθηκε κείμενο. Δοκίμασε άλλη λέξη ή μίλησε με τη γραμματεία.', 'No matches. Try another word or contact the office.');
+}
+function policyParagraph(line) {
+  return esc(line).replace(/info@enak\.gr|210 957 5470|\+30 210 957 5470|www\.dpa\.gr|www\.synigoroskatanaloti\.gr/g,
+    s => s.includes('@') ? email : s.startsWith('www.') ? ext('https://' + s + '/',s,'') : phone);
+}
+function policyPage(id) {
+  const doc = legalDocs[id];
+  const [group,,ids] = policyGroups.find(g => g[2].includes(id));
+  const sources = policySources(id);
+  const originals = originalPolicies(id);
+  const sections = doc.sections.map(([h,b])=>[tr(h),tr(b),false]);
+  for (const [url, title] of originals) sections.unshift([title,policyOriginals[url],true]);
+  const related = linkedPolicies[id] || ids.filter(k=>k!==id);
+  const nav = t('Σε αυτή τη σελίδα','On this page');
+  return `<div class="policy-page wrap pad">
+    <div class="policy-top">${link('legal',icon('back') + L('legal'))}${btn('policyPrint',icon('document')+t('Εκτύπωση / PDF','Print / PDF'))}</div>
+    <div class="policy-heading">${eye(tr(group))}<h1>${L(id)}</h1><p>${tr(doc.summary)}</p></div>
+    <div class="policy-layout">
+    <aside>${btn('policyToggle', nav + icon('down'), 'policy-toggle','aria-controls="policy-toc" aria-expanded="false"')}
+    <div id="policy-toc"><nav aria-label="${nav}"><h2>${nav}</h2>
+      ${join(sections,([heading],i)=>btn('policySection:' + i, '<span>'+policyNumber(i)+'</span>'+esc(heading)))}
+    </nav><div class="policy-sources"><h2>${t('Πηγές και σύνδεσμοι','Sources and links')}</h2>
+    ${join(sources,([url,title])=>ext(url,title+icon('right'),'policy-external'))}</div></div></aside>
+    <article>${policyNotice()}
+    ${join(sections,([heading,body,original],i)=>`<section id="policy-${i}" tabindex="-1">
+    ${original?eye(t('Πρωτότυπο κείμενο','Original text')):i===originals.length&&originals.length?eye(t('Επεξηγήσεις','Explanatory notes')):''}
+    <h2><span>${policyNumber(i)}</span>${esc(heading)}</h2>
+    ${original?'<div class="original-body">'+esc(body)+'</div>':'<p>'+policyParagraph(body)+'</p>'}
+    ${id==='withdrawal' && i===sections.length-1 ? btn('downloadNotice',t('Αποθήκευση υποδείγματος (.txt)','Save sample notice (.txt)'),'line'):''}</section>`)}
+    <div class="policy-related"><h2>${t('Σχετικά κείμενα','Related documents')}</h2>
+    ${join(related,k=>link(k,L(k)+icon('right'),'policy-item'))}${link('legal', L('legal')+icon('right'),'policy-item')}</div>
+    </article></div></div>`;
+}
+function policyAction(action, n) {
+  if (!Object.hasOwn(legalDocs,page)) return;
+  if (action === 'policyToggle') {
+    const toggle = document.querySelector('.policy-toggle');
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  } else if (action === 'policySection') {
+    const target = document.getElementById('policy-' + n);
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+  } else if (action === 'policyPrint') {
+    window.print();
+  } else if (action === 'downloadNotice' && page === 'withdrawal') {
+    const [heading,body] = legalDocs.withdrawal.sections.at(-1);
+    const file = new Blob(['\ufeff',tr(heading),'\n\n',tr(body).replaceAll(']. ','].\n')], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = 'ENAK-withdrawal-' + (en ? 'en':'el') + '.txt';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+}
+// Forms open a new tab so the browser retains form state, focus and attached file selection.
+function policyLinks(ids, separate = false) {
+  return '<span class="policy-links">'+join(ids,id=>separate
+    ? `<a rel="noopener noreferrer" target="_blank" href="#/${en?'en/':''}${id}">${L(id)}${icon('right')}</a>`
+    : link(id))+'</span>';
+}
+function formPolicy(id) {
+  const job = ['jobsBeach','jobsPool','teach','hiring','status'].includes(id);
+  const survey = ['evaluation','survey'].includes(id);
+  const copy = job ? (id==='hiring'
+    ? t('Συμπλήρωσε το στάδιο πρόσληψης μόνο μετά από πρόσκληση.', 'Complete onboarding only if invited.')
+    : t('Η αίτηση αφορά τη θέση που επέλεξες. Μην επισυνάψεις φορολογικά, ιατρικά ή τραπεζικά στοιχεία.', 'This application is for your chosen role. Omit tax, medical and banking details.'))
+    : survey ? t('Απόφυγε ονόματα τρίτων στα σχόλια της αξιολόγησης.', 'Leave other people’s names out of your feedback.')
+    : id==='quote' ? t('Δώσε μόνο επαγγελματικά στοιχεία επικοινωνίας. Η εκδήλωση ενδιαφέροντος δεν αποτελεί ανάθεση.', 'Use business contact details only. Requesting a quote does not engage our services.')
+    : t('Η γραμματεία χρησιμοποιεί τα στοιχεία επικοινωνίας για να απαντήσει στο ερώτημά σου.', 'The office uses your contact details to respond to your question.');
+  const ids = job?['recruitment-privacy','privacy']:survey?['account-terms','privacy']:id==='quote'?['quote-terms','privacy']:['privacy'];
+  return `<div class="policy-form">${copy}${policyLinks(ids,true)}</div>`;
+}
 
 // Editorial index. Each entry leads to its original Greek article.
 const newsCategories = ['events', 'training', 'features', 'tips'];
@@ -4454,7 +6297,7 @@ const archiveLeads =
 // The static preview remains usable without the PHP installation.
 const cmsFiles = new Map(), cmsStories = new Map(), cmsIntros = new Map();
 const sampleStories = stories.slice();
-const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || fallback);
+const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || (Object.hasOwn(courseIntroductions,key) && tr(courseIntroductions[key])) || fallback);
 const storyPath = (s,i) => 'post/' + (s.id ? 'wp-' + s.id : i);
 function selectStories() {
   const list = [...cmsStories.values()].filter(s => s.lang === (en ? 'en' : 'el'));
@@ -4876,7 +6719,7 @@ function schoolsPage() {
 function comparePage() {
   return (
     pageTitle(L('compare'), L('schools')) +
-    `<section class="wrap pad">${note()}<div class="split">${join(['beach', 'pool'], (id) => {
+    `<section class="wrap pad">${note()}${pageGuide('compare')}<div class="split">${join(['beach', 'pool'], (id) => {
       const s = schools[id];
       return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${introText(id,tr(s.intro))}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
     })}</div></section>`
@@ -4943,6 +6786,8 @@ function schoolPage(id) {
  ${fold(L('documents'), t('Συμπλήρωσε την αίτηση και έλεγξε με τη γραμματεία ποια έγγραφα χρειάζονται πριν από την πρώτη συνάντηση.', 'Complete the form and check what you need before your first meeting.') + '<br>' + more(docs))}
  ${test ? fold(L('exams'), more(test) + '<br>' + more('renew')) : ''}
  ${fold(t('Πώς επιλέγω τμήμα;', 'How do I choose a class?'), t('Διάλεξε πρόγραμμα και ημερομηνία. Μπορείς να τα αλλάξεις και στη Λίστα πριν από την εικονική αγορά.', 'Choose a programme and starting date. You can edit both in your list before the demo purchase.'))}
+ ${pageGuide(id)}
+ ${policyLinks(['training-terms','student-privacy','payment','refunds'])}
  <div class="team-mini"><h3>${t('Γνώρισε την ομάδα', 'Meet the team')}</h3>${teamGrid(s.people)}${more('team')}</div></div>
  <aside class="booking" id="booking">${booking(id)}</aside></div>
  <div class="fixedbuy">${bottomBuy(id)}</div>
@@ -5065,37 +6910,6 @@ const info = {
     ['profile', 'certificates', 'documents'],
   ],
 };
-const policies = {
-  terms: [
-    'Η ηλεκτρονική εγγραφή είναι προσομοίωση. Οι ισχύοντες όροι του καταστήματος διατίθενται στο επίσημο κείμενο.',
-    'Enrolment here is a simulation. See the official shop terms for current conditions.',
-    'oroi-xrisis',
-  ],
-  payment: [
-    'Η ένδειξη Nexi αναπαριστά μόνο το βήμα της πληρωμής. Δεν ζητούνται στοιχεία κάρτας και δεν πραγματοποιείται συναλλαγή.',
-    'Nexi represents a simulated payment step. No card details are requested and there is no transaction.',
-    'pliromes',
-  ],
-  refunds: [
-    'Η δοκιμή δεν δημιουργεί παραγγελία προς ακύρωση. Για αγορές στο κατάστημα δες την πολιτική του.',
-    'The demo creates no order to cancel. For purchases in the shop consult its policy.',
-    'epistrofes',
-  ],
-  delivery: [
-    'Οι οδηγοί εμφανίζονται ως δείγματα αγοράς. Η δοκιμή δεν παραδίδει ψηφιακά προϊόντα.',
-    'Guide purchases are simulated. No digital products are delivered.',
-    'politiki-paradosis',
-  ],
-  privacy: [
-    'Χρησιμοποίησε μόνο δοκιμαστικά στοιχεία. Τα πεδία μένουν στη μνήμη αυτής της σελίδας μέχρι την ανανέωση ή τη διαγραφή. Η φωτογραφία δεν αποστέλλεται.',
-    'Use sample data only. Form fields stay in page memory until refresh or deletion. The photo is never uploaded.',
-    'gdpr-γκππδ',
-  ],
-  cookies: [
-    'Η εφαρμογή δεν ορίζει cookies. Οι εικόνες φορτώνονται από την ΕΝΑΚ. Ο εξωτερικός player του YouTube ενεργοποιείται όταν επιλέγεις αναπαραγωγή.',
-    'The prototype sets no cookies. Images load from ENAK. YouTube’s external player loads only after you select play.',
-  ],
-};
 function faqs(count = 7) {
   return [
     [
@@ -5149,19 +6963,6 @@ function faqs(count = 7) {
     .join('');
 }
 function infoPage(id) {
-  if (policies[id]) {
-    const [el, eng, path] = policies[id];
-    return (
-      pageTitle(L(id), L('legal')) +
-      '<div class="wrap reading pad"><div><p class="lead">' +
-      t(el, eng) +
-      '</p>' +
-      (path ? source(path, t('Επίσημο κείμενο', 'Original policy')) : '') +
-      '</div>' +
-      rowLinks(groups.legal.filter((x) => x !== id)) +
-      '</div>'
-    );
-  }
   if (['shoreDocs', 'poolDocs'].includes(id)) {
     const beach = id === 'shoreDocs',
       sid = beach ? 'beach' : 'pool';
@@ -5170,7 +6971,7 @@ function infoPage(id) {
       `<section class="wrap reading pad"><div><h3>${t('Πριν από τα μαθήματα', 'Before class')}</h3>
  ${join(t(['Ηλεκτρονική αίτηση', 'Πιστοποιητικά υγείας για την ηλικιακή σου ομάδα', 'Φωτοτυπία ταυτότητας', 'Καθαρή φωτογραφία προσώπου σε λευκό φόντο'], ['Online application', 'Health certificates for your age group', 'ID copy', 'Clear ID photo against a white background']), (s) => '<label class="tick"><input type="checkbox">' + s + '</label>')}
  <p>${t('Επιβεβαίωσε με τη γραμματεία τις απαιτούμενες ειδικότητες ιατρών και τον χρόνο ισχύος των πιστοποιητικών.', 'Confirm the required medical specialties and certificate validity period with the office.')}</p>
- ${source('απαιτούμενα-δικαιολογητικά-' + (beach ? 'ακτής' : 'πισίνας'), t('Αναλυτικές οδηγίες της σχολής', 'Full instructions'))}</div>${rowLinks([sid, 'registration', 'renew', 'contact'])}</section>`
+ ${source('απαιτούμενα-δικαιολογητικά-' + (beach ? 'ακτής' : 'πισίνας'), t('Αναλυτικές οδηγίες της σχολής', 'Full instructions'))}</div>${rowLinks([sid, 'registration', 'renew', 'student-privacy', 'training-terms', 'contact'])}</section>`
     );
   }
   const [n, el, eng, ids] = info[id] || [44, L(id), L(id)];
@@ -5191,9 +6992,14 @@ function infoPage(id) {
     extra =
       ext('https://lifeguards.hcg.gr/', t('Εξετάσεις Λιμενικού', 'Coast Guard portal')) +
       '<br>' +
-      source('απαιτούμενα-δικαιολογητικά-ακτής-2', t('Αναλυτικά δικαιολογητικά', 'Renewal checklist'));
+      source('απαιτούμενα-δικαιολογητικά-ακτής-2', t('Αναλυτικά δικαιολογητικά', 'Renewal checklist')) +
+      '<br>' + ext('https://www.gov.gr/el/services/1000805/adeia-nauagososte',t('Άδεια ναυαγοσώστη · gov.gr','Lifeguard licensing · gov.gr'));
   if (id === 'downloads')
     extra =
+      ext('https://www.gov.gr/el/services/1000805/adeia-nauagososte',t('Άδεια ναυαγοσώστη · gov.gr', 'Lifeguard licensing · gov.gr')) +
+      '<br>' +
+      ext('https://www.elinyae.gr/ethniki-nomothesia/ya-103992022-fek-2621b-3052022',t('Πισίνα · ΥΑ 10399/2022 και τροποποιήσεις','Pool · Decision 10399/2022 and amendments')) +
+      '<br>' +
       ext(pdfs[0], t('ΠΔ 71/2020 · PDF', 'Decree 71/2020 · PDF')) +
       '<br>' +
       ext(pdfs[5], t('Κατάλογος eShop · PDF', 'Shop catalogue · PDF'));
@@ -5204,20 +7010,20 @@ function infoPage(id) {
   if (id === 'rescue') extra = play(22, 'Ocean Heroes');
   return (
     cover(mark(), L(id), n) +
-    `<section class="wrap reading pad"><div><p class="lead">${introText(id,t(el, eng))}</p>${extra}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
+    `<section class="wrap reading pad"><div><p class="lead">${introText(id,t(el, eng))}</p>${extra}${pageGuide(id)}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
   );
 }
 function bookPage() {
   return (
     pageTitle('ENAK Books', t('Ψηφιακή βιβλιοθήκη', 'Digital library')) +
-    `<div class="wrap pad">${chips(['el', 'en', 'both'], (l) => ({ el: 'Ελληνικά', en: 'English', both: 'EL + EN' })[l], 'bookLang')}<p>${t('Εικονική αγορά ψηφιακών οδηγών · Χωρίς λήψη αρχείων', 'Digital guide purchase simulation · No file delivery')}</p><div class="cards books">${join(
+    `<div class="wrap pad">${chips(['el', 'en', 'both'], (l) => ({ el: 'Ελληνικά', en: 'English', both: 'EL + EN' })[l], 'bookLang')}<p>${t('Εικονική αγορά ψηφιακών οδηγών · Χωρίς λήψη αρχείων', 'Digital guide purchase simulation · No file delivery')}</p>${policyLinks(['books-terms','delivery','withdrawal'])}<div class="cards books">${join(
       books,
       ([code, el, eng, cents, bi], i) => {
         const fee = bookLanguage === 'both' && bi ? bi : cents;
         const coverImg = (c) => img(fileUrl(bookCovers[c]), c);
         return `<article><div>${i === 5 ? join(books.slice(0, 3), (b) => coverImg(b[0])) : coverImg(code)}</div><small>${code.toUpperCase()} · ${i === 5 ? 'EL' : bookLanguage === 'both' ? 'EL + EN' : bookLanguage.toUpperCase()}</small><h3>${bookLanguage === 'en' && i !== 5 ? eng : el}</h3>${fee ? btn('book:' + i, t('Αγορά Τώρα', 'Buy now') + ' · ' + money(fee), 'btn') : t('Σύντομα', 'Coming soon')}</article>`;
       },
-    )}</div>${source('enak-books', t('Στοιχεία εκδόσεων', 'Official editions'))}</div>`
+    )}</div>${pageGuide('books')}${source('enak-books', t('Στοιχεία εκδόσεων', 'Official editions'))}</div>`
   );
 }
 function eclass() {
@@ -5239,7 +7045,7 @@ function eclass() {
       ),
       link(signedIn ? 'profile' : 'login', (signedIn ? L('profile') : L('login')) + icon('right'), 'btn'),
     ) +
-    `<section class="wrap reading pad"><div>${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson')), i === 0))}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'profile'])}</aside></section>`
+    `<section class="wrap reading pad"><div>${pageGuide('eclass')}${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson')), i === 0))}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'account-terms', 'profile'])}</aside></section>`
   );
 }
 function testPage(id) {
@@ -5309,8 +7115,8 @@ function simpleForm(id) {
     pageTitle(L(id), L(quote ? 'services' : job || track ? 'career' : 'office')) +
     `<section class="wrap reading pad"><div>${warning()}<form id="other" autocomplete="off"><div class="fields">${fields}</div>
  ${track ? '' : '<label>' + t('Μήνυμα / ανάγκες', 'Message / requirements') + '<textarea rows="4" ' + (id === 'contact' ? 'required' : '') + '></textarea></label>'}
- <button class="btn">${track ? t('Έλεγχος', 'Look up') : quote ? t('Δες ενδεικτική προσφορά', 'Preview sample quote') : t('Δοκιμαστική υποβολή', 'Simulate submission')}</button></form></div>
- <aside><h3>${job ? L(id) : mark()}</h3><p>${id === 'hiring' ? t('Μόνο για εγκεκριμένες αιτήσεις.', 'Approved applicants only.') : job ? t('Δήλωσε τόπο και διαθεσιμότητα για τη συγκεκριμένη ειδικότητα.', 'Enter your location and availability for this role.') : t('Δευτέρα – Παρασκευή', 'Monday – Friday') + ' · 10:00–18:00'}</p><p>${officeAddress()}<br>${phone}<br>${email}</p>${officeMap()}${rowLinks(job ? ['career', 'status'] : ['faq', 'office'])}</aside></section>`
+ ${formPolicy(id)}<button class="btn">${track ? t('Έλεγχος', 'Look up') : quote ? t('Δες ενδεικτική προσφορά', 'Preview sample quote') : t('Δοκιμαστική υποβολή', 'Simulate submission')}</button></form></div>
+ <aside><h3>${job ? L(id) : mark()}</h3><p>${id === 'hiring' ? t('Μόνο για εγκεκριμένες αιτήσεις.', 'Approved applicants only.') : job ? t('Δήλωσε τόπο και διαθεσιμότητα για τη συγκεκριμένη ειδικότητα.', 'Enter your location and availability for this role.') : t('Δευτέρα – Παρασκευή', 'Monday – Friday') + ' · 10:00–18:00'}</p><p>${officeAddress()}<br>${phone}<br>${email}</p>${officeMap()}${pageGuide(id)}${rowLinks(job ? ['career', 'status'] : ['faq', 'office'])}</aside></section>`
   );
 }
 let demoRef = '';
@@ -5364,7 +7170,7 @@ function submitOther(form) {
   form.reset();
 }
 function siteResults() {
-  const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(L(id)));
+  const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(Object.hasOwn(legalDocs,id) ? policySearchText(id) : L(id)));
   const articleLinks = join(stories, (s, i) =>
     matches([tr(s.name),s.tags,s.excerpt].join(' ')) ? link(storyPath(s,i), esc(tr(s.name)) + icon('right')) : '',
   );
@@ -5381,6 +7187,8 @@ function missing() {
   );
 }
 function otherPage(id) {
+  if (id === 'legal') return policyIndex();
+  if (Object.hasOwn(legalDocs,id)) return policyPage(id);
   if (id === 'books') {
     filter = bookLanguage;
     return bookPage();
@@ -5409,6 +7217,7 @@ function otherPage(id) {
       warning() +
       btn('cart', cartLabel(), 'btn') +
       pickProgram() +
+      policyLinks(['training-terms','student-privacy','payment','refunds']) +
       '</section>'
     );
   if (id.startsWith('test') && labels[id]) return testPage(id);
@@ -5427,7 +7236,7 @@ function otherPage(id) {
   )
     return simpleForm(id);
   if (['videos', 'lessons', 'gallery', 'news', ...newsCategories].includes(id)) return mediaPage();
-  if (info[id] || groups[id] || policies[id] || ['shoreDocs', 'poolDocs'].includes(id)) return infoPage(id);
+  if (info[id] || groups[id] || ['shoreDocs', 'poolDocs'].includes(id)) return infoPage(id);
   return missing();
 }
 
@@ -5566,19 +7375,24 @@ function applicationStep() {
  ${field('sport', 'Ειδικότητα ΣΕΦΑΑ (ΤΕΦΑΑ)', 'Physical education speciality', 'text', draft.level === 'sports')}</div>
  <label>${t('Φωτογραφία ταυτότητας σε λευκό φόντο', 'ID photo on white background')} *<small>JPG, JPEG, PNG, HEIC · 5 MB</small>
  <input type="file" id="photo" accept=".jpg,.jpeg,.png,.heic" ${photo ? '' : 'required'}></label>
+ <small>${t('Δοκιμαστική φωτογραφία για τον φάκελο. Η άδεια προβολής ζητείται χωριστά.', 'Use a sample ID photo. Promotional use requires a separate choice.')}</small>
+ ${policyLinks(['student-privacy'],true)}
  ${photo ? '<div class="actions"><small>' + esc(photo.name) + '</small>' + btn('dropPhoto', t('Αφαίρεση', 'Remove'), 'line') + '</div>' : ''}
  <div class="fields">${field('facebook', 'Facebook', 'Facebook', 'text', false, '', '@username')}${field('invoice', 'Επιθυμείς τιμολόγιο;', 'Need an invoice?', yesno)}</div>
  ${draft.invoice === 'yes' ? `<h3>${t('Στοιχεία επιχείρησης', 'Company details')}</h3><div class="fields">${field('company', 'Επωνυμία', 'Company name')}${field('occupation', 'Επάγγελμα', 'Business activity')}${field('doy', 'ΔΟΥ', 'Tax office')}${field('address', 'Διεύθυνση επιχείρησης', 'Company address')}${field('vat', 'ΑΦΜ επιχείρησης', 'Business tax ID', 'text', true, afm)}${field('tel', 'Τηλέφωνο επιχείρησης', 'Company phone', 'tel', true, telpattern)}</div>` : ''}
  <h3>${t('Ενημερώσεις', 'Preferences')}</h3>
  ${field('news', 'Ενημερώσεις και προσφορές', 'Newsletter and offers', yesno, false)}
+ <small>${t('Η επιλογή είναι προαιρετική. Μπορείς να διαγραφείς από τον σύνδεσμο κάθε ενημερωτικού email.', 'Optional. You can unsubscribe from any newsletter email.')}</small>
  ${field('via', 'Πώς έμαθες για την ΕΝΑΚ;', 'How did you hear about us?', channels)}
  ${field('code', 'Εκπτωτικός κωδικός', 'Discount code', 'text', false)}<small>${t('Στη δοκιμή ο κωδικός καταγράφεται μόνο στην προεπισκόπηση.', 'In the demo the code only appears in your review.')}</small>
  ${field('comments', 'Σχόλια', 'Comments', 'textarea', false)}
+ <small>${t('Μη γράψεις στοιχεία υγείας ή ιατρικό ιστορικό στα σχόλια.', 'Do not enter health information in comments.')}</small>
  ${fold(t('Δήλωση συμμετοχής', 'Participation statement'), t('Η αίτηση αφορά ενήλικους. Η δήλωση καλύπτει την ακρίβεια των στοιχείων, την τήρηση του κανονισμού, την κολυμβητική ικανότητα, τη φυσική κατάσταση και την ενημέρωση για τους κινδύνους. Πρόκειται για περίληψη δοκιμής.', 'This adult application covers accuracy, school rules, swimming ability, fitness and awareness of risk. This is a demo summary.') + '<br>' + source('registration', t('Πλήρες κείμενο ΕΝΑΚ', 'Original declaration')))}
  ${tick('fit', t('Δηλώνω ότι πληρώ τις προϋποθέσεις συμμετοχής.', 'I meet the participation conditions.'))}
- ${tick('media', t('Επιτρέπω τη χρήση φωτογραφιών και βίντεο για προβολή.', 'I allow promotional use of photos and video.'), false)}
- ${tick('terms', t('Διάβασα τους όρους και την πολιτική απορρήτου και επιθυμώ να εγγραφώ.', 'I have read the terms and privacy policy and wish to enrol.'))}
- <small>${source('oroi-xrisis', L('terms'))} · ${source('gdpr-γκππδ', L('privacy'))}</small>`;
+ ${tick('media', t('Προαιρετικά, επιτρέπω τη χρήση εικόνας από το μάθημα στην ιστοσελίδα της ΕΝΑΚ.', 'Optional permission to feature class photos or videos on the ENAK website.'), false)}
+ ${policyLinks(['media-consent'],true)}
+ ${tick('terms', t('Διάβασα και αποδέχομαι τους όρους φοίτησης και την πολιτική αλλαγών του τμήματος.', 'I accept the enrolment terms and the course change policy.'))}
+ ${policyLinks(['training-terms','refunds','payment','student-privacy'],true)}`;
 }
 function sample() {
   if (step === 1)
@@ -5647,6 +7461,7 @@ function reviewStep() {
   return `<h3>${t('Η επιλογή σου', 'Your selection')}</h3>${join(basket, (it, i) => basketItem(it, i, false))}${btn('step:0', t('Αλλαγή προγράμματος', 'Change course'), 'line')}
  <h3>${t('Η αίτησή σου', 'Your application')}</h3>${detailsView()}
  <div class="actions">${btn('step:1', t('Αλλαγή στοιχείων', 'Edit details'), 'line')}${btn('step:2', t('Αλλαγή αίτησης', 'Edit application'), 'line')}</div>
+ ${policyLinks(['payment','refunds','withdrawal'],true)}
  ${tick('confirm', t('Επιβεβαιώνω την αίτηση και το ποσό για την εικονική αγορά.', 'I confirm the application and total for this simulation.'))}`;
 }
 function checkout(n) {
@@ -5678,7 +7493,7 @@ function paymentView(order = null, state = 'ready') {
     name = order?.name ?? basket.map((it) => offerName(it.k)).join(' · ');
   show(
     bar(t('Εικονική πληρωμή', 'Simulated payment')) +
-      `<div class="sheetbody">${warning()}<p class="over">Nexi · DEMO</p><h2>${money(amount)}</h2><p>${esc(name)}</p>
+      `<div class="sheetbody">${warning()}${policyLinks(order ? (order.name === L('quote') ? ['quote-terms'] : ['books-terms','delivery','withdrawal']) : ['payment','refunds'],true)}<p class="over">Nexi · DEMO</p><h2>${money(amount)}</h2><p>${esc(name)}</p>
  ${
    state === 'pending'
      ? '<p role="status">' + t('Ελέγχουμε την πληρωμή σου…', 'Checking payment…') + '</p>'
@@ -5813,7 +7628,7 @@ const navFeatures = {
   explore: ['gallery', 45],
   eclass: ['login', 76],
   support: ['contact', 94],
-  legal: ['payment', 47],
+  legal: ['legal', 47],
 };
 function accountLink() {
   const name = signedIn ? t('Ο χώρος μου', 'My space') : t('Σύνδεση', 'Sign in');
@@ -6576,6 +8391,7 @@ function applyFilter(id) {
 }
 function perform(a) {
   const [action, v, k, n] = a.split(':');
+  if (['policyToggle', 'policySection', 'policyPrint', 'downloadNotice'].includes(action)) return policyAction(action, v);
   const i = +v;
   switch (action) {
     case 'instructors':
@@ -6732,7 +8548,7 @@ document.addEventListener('click', (e) => {
     content.focus();
     return;
   }
-  if (target.hash?.startsWith('#/') && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+  if (target.target !== '_blank' && target.hash?.startsWith('#/') && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     e.preventDefault();
     closePanel();
     mega();
@@ -6760,6 +8576,7 @@ document.addEventListener('focusin', (e) => {
 });
 document.addEventListener('input', (e) => {
   const el = e.target;
+  if (el.id === 'policy-query') filterPolicies(el.value);
   if (el.id === 'query') {
     searchTerm = el.value;
     $('#filtered').innerHTML = page === 'search' || page === 'sitemap' ? siteResults() : mediaGrid();

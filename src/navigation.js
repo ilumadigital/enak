@@ -8,7 +8,7 @@ const navFeatures = {
   explore: ['gallery', 45],
   eclass: ['login', 76],
   support: ['contact', 94],
-  legal: ['payment', 47],
+  legal: ['legal', 47],
 };
 function accountLink() {
   const name = signedIn ? t('Ο χώρος μου', 'My space') : t('Σύνδεση', 'Sign in');
