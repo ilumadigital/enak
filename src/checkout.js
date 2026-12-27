@@ -18,6 +18,13 @@ const phases = () => [
   t('Πληρωμή', 'Payment'),
 ];
 function addItem(id, k, n) {
+  id=bookingRoute(id,k);
+  if (officeOnly(k) || !starts(id)[n]) {
+    closePanel();
+    visit('interest/'+id);
+    return;
+  }
+  if (k==='coastBoat') k='coast';
   draft.confirm = false;
   const old = basket.find((it) => it.k === k);
   if (old) {
@@ -32,11 +39,14 @@ function clashes() {
     basket.slice(i + 1).some((other) => offers[it.k].slice(2).some((p) => has(other.k, p))),
   );
 }
+function courseDate(it,id) {
+  return !it.id || it.id===id ? starts(id)[it.n] || '' : '';
+}
 function itemDates(it) {
   return offers[it.k]
     .slice(2)
     .map(
-      (id) => shortName(id) + ' · ' + dateText(schools[id].day + it.n * 7, true) + ' · ' + schools[id].time,
+      (id) => shortName(id) + ' · ' + formatISO(courseDate(it,id)),
     )
     .join('<br>');
 }
@@ -44,7 +54,7 @@ function basketItem(it, i, edit) {
   const s = schools[it.id],
     k = it.k;
   return `<article class="orderitem"><div class="orderhead">${img(s.img, shortName(it.id), '', true)}<div><small>${L(it.id)}</small><h3>${offerName(k)}</h3></div>${edit ? btn('remove:' + i, icon('close'), 'round', 'aria-label="' + t('Αφαίρεση', 'Remove') + ' ' + offerName(k) + '"') : ''}</div>
- ${edit ? `<div class="fields"><label>${t('Τμήμα ΕΝΑΚ', 'Programme')}<select data-change="k:${i}">${offerOptions(it.id, k)}</select></label><label>${t('Ημερομηνία', 'Date')}<select data-change="n:${i}">${slotOptions(it.id, it.n)}</select></label></div>` : ''}
+ ${edit ? `<div class="fields"><label>${t('Τμήμα ΕΝΑΚ', 'Programme')}<select data-change="k:${i}">${offerOptions(it.id, k, true)}</select></label><label>${t('Ημερομηνία', 'Date')}<select data-change="n:${i}">${slotOptions(it.id, it.n)}</select></label></div>` : ''}
  ${!edit || offers[k].length > 3 ? '<p>' + itemDates(it) + '</p>' : ''}
  ${has(k, 'pool') && edit ? `<label>${t('Έκπτωση στα δίδακτρα πισίνας · Με αποδεικτικό', 'Pool tuition discount · Proof required')}<select data-change="discount:${i}">${options(['', 'student', 'unemployed', 'family', 'uniform'], it.discount, (x) => ({ '': t('Χωρίς έκπτωση', 'No discount'), student: t('Φοιτητής', 'Student'), unemployed: t('Άνεργος', 'Unemployed'), family: t('Πολύτεκνος', 'Large family'), uniform: t('Ένστολος', 'Uniformed service') })[x])}</select></label>` : ''}
  ${fees(k, it.discount)}${feeNotes(k)}
@@ -86,6 +96,10 @@ const tick = (name, caption, required = true) =>
   `<label class="tick"><input type="checkbox" name="${name}" ${draft[name] ? 'checked' : ''} ${required ? 'required' : ''}><span>${caption}${required ? ' *' : ''}</span></label>`;
 const afm = 'inputmode="numeric" pattern="[0-9]{9}" maxlength="9"';
 const telpattern = 'pattern="[+]?[0-9 ]{7,18}"';
+function adultCutoff() {
+  const [year,m,d]=athensToday().split('-').map(Number);
+  return new Date(Date.UTC(year-18,m-1,Math.min(d,new Date(Date.UTC(year-18,m,0)).getUTCDate()))).toISOString().slice(0,10);
+}
 function studentStep() {
   const placeholder = t('ΚΕΦΑΛΑΙΑ ΕΛΛΗΝΙΚΑ', 'AS ON ID');
   return `${btn('example', t('Συμπλήρωση με δοκιμαστικά στοιχεία', 'Fill in sample details'), 'line')}
@@ -108,7 +122,7 @@ function studentStep() {
  ${field('first', 'Όνομα', 'First name', 'text', true, '', placeholder)}
  ${field('last', 'Επώνυμο', 'Last name', 'text', true, '', placeholder)}
  ${field('father', 'Όνομα πατρός', 'Father’s name', 'text', true, '', placeholder)}
- ${field('birth', 'Ημερομηνία γέννησης', 'Date of birth', 'date', true, 'min="1900-01-01" max="2008-12-25"')}
+ ${field('birth', 'Ημερομηνία γέννησης', 'Date of birth', 'date', true, 'min="1900-01-01" max="' + adultCutoff() + '"')}
  ${field('identity', 'Αρ. ταυτότητας ή διαβατηρίου', 'Identity or passport number', 'text', true, 'pattern="[^ ]+"', t('Χωρίς κενό', 'No spaces'))}
  ${field('tax', 'ΑΦΜ', 'Tax ID', 'text', true, afm, t('9 ψηφία', '9 digits'))}</div>
  <h3>${t('Κατοικία & επικοινωνία', 'Address and contact')}</h3><div class="fields">
@@ -354,8 +368,8 @@ function printDoc(type) {
         email +
         '</p><p>' +
         t(
-          'Ενδεικτικές ενάρξεις Ιανουαρίου 2027, ώρα Ελλάδας. Επιβεβαίωσε χώρους και ώρες με τη γραμματεία.',
-          'Indicative start times for January 2027, Athens time. Confirm venues and times with the office.',
+          'Επιβεβαίωσε χώρους και ώρες με τη γραμματεία.',
+          'Confirm venues and times with the office.',
         ) +
         '</p>') +
     warning();
@@ -365,14 +379,13 @@ function calendar() {
   let data = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ENAK//Demo//EL\r\n';
   for (const it of receipt.items)
     for (const id of offers[it.k].slice(2)) {
-      const s = schools[id];
-      const day = s.day + 7 * it.n;
-      const dt = '202701' + day + 'T' + String(parseInt(s.time) - 2).padStart(2, '0') + '0000Z';
+      const dt = courseDate(it,id).replaceAll('-','');
+      if (!dt) continue;
       data +=
         'BEGIN:VEVENT\r\nUID:' +
         id +
         receipt.code +
-        '@demo.invalid\r\nDTSTAMP:20261225T090000Z\r\nDTSTART:' +
+        '@demo.invalid\r\nDTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g,'') + '\r\nDTSTART;VALUE=DATE:' +
         dt +
         '\r\nSUMMARY:DEMO ' +
         L(id) +

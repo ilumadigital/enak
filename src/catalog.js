@@ -5,7 +5,7 @@ const tr = (x) => (Array.isArray(x) ? t(...x) : x);
 const title = () => t('Ελληνική Ναυαγοσωστική Ακαδημία', 'Hellenic Lifeguard Academy');
 const mark = () => t('ΕΝΑΚ', 'HLAC');
 const demo = () =>
-  t('Ενδεικτικές τιμές και τμήματα · Δοκιμαστική εγγραφή', 'Sample prices and dates · Demo enrolment');
+  t('Επιβεβαίωσε τιμή και έναρξη με τη γραμματεία · Δοκιμαστική εγγραφή', 'Confirm fees and dates with the office · Demo enrolment');
 const money = (n) =>
   new Intl.NumberFormat(en ? 'en-IE' : 'el-GR', {
     style: 'currency',
@@ -71,6 +71,7 @@ const labels = {
   faq: ['Συχνές ερωτήσεις', 'FAQ'],
   sitemap: ['Χάρτης ιστοτόπου', 'Sitemap'],
   search: ['Αναζήτηση', 'Search'],
+  ...academyLabels,
   ...Object.fromEntries(Object.entries(legalDocs).map(([id,doc]) => [id,doc.title])),
   legal: ['Όροι και πολιτικές', 'Terms and policies'],
   announcements: ['Ανακοινώσεις', 'Notices'],
@@ -80,9 +81,9 @@ const labels = {
 };
 const L = (id) => tr(labels[id] || id);
 const groups = {
-  schools: ['beach', 'pool', 'aid', 'boat', 'swim', 'classes', 'compare', 'registration'],
-  academy: ['history', 'team', 'rescue', 'world', 'certificates', 'facilities'],
-  services: ['coverage', 'hotels', 'municipal', 'business', 'quote'],
+  schools: ['beach', 'pool', 'aid', 'boat', 'swim', 'classes', 'compare', 'registration', 'pathway', 'finder', 'costs'],
+  academy: ['history', 'team', 'rescue', 'world', 'certificates', 'facilities', 'reviews', 'projects'],
+  services: ['coverage', 'hotels', 'municipal', 'business', 'quote', 'eventCover', 'raceCover', 'hotelStaff'],
   office: [
     'registration',
     'documents',
@@ -94,12 +95,11 @@ const groups = {
     'testPool',
     'testBoat',
     'evaluation',
-    'survey',
-  ],
+    'survey', 'helpDesk', 'checklist', 'renewal'],
   career: ['jobsBeach', 'jobsPool', 'teach', 'hiring', 'status'],
   explore: ['gallery', 'videos', 'lessons', 'news', 'events', 'training', 'features', 'tips'],
   eclass: ['books', 'shop', 'login', 'profile', 'downloads'],
-  support: ['contact', 'faq', 'announcements', 'search', 'sitemap'],
+  support: ['contact', 'faq', 'announcements', 'search', 'sitemap', 'interest'],
   legal: ['training-terms', 'student-privacy', 'privacy', 'cookies', 'terms', 'refunds', 'payment', 'shop-terms'],
 };
 const schools = {
@@ -108,8 +108,6 @@ const schools = {
     more: 49,
     duration: ['3 εβδομάδες', '3 weeks'],
     place: ['Καλλιθέα & ακτή', 'Kallithea & beach'],
-    day: 11,
-    time: '10:00',
     people: [3, 10, 11],
     film: 18,
     intro: [
@@ -131,8 +129,6 @@ const schools = {
     more: 62,
     duration: ['4 ημέρες', '4 days'],
     place: ['Καλλιθέα & πισίνα', 'Kallithea & pool'],
-    day: 11,
-    time: '16:00',
     people: [3, 10, 11],
     film: 9,
     intro: [
@@ -144,8 +140,8 @@ const schools = {
       'Set up a station, practise surveillance, work with rescue equipment and rehearse approaches and pool exits.',
     ],
     award: [
-      'Προετοιμασία για την εξέταση και το πτυχίο ναυαγοσώστη πισίνας. Στο σύνολο περιλαμβάνονται εξέταστρα 50 €.',
-      'Prepare for the pool lifeguard examination and qualification. The total includes a €50 examination fee.',
+      'Προετοιμασία για την εξέταση και το πτυχίο ναυαγοσώστη πισίνας. Στο σύνολο περιλαμβάνονται τα εξέταστρα.',
+      'Prepare for the pool lifeguard examination and qualification. The total includes the examination fee.',
     ],
     options: ['poolOnly', 'poolAid', 'full'],
   },
@@ -154,8 +150,6 @@ const schools = {
     more: 42,
     duration: ['7 ώρες', '7 hours'],
     place: ['Καλλιθέα', 'Kallithea'],
-    day: 12,
-    time: '10:00',
     people: [4, 5, 7],
     film: 38,
     intro: [
@@ -177,8 +171,6 @@ const schools = {
     more: 80,
     duration: ['Θεωρία & πρακτική', 'Theory & practice'],
     place: ['Αττική', 'Attica'],
-    day: 13,
-    time: '11:00',
     people: [8],
     film: 13,
     intro: [
@@ -200,8 +192,6 @@ const schools = {
     more: 64,
     duration: ['Ανά συνάντηση', 'Per session'],
     place: ['Κολυμβητήριο', 'Swimming pool'],
-    day: 14,
-    time: '17:00',
     people: [4, 10, 11],
     film: 5,
     intro: [
@@ -226,14 +216,14 @@ const offers = {
   greek: [['Πρώτες Βοήθειες · ΕΝΑΚ', 'First Aid · ENAK'], 8000, 'aid'],
   efr: [['Πρώτες Βοήθειες · Διεθνές EFR', 'First Aid · International EFR'], 14000, 'aid'],
   double: [['Ελληνικό + EFR', 'Greek + EFR'], 14000, 'aid'],
-  children: ['EFR Care for Children', 14000, 'aid'],
+  children: ['EFR Care for Children', null, 'aid'],
   full: [['Ακτή + Πισίνα + Α΄ Βοήθειες', 'Beach + Pool + First Aid'], 78000, 'beach', 'pool', 'aid'],
   poolAid: [['Πισίνα + Α΄ Βοήθειες', 'Pool + First Aid'], 44000, 'pool', 'aid'],
   boatOnly: [['Ταχύπλοο', 'Powerboat'], 38000, 'boat'],
   coastBoat: [['Ακτή + Ταχύπλοο', 'Beach + Powerboat'], 72000, 'beach', 'boat'],
-  start: [['Κολύμβηση · Αρχάριοι', 'Swimming · Beginners'], 3500, 'swim'],
-  tech: [['Κολύμβηση · Τεχνική & αντοχή', 'Swimming · Technique & stamina'], 3500, 'swim'],
-  prep: [['Κολύμβηση · Προετοιμασία εξετάσεων', 'Swimming · Exam preparation'], 3500, 'swim'],
+  start: [['Κολύμβηση · Αρχάριοι', 'Swimming · Beginners'], null, 'swim'],
+  tech: [['Κολύμβηση · Τεχνική & αντοχή', 'Swimming · Technique & stamina'], null, 'swim'],
+  prep: [['Κολύμβηση · Προετοιμασία εξετάσεων', 'Swimming · Exam preparation'], null, 'swim'],
 };
 const people = [
   ['Νίκος Γιοβανίδης', 'Nikos Giovanidis', 'Διευθυντής', 'Director'],

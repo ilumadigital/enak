@@ -278,12 +278,14 @@ function mountGuide() {
   guide.setAttribute('aria-hidden', 'true');
   content.append(guide);
   const parts = [
+    ['.academy-home', t('Επιλογή', 'Start here')],
     ['.choose', L('schools')],
     ['#dates', L('classes')],
     ['.water', t('Εκπαίδευση', 'Training'), true],
     ['.gear', t('Εξοπλισμός', 'Equipment')],
     ['.instructors', t('Εκπαιδευτές', 'Instructors')],
     ['.cover', 'Rescue Team', true],
+    ['.trust', t('Αξιολογήσεις', 'Reviews')],
     ['.home-stories', t('Ιστορίες', 'Stories')],
     ['.faq', t('Ερωτήσεις', 'FAQ')],
   ].map(([selector, title, dark]) => {

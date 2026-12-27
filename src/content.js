@@ -54,6 +54,7 @@ async function loadContent() {
       cmsFiles.set(Number(m.id),m);
     }
     for (const d of data.entries) {
+      applyChapter(d);
       if (d.kind === 'page') cmsIntros.set(d.lang + '/' + d.target,d.intro);
       if (d.kind !== 'article' || !newsCategories.includes(d.target)) continue;
       const coverId = Number(d.cover);
@@ -62,5 +63,34 @@ async function loadContent() {
         pic:cmsFiles.get(coverId)?.mime?.startsWith('image/') ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
       });
     }
+    tuition=loadCatalogue();
   } catch { /* Use the original build if the CMS is unavailable. */ }
+}
+
+let journalSource;
+async function readJournal(box) {
+  const idx=Number(box.dataset.story);
+  try {
+    journalSource??=new Response(
+      new Blob([Uint8Array.from(atob(packedArchive),c=>c.charCodeAt(0))]).stream()
+        .pipeThrough(new DecompressionStream('gzip'))
+    ).json();
+    const pair=(await journalSource)[idx];
+    if (!box.isConnected) return;
+    const lang=en&&pair.en?'en':'el', doc=pair[lang];
+    const label=t('Από το αρχείο της ΕΝΑΚ','From the ENAK archive')+' · '+stories[idx].date;
+    box.innerHTML=eye(label)+'<p class="notice">'+
+      t('Το κείμενο αποτυπώνει την εποχή της δημοσίευσης. Έλεγξε τις σημερινές απαιτήσεις, προθεσμίες και οδηγίες ασφάλειας με τους αρμόδιους φορείς.',
+        'This text reflects its original publication date. Confirm current requirements, dates and safety advice with the relevant authorities.')+'</p>'+
+      (en&&!pair.en?'<p>The full archived text is available in Greek.</p>':'')+
+      '<div lang="'+lang+'"><h2>'+esc(doc.title)+'</h2>'+join(doc.lines,s=>{
+        if (s.startsWith('# ')) return '<h3>'+esc(s.slice(2))+'</h3>';
+        return '<p>'+esc(s)+'</p>';
+      })+'</div>'+
+      (doc.links.length?fold(t('Παραπομπές άρθρου','Article references'),
+        join(doc.links,(url,i)=>'<p>'+ext(url,(i+1)+' · '+esc(new URL(url).hostname))+'</p>')):'');
+  } catch {
+    if (box.isConnected) box.innerHTML=onAcademyDomain?more('contact'):
+      ext(stories[idx].url,t('Άρθρο στο enak.gr','Article on enak.gr'));
+  }
 }

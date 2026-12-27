@@ -6,12 +6,12 @@ function createStudent(items, email, code) {
       offers[it.k].slice(2).map((id) => ({
         id,
         offer: it.k,
-        day: schools[id].day + it.n * 7,
+        day: courseDate(it,id),
         approved: false,
         done: [false, false],
       })),
     )
-    .sort((a, b) => a.day - b.day);
+    .sort((a, b) => (a.day||'z').localeCompare(b.day||'z'));
   return { courses, email, code };
 }
 function exampleStudent() {
@@ -144,7 +144,7 @@ function studentPage() {
  </section>`;
 }
 function shortDate(c) {
-  return dateText(c.day) + ' · ' + schools[c.id].time;
+  return formatISO(c.day);
 }
 function courseName(c) {
   return `<div><strong>${L(c.id)}</strong><small>${offerName(c.offer)}</small></div>`;
@@ -190,7 +190,7 @@ function toggleAccess(id) {
   content.innerHTML = studentPage();
 }
 function scheduleTab() {
-  return `<h2>${t('Ενάρξεις τμημάτων', 'Course start dates')}</h2><p>${t('Ενδεικτικές ώρες Ελλάδας για τον Ιανουάριο 2027.', 'Sample dates for January 2027, Athens time.')}</p>
+  return `<h2>${t('Ενάρξεις τμημάτων', 'Course start dates')}</h2><p>${t('Επιβεβαίωσε ημερομηνίες και ώρες με τη γραμματεία.', 'Confirm dates and times with the office.')}</p>
  ${join(
    student.courses,
    (c) => `<div class="student-row schedule-row">

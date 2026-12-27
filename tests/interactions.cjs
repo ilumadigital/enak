@@ -110,7 +110,7 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   await act('close');
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   await p.waitForSelector('.water.scrub');
-  assert.equal(await p.locator('.guide-leg').count(), 8);
+  assert.equal(await p.locator('.guide-leg').count(), 10);
   assert.equal(await p.locator('.guide-leg.inverse').count(), 2);
   assert(
     await p.evaluate(
@@ -134,6 +134,7 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
       progress.slice(1, 5).every((v, i) => v > progress[i]) &&
       progress[5] < progress[4] &&
       progress[6] === 0,
+    JSON.stringify(progress),
   );
   for (const selector of ['.choose', '.water', '.gear']) {
     await p.evaluate(

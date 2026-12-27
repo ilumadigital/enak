@@ -48,6 +48,7 @@ const icon = (id) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
 const btn = (a, txt, cls = '', attrs = '') =>
   `<button type="button" class="${cls}" data-act="${a}" ${attrs}>${txt}</button>`;
+const onAcademyDomain = /^(?:www\.)?enak\.gr$/.test(location.hostname);
 const hosted = location.protocol === 'https:' || location.protocol === 'http:';
 const link = (id, txt = L(id), cls = '') =>
   hosted && /^(login|profile)(\/|$)/.test(id)
@@ -80,12 +81,6 @@ const shortName = (id) =>
           : L(id);
 const play = (i, txt = t('Δες την ταινία', 'Watch the film')) =>
   btn('film:' + i, '<i class="play"></i>' + txt, 'film');
-const dateText = (day, mini = false) =>
-  new Intl.DateTimeFormat(en ? 'en-GB' : 'el-GR', {
-    day: 'numeric',
-    month: mini ? 'short' : 'long',
-    ...(!mini ? { year: 'numeric' } : {}),
-  }).format(new Date(2027, 0, day));
 const officeAddress = () => t('Μαντζαγριωτάκη 72, Καλλιθέα 176 72', '72 Mantzagriotaki St, Kallithea 176 72');
 const officeMap = () =>
   ext(

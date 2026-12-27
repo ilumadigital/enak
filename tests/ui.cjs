@@ -15,6 +15,13 @@ const errors = [],
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   try {
     const p = await browser.newPage({ locale: 'el-GR', reducedMotion: 'reduce' });
+    // Pin the intake date without changing the browser animation clock.
+    await p.addInitScript(()=>{
+      const OriginalDate=window.Date;
+      window.Date=class extends OriginalDate {
+        constructor(...args){super(...(args.length?args:['2026-12-28T10:00:00Z']));}
+      };
+    });
     p.on('pageerror', (e) => {
       errors.push(e.message);
       console.error(e.stack);
@@ -299,9 +306,9 @@ const errors = [],
     await act('close');
     await go('aid');
     await p.selectOption('#offer', 'double');
-    await p.selectOption('#slot', '2');
+    await p.selectOption('#slot', '1');
     await click('.fixedbuy button');
-    assert.deepEqual(await p.evaluate(() => [basket[0].n, total()]), [2, 14000]);
+    assert.deepEqual(await p.evaluate(() => [basket[0].n, total()]), [1, 14000]);
     await act('close');
     await act('lang');
     await p.waitForSelector('html[lang="en"]');

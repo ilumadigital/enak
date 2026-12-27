@@ -1,5 +1,6 @@
 let disposeMotion, disposeGuide, disposeHero;
 function render() {
+  endPractice();
   disposeHero?.();
   disposeMotion?.();
   disposeGuide?.();
@@ -11,6 +12,11 @@ function render() {
   activeMenu = '';
   filter = 'all';
   searchTerm = '';
+  if (hosted && /^\/first-aid\/?$/.test(location.pathname)) {
+    const lang=new URLSearchParams(location.search).get('lang')==='en'?'en/':'';
+    const target=location.hash==='#workplace-first-aid'?'business':'aid';
+    history.replaceState(null,'','/#/'+lang+target);
+  }
   let path = location.hash.replace(/^#\/?/, '');
   try {
     path = decodeURIComponent(path);
@@ -53,8 +59,11 @@ function render() {
             : schools[page]
               ? schoolPage(page)
               : otherPage(page);
+  refreshPlan();
   const copy = document.querySelector('.native-copy');
   if (copy) loadBody(currentStory(part),copy);
+  const article=$('.archive-body');
+  if (article) readJournal(article);
   scrollTo({ top: 0, behavior: 'instant' });
   if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
   if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
@@ -87,6 +96,16 @@ function perform(a) {
   if (['policyToggle', 'policySection', 'policyPrint', 'downloadNotice'].includes(action)) return policyAction(action, v);
   const i = +v;
   switch (action) {
+    case 'find':
+      $('#finder').innerHTML=finderStep(v?v.split(','):[]);
+      $('#finder h2').focus();
+      break;
+    case 'study':
+      practiceAction(v,k);
+      break;
+    case 'guideBook':
+      $('#book-'+i).scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+      break;
     case 'instructors':
       moveFaculty(v);
       break;
@@ -205,19 +224,24 @@ function perform(a) {
       toggleLesson(v, +k);
       break;
     case 'answer':
-      $('#result').textContent = v === 'yes' ? t('Σωστά!', 'Correct!') : t('Δοκίμασε ξανά.', 'Try again.');
+      $('#result-'+k).textContent = v === 'yes' ? t('Σωστά!', 'Correct!') : t('Δοκίμασε ξανά.', 'Try again.');
       break;
     case 'accept':
       paymentView({ name: L('quote'), amount: 50000 });
       break;
-    case 'bookLang':
+    case 'bookLang': {
+      const current=val('book-topic');
       bookLanguage = v;
       content.innerHTML = otherPage('books');
+      $('#book-topic').value=current;
+      planInput($('#book-topic'));
       break;
+    }
     case 'book': {
       const [code, el, eng, cents, bi] = books[i];
+      if (!cents || (bookLanguage==='both'&&!bi)) return;
       paymentView({
-        name: bookLanguage === 'en' && i !== 5 ? eng : el,
+        name: bookLanguage === 'en' ? eng : el,
         amount: bookLanguage === 'both' && bi ? bi : cents,
       });
       break;
@@ -269,6 +293,7 @@ document.addEventListener('focusin', (e) => {
 });
 document.addEventListener('input', (e) => {
   const el = e.target;
+  planInput(el);
   if (el.id === 'policy-query') filterPolicies(el.value);
   if (el.id === 'query') {
     searchTerm = el.value;
@@ -276,20 +301,22 @@ document.addEventListener('input', (e) => {
   }
   if (el.form?.id === 'enrol' && el.name && el.name !== 'confirm') draft.confirm = false;
   if (el.form?.id === 'enrol' && el.name) draft[el.name] = el.type === 'checkbox' ? el.checked : el.value;
-  if (el.name === 'to') el.setCustomValidity('');
+  if (el.name==='from'||el.name==='to') el.form.elements.to?.setCustomValidity('');
 });
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.dataset.change) updateItem(el.dataset.change, el.value);
   if (el.id === 'offer' || el.id === 'slot') {
+    const prior=bookingRoute(page,selectedOffer);
     selectedOffer = $('#offer').value;
-    slot = +$('#slot').value;
+    const route=bookingRoute(page,selectedOffer);
+    slot = prior===route ? +$('#slot').value : 0;
     const facts = $$('.facts strong');
-    facts[2].textContent = dateText(schools[page].day + 7 * slot);
-    facts[3].textContent = money(price(selectedOffer));
+    facts[2].textContent = startLabel(route,slot);
+    facts[3].textContent = displayPrice(selectedOffer);
     $('#booking').innerHTML = booking(page);
     $('.fixedbuy').innerHTML = bottomBuy(page);
-    $('.school-top .actions .btn').dataset.act = 'buy:' + page + ':' + selectedOffer + ':' + slot;
+    $('.school-top .actions .btn').outerHTML = buy(page,selectedOffer,slot);
     $('#' + el.id).focus({ preventScroll: true });
   }
   if (el.form?.id === 'enrol' && ['invoice', 'level'].includes(el.name)) {
