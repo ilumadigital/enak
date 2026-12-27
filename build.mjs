@@ -13,9 +13,27 @@ const fonts = source('fonts.css').replaceAll(
 );
 // Treat original policy text as inert data, including any literal closing script tags.
 const originals = JSON.parse(source('legal-originals.json'));
+function validBlock(row) {
+  return row && /^(?:p|title|heading|bullet|[1-9]\d*)$/.test(row.kind)
+    && Array.isArray(row.runs) && row.runs.length > 0
+    && row.runs.every(part => part && typeof part.text === 'string'
+      && (part.strong === undefined || part.strong === true)
+      && (part.href === undefined || (typeof part.href === 'string' &&
+        /^(?:https?:\/\/|mailto:|tel:\+?\d)/i.test(part.href))));
+}
 if (!originals || Array.isArray(originals) || typeof originals !== 'object' ||
-    Object.values(originals).some(v => typeof v !== 'string')) throw Error('Invalid original policy text');
-const compiledOriginals = 'const policyOriginals = ' + JSON.stringify(originals).replaceAll('<','\\u003c') + ';';
+    Object.values(originals).some(rows => !Array.isArray(rows) || !rows.length || !rows.every(validBlock)))
+  throw Error('Invalid original policy text');
+const schoolOriginals = JSON.parse(source('school-originals.json'));
+for (const {versions} of Object.values(schoolOriginals)) {
+  if (versions.length !== 2 || versions[0].entries.length !== versions[1].entries.length ||
+      versions.some(({url, entries}) => !url.startsWith('https://enak.gr/') || !entries.length ||
+        entries.some(({title, runs}) => !title || !validBlock({kind:'p', runs}))))
+    throw Error('Invalid original school text');
+}
+const inlineData = data => JSON.stringify(data).replaceAll('<','\\u003c');
+const compiledOriginals = 'const policyOriginals = ' + inlineData(originals)
+  + ';\nconst schoolOriginals = ' + inlineData(schoolOriginals) + ';';
 const js = [
   'tube',
   'media',

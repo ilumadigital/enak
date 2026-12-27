@@ -41,16 +41,66 @@ function policySources(id) {
 }
 // Related links are not the source text of another policy. Never insert store terms into enrolment.
 function originalPolicies(id) {
-  if (!['privacy', 'student-privacy', 'shop-terms', 'shop-payment', 'shop-delivery', 'shop-returns'].includes(id)) return [];
+  if (!['privacy', 'student-privacy', 'books-terms', 'shop-terms', 'shop-payment', 'shop-delivery', 'shop-returns'].includes(id)) return [];
   return policySources(id).filter(([url]) => Object.hasOwn(policyOriginals,url) &&
     !(en && url.startsWith('https://shop.enak.gr/')));
 }
+const originalText = row => join(row.runs, run => run.text);
 function policySearchText(id) {
   const doc = legalDocs[id];
   return [L(id), tr(doc.summary), ...doc.sections.flat().map(tr),
-    ...originalPolicies(id).map(([url]) => policyOriginals[url])].join(' ');
+    ...originalPolicies(id).map(([url]) => policyOriginals[url].map(originalText).join(' '))].join(' ');
 }
-function policyNotice() {
+function originalRuns(runs, heading = false) {
+  return join(runs, run => {
+    const label = run.strong && !heading ? '<strong>' + esc(run.text) + '</strong>' : esc(run.text);
+    return run.href ? ext(run.href, label, '') : label;
+  });
+}
+function originalDocument(rows, index) {
+  const topics = [];
+  let html = '', list = '';
+  const endList = () => {
+    if (list) html += '</' + list + '>';
+    list = '';
+  };
+  rows.forEach((row, i) => {
+    const { kind, runs } = row;
+    const tag = kind === 'bullet' ? 'ul' : /^\d+$/.test(kind) ? 'ol' : '';
+    if (tag !== list) {
+      endList();
+      list = tag;
+      if (list) html += '<' + tag + '>';
+    }
+    const topic = kind === 'heading' || (tag === 'ol' && runs.every(r => r.strong || !r.text.trim()));
+    const text = originalRuns(runs, topic || kind === 'title');
+    let block = text;
+    if (topic) {
+      const anchor = 'topic-' + index + '-' + i;
+      topics.push(btn('policySection:' + anchor, esc(originalText(row))));
+      block = '<h3 tabindex="-1" id="policy-' + anchor + '">' + text + '</h3>';
+    } else if (kind === 'title') {
+      block = '<h3 class="original-title">' + text + '</h3>';
+    } else if (!tag) block = '<p>' + text + '</p>';
+    if (tag) {
+      const number = tag === 'ol' ? ' value="' + kind + '"' : '';
+      html += '<li' + number + '>' + block + '</li>';
+    } else html += block;
+  });
+  endList();
+  const contents = topics.length > 2
+    ? '<div class="original-contents">' + fold(t('Ενότητες πρωτοτύπου','Original sections') + ' · ' + topics.length,topics.join('')) + '</div>' : '';
+  return contents + '<div class="original-body" lang="' + (en?'en':'el') + '">' + html + '</div>';
+}
+function policyNotice(count = 0) {
+  if (count) return `<div class="policy-note">${icon('document')}<div>
+    <strong>${t('Αρχείο της ΕΝΑΚ · 25.12.2026','ENAK archive · 25 December 2026')}</strong>
+    ${t('Το πρωτότυπο παρατίθεται όπως δημοσιεύτηκε. Οι επεξηγήσεις που ακολουθούν είναι προσχέδιο προς έλεγχο.', 'The original is reproduced as published. The notes that follow are a draft for review.')}
+    ${btn('policySection:' + count, t('Πήγαινε στις επεξηγήσεις','Skip to the notes') + icon('down'), 'policy-skip')}
+    </div></div>`;
+  if (page === 'legal') return `<div class="policy-note">${icon('document')}<div>
+    <strong>${t('Πώς διαβάζεις τα κείμενα','Reading these documents')}</strong>
+    ${t('Η ένδειξη «Πρωτότυπο» σημαίνει ότι θα βρεις ολόκληρο το κείμενο από το αρχείο της ΕΝΑΚ. Οι επεξηγήσεις και οι νέες πολιτικές είναι προσχέδια προς έλεγχο.', '“Original” marks a complete text from the ENAK archive. The explanatory notes and new policies are drafts for review.')}</div></div>`;
   return `<div class="policy-note">${icon('document')}<div><strong>${t('Προσχέδιο προς έλεγχο','Draft for review')}</strong>
   ${t('Η προεπισκόπηση δεν δέχεται πραγματικές εγγραφές, πληρωμές ή αιτήματα. Για συναλλαγές, έλεγξε τους όρους που σου δίνει η ΕΝΑΚ.', 'This preview does not process applications, payments or requests. Check the terms supplied by ENAK for your transaction.')}</div></div>`;
 }
@@ -74,7 +124,7 @@ function policyIndex() {
   <div class="policy-count" aria-live="polite"></div>
   <div class="policy-groups">${join(policyGroups, ([name, symbol, ids], i) =>
     `<section><div class="policy-band">${icon(symbol)}<span>${policyNumber(i)}</span></div>
-      <h2>${tr(name)}</h2>${join(ids,id => link(id,L(id)+icon('right'),'policy-item'))}</section>`)}
+      <h2>${tr(name)}</h2>${join(ids,id => link(id,'<span>'+L(id)+(originalPolicies(id).length?'<small>'+t('Πρωτότυπο','Original')+'</small>':'')+'</span>'+icon('right'),'policy-item'))}</section>`)}
   </div><div class="policy-help"><strong>${t('Χρειάζεσαι βοήθεια;', 'Need help?')}</strong>${phone} ${email}</div></div></div>`;
 }
 function filterPolicies(value) {
@@ -104,7 +154,9 @@ function policyPage(id) {
   const sources = policySources(id);
   const originals = originalPolicies(id);
   const sections = doc.sections.map(([h,b])=>[tr(h),tr(b),false]);
-  for (const [url, title] of originals) sections.unshift([title,policyOriginals[url],true]);
+  sections.unshift(...originals.map(([url, title]) => [
+    originals.length > 1 ? title : t('Πρωτότυπο κείμενο','Original text'), policyOriginals[url], true,
+  ]));
   const related = linkedPolicies[id] || ids.filter(k=>k!==id);
   const nav = t('Σε αυτή τη σελίδα','On this page');
   return `<div class="policy-page wrap pad">
@@ -116,11 +168,11 @@ function policyPage(id) {
       ${join(sections,([heading],i)=>btn('policySection:' + i, '<span>'+policyNumber(i)+'</span>'+esc(heading)))}
     </nav><div class="policy-sources"><h2>${t('Πηγές και σύνδεσμοι','Sources and links')}</h2>
     ${join(sources,([url,title])=>ext(url,title+icon('right'),'policy-external'))}</div></div></aside>
-    <article>${policyNotice()}
+    <article>${policyNotice(originals.length)}
     ${join(sections,([heading,body,original],i)=>`<section id="policy-${i}" tabindex="-1">
-    ${original?eye(t('Πρωτότυπο κείμενο','Original text')):i===originals.length&&originals.length?eye(t('Επεξηγήσεις','Explanatory notes')):''}
+    ${i===originals.length&&originals.length?eye(t('Επεξηγήσεις · προσχέδιο','Explanatory notes · draft')):''}
     <h2><span>${policyNumber(i)}</span>${esc(heading)}</h2>
-    ${original?'<div class="original-body">'+esc(body)+'</div>':'<p>'+policyParagraph(body)+'</p>'}
+    ${original?originalDocument(body,i):'<p>'+policyParagraph(body)+'</p>'}
     ${id==='withdrawal' && i===sections.length-1 ? btn('downloadNotice',t('Αποθήκευση υποδείγματος (.txt)','Save sample notice (.txt)'),'line'):''}</section>`)}
     <div class="policy-related"><h2>${t('Σχετικά κείμενα','Related documents')}</h2>
     ${join(related,k=>link(k,L(k)+icon('right'),'policy-item'))}${link('legal', L('legal')+icon('right'),'policy-item')}</div>

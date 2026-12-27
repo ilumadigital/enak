@@ -357,8 +357,28 @@ const pageGuides = {
     ]
   ]
 };
+function guideSearchText(id) {
+  const guide = Object.hasOwn(pageGuides,id) ? pageGuides[id].flat().map(tr) : [];
+  const original = Object.hasOwn(schoolOriginals,id) ? tr(schoolOriginals[id].versions).entries : [];
+  return [L(id), ...guide, ...original.flatMap(row => [row.title, originalText(row)])].join(' ');
+}
+function schoolExtract(id, directory = false) {
+  if (!Object.hasOwn(schoolOriginals,id)) return '';
+  const {faq, versions} = schoolOriginals[id];
+  const {entries, url} = tr(versions);
+  const title = directory ? L(id) : faq ? t('Συχνές ερωτήσεις','Frequently asked questions') : '';
+  const label = directory ? '<h2>' + title + '</h2>' : title ? '<h3>' + title + '</h3>' : '';
+  const body = join(entries, ({title, runs}) => {
+    const answer = '<p>' + originalRuns(runs) + '</p>';
+    return faq ? fold(esc(title), answer) : '<div class="archive-entry"><h3>' + esc(title) + '</h3>' + answer + '</div>';
+  });
+  const credit = directory ? more(id, t('Δες τη σελίδα','Explore this topic'))
+    : ext(url, t('Πηγή · ΕΝΑΚ', 'Source · ENAK') + icon('right'), 'archive-credit');
+  return '<div class="school-extract' + (id === 'history' ? ' archive-timeline' : '') + '">' + label + body + credit + '</div>';
+}
 function pageGuide(id) {
   if (!Object.hasOwn(pageGuides,id)) return '';
   return '<div class="guide-copy">' + join(pageGuides[id], ([heading,body]) =>
-    '<section><h3>'+esc(tr(heading))+'</h3><p>'+esc(tr(body))+'</p></section>') + '</div>';
+    '<section><h3>'+esc(tr(heading))+'</h3><p>'+esc(tr(body))+'</p></section>') + '</div>'
+    + (id === 'eclass' ? '' : schoolExtract(id));
 }

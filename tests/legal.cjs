@@ -21,20 +21,45 @@ const { pathToFileURL } = require('node:url');
       const result = await p.evaluate(() => {
         const ids = Object.keys(legalDocs);
         const bad = [];
+        const sources = ['privacy','student-privacy','books-terms','shop-terms','shop-payment','shop-delivery','shop-returns'];
+        const clean = text => text.replace(/\s+/g,' ').trim();
         for (const prefix of ['', 'en/']) {
-          for (const key of ['legal', ...ids, ...Object.keys(pageGuides)]) {
+          for (const key of ['legal', ...ids, ...Object.keys(pageGuides), 'faq']) {
             history.replaceState(null,'','#/'+prefix+key);
             render();
             if (document.documentElement.scrollWidth > innerWidth+1) bad.push([key, 'overflow']);
             if (key === 'legal') {
               const links = [...document.querySelectorAll('main .policy-item')].map(a=>a.hash);
               if (links.length!==ids.length || ids.some(id=>!links.includes('#/'+prefix+id))) bad.push([key,'incomplete']);
+              if ($$('main .policy-item small').length!==7) bad.push([key,'badges']);
             } else if (legalDocs[key]) {
               if (document.querySelectorAll('main article section').length < legalDocs[key].sections.length ||
                   !document.querySelector('main .policy-note') ||
                   !document.querySelector('main .policy-external')) bad.push([key,'missing policy']);
+              const bodies = $$('main .original-body');
+              if (bodies.length !== Number(sources.includes(key))) bad.push([key,'original count']);
+              if (bodies.length) {
+                const url = legalDocs[key].source[prefix?1:0];
+                const rows = policyOriginals[url];
+                const visible = $$('p,li,h3:not(li h3)',bodies[0]).map(el => clean(el.textContent));
+                if (!rows || rows.length!==visible.length || rows.some((row,i)=>clean(originalText(row))!==visible[i]))
+                  bad.push([prefix+key,'source text']);
+                const links = $$('a',bodies[0]).map(a=>a.getAttribute('href'));
+                if (links.join('|')!==rows.flatMap(row=>row.runs.map(r=>r.href).filter(Boolean)).join('|'))
+                  bad.push([key,'links']);
+                if (key==='student-privacy' && $$('ol li',bodies[0]).map(el=>el.value).join('')!=='123456789')
+                  bad.push([key,'numbering']);
+              }
+            } else if (key === 'faq') {
+              if ($$('main .school-extract details').length!==34) bad.push([key,'question count']);
             } else if (document.querySelectorAll('main .guide-copy section').length!==pageGuides[key].length) {
               bad.push([key, 'missing guide']);
+            } else if (schoolOriginals[key]) {
+              const source = schoolOriginals[key].versions[prefix?1:0];
+              const answers = $$('main .school-extract p');
+              if (answers.length!==source.entries.length ||
+                  answers.some((p,i)=>clean(p.textContent)!==clean(originalText(source.entries[i]))))
+                bad.push([prefix+key,'school text']);
             }
           }
         }
@@ -45,6 +70,8 @@ const { pathToFileURL } = require('node:url');
       console.log(width, result);
       assert.deepEqual(result,[20,24,[]]);
       await capture('index-'+width);
+      await p.fill('#policy-query','MASTERPASS');
+      assert(await p.locator('main a[href="#/shop-payment"]').isVisible());
       await p.fill('#policy-query','υδατογραφημα');
       assert(await p.locator('main a[href="#/books-terms"]').isVisible());
       await p.fill('#policy-query','zzzzz');
@@ -53,6 +80,12 @@ const { pathToFileURL } = require('node:url');
       await p.click('main a[href="#/student-privacy"]');
       await p.waitForSelector('.policy-layout');
       await capture('student-'+width);
+      await p.click('.original-contents summary');
+      await p.click('.original-contents button:nth-child(4)');
+      assert((await p.evaluate(()=>document.activeElement.id)).startsWith('policy-topic-'));
+      await capture('chapter-'+width);
+      await p.click('.policy-skip');
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'policy-1');
       if (width <= 760) await p.click('[data-act=policyToggle]');
       await p.click('[data-act="policySection:2"]');
       assert.equal(await p.evaluate(()=>document.activeElement.id),'policy-2');
@@ -73,6 +106,6 @@ const { pathToFileURL } = require('node:url');
     assert.equal(await p.inputValue('#enrol [name=comments]'),'Δοκιμή');
     assert.equal(await p.isChecked('[name=media]'),false);
     assert.deepEqual(errors,[]);
-    console.log('PASS directory, guides, search, contents, download, print, separate enrolment tab');
+    console.log('PASS directory, bilingual originals, school content, search, contents, download, print, separate enrolment tab');
   } finally { await b.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});

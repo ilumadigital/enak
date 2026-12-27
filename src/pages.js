@@ -249,7 +249,7 @@ function eclass() {
       ),
       link(signedIn ? 'profile' : 'login', (signedIn ? L('profile') : L('login')) + icon('right'), 'btn'),
     ) +
-    `<section class="wrap reading pad"><div>${pageGuide('eclass')}${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson')), i === 0))}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'account-terms', 'profile'])}</aside></section>`
+    `<section class="wrap reading pad"><div>${pageGuide('eclass')}${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson')), i === 0))}${schoolExtract('eclass')}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'account-terms', 'profile'])}</aside></section>`
   );
 }
 function testPage(id) {
@@ -374,7 +374,7 @@ function submitOther(form) {
   form.reset();
 }
 function siteResults() {
-  const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(Object.hasOwn(legalDocs,id) ? policySearchText(id) : L(id)));
+  const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(Object.hasOwn(legalDocs,id) ? policySearchText(id) : guideSearchText(id)));
   const articleLinks = join(stories, (s, i) =>
     matches([tr(s.name),s.tags,s.excerpt].join(' ')) ? link(storyPath(s,i), esc(tr(s.name)) + icon('right')) : '',
   );
@@ -413,7 +413,11 @@ function otherPage(id) {
       siteResults() +
       '</div></section>'
     );
-  if (id === 'faq') return pageTitle(L(id)) + '<section class="wrap pad narrow">' + faqs() + '</section>';
+  if (id === 'faq') {
+    const topics = Object.keys(schoolOriginals).filter(key => schoolOriginals[key].faq);
+    return pageTitle(L(id)) + '<section class="wrap pad narrow">' + faqs()
+      + join(topics, key => schoolExtract(key, true)) + '</section>';
+  }
   if (id === 'registration')
     return (
       pageTitle(L(id)) +

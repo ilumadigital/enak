@@ -90,6 +90,15 @@ function studentStep() {
   const placeholder = t('ΚΕΦΑΛΑΙΑ ΕΛΛΗΝΙΚΑ', 'AS ON ID');
   return `${btn('example', t('Συμπλήρωση με δοκιμαστικά στοιχεία', 'Fill in sample details'), 'line')}
  <p>${t('Η δοκιμαστική εγγραφή δεν δημιουργεί λογαριασμό MyENAK.', 'This demo enrolment does not create a MyENAK account.')}</p>
+ ${fold(t('Πριν από την εγγραφή', 'Before you enrol'),
+   '<p>' + t('Τι θα χρειαστείτε πριν ξεκινήσετε την online εγγραφή:', "What you'll need before you start your online registration:") + '</p>'
+   + '<ul class="enrol-checklist">' + join([
+     ['Αστυνομική Ταυτότητα ή Διαβατήριο','ID Card or Passport'],
+     ['ΑΦΜ','Tax / VAT Number'],
+     ['Ψηφιακή φωτογραφία τύπου ταυτότητας (με λευκό φόντο)','Digital passport-style photo (white background)'],
+     ['Στοιχεία τιμολογίου για επιχειρήσεις και εταιρείες','Invoice details for businesses and companies'],
+   ], pair => '<li>' + tr(pair) + '</li>') + '</ul>'
+   + '<strong>' + t('Στη δοκιμή χρησιμοποίησε μόνο πλασματικά στοιχεία.', 'Use sample details only in this demo.') + '</strong>')}
  <h3>${t('Στοιχεία ταυτότητας', 'Identity details')}</h3>
  <div class="fields">
  ${field('sex', 'Φύλο', 'Sex', [
@@ -145,7 +154,7 @@ function applicationStep() {
  ${field('code', 'Εκπτωτικός κωδικός', 'Discount code', 'text', false)}<small>${t('Στη δοκιμή ο κωδικός καταγράφεται μόνο στην προεπισκόπηση.', 'In the demo the code only appears in your review.')}</small>
  ${field('comments', 'Σχόλια', 'Comments', 'textarea', false)}
  <small>${t('Μη γράψεις στοιχεία υγείας ή ιατρικό ιστορικό στα σχόλια.', 'Do not enter health information in comments.')}</small>
- ${fold(t('Δήλωση συμμετοχής', 'Participation statement'), t('Η αίτηση αφορά ενήλικους. Η δήλωση καλύπτει την ακρίβεια των στοιχείων, την τήρηση του κανονισμού, την κολυμβητική ικανότητα, τη φυσική κατάσταση και την ενημέρωση για τους κινδύνους. Πρόκειται για περίληψη δοκιμής.', 'This adult application covers accuracy, school rules, swimming ability, fitness and awareness of risk. This is a demo summary.') + '<br>' + source('registration', t('Πλήρες κείμενο ΕΝΑΚ', 'Original declaration')))}
+ ${fold(t('Δήλωση συμμετοχής', 'Participation statement'), t('Η αίτηση αφορά ενήλικους. Η δήλωση καλύπτει την ακρίβεια των στοιχείων, την τήρηση του κανονισμού, την κολυμβητική ικανότητα, τη φυσική κατάσταση και την ενημέρωση για τους κινδύνους. Πρόκειται για περίληψη δοκιμής.', 'This adult application covers accuracy, school rules, swimming ability, fitness and awareness of risk. This is a demo summary.') + '<br>' + ext(t('https://enak.gr/registration/', 'https://enak.gr/student-registration/?lang=en'), t('Φόρμα εγγραφής ΕΝΑΚ', 'ENAK registration form')))}
  ${tick('fit', t('Δηλώνω ότι πληρώ τις προϋποθέσεις συμμετοχής.', 'I meet the participation conditions.'))}
  ${tick('media', t('Προαιρετικά, επιτρέπω τη χρήση εικόνας από το μάθημα στην ιστοσελίδα της ΕΝΑΚ.', 'Optional permission to feature class photos or videos on the ENAK website.'), false)}
  ${policyLinks(['media-consent'],true)}
