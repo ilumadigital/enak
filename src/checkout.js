@@ -133,19 +133,24 @@ function applicationStep() {
  ${field('sport', 'Ειδικότητα ΣΕΦΑΑ (ΤΕΦΑΑ)', 'Physical education speciality', 'text', draft.level === 'sports')}</div>
  <label>${t('Φωτογραφία ταυτότητας σε λευκό φόντο', 'ID photo on white background')} *<small>JPG, JPEG, PNG, HEIC · 5 MB</small>
  <input type="file" id="photo" accept=".jpg,.jpeg,.png,.heic" ${photo ? '' : 'required'}></label>
+ <small>${t('Δοκιμαστική φωτογραφία για τον φάκελο. Η άδεια προβολής ζητείται χωριστά.', 'Use a sample ID photo. Promotional use requires a separate choice.')}</small>
+ ${policyLinks(['student-privacy'],true)}
  ${photo ? '<div class="actions"><small>' + esc(photo.name) + '</small>' + btn('dropPhoto', t('Αφαίρεση', 'Remove'), 'line') + '</div>' : ''}
  <div class="fields">${field('facebook', 'Facebook', 'Facebook', 'text', false, '', '@username')}${field('invoice', 'Επιθυμείς τιμολόγιο;', 'Need an invoice?', yesno)}</div>
  ${draft.invoice === 'yes' ? `<h3>${t('Στοιχεία επιχείρησης', 'Company details')}</h3><div class="fields">${field('company', 'Επωνυμία', 'Company name')}${field('occupation', 'Επάγγελμα', 'Business activity')}${field('doy', 'ΔΟΥ', 'Tax office')}${field('address', 'Διεύθυνση επιχείρησης', 'Company address')}${field('vat', 'ΑΦΜ επιχείρησης', 'Business tax ID', 'text', true, afm)}${field('tel', 'Τηλέφωνο επιχείρησης', 'Company phone', 'tel', true, telpattern)}</div>` : ''}
  <h3>${t('Ενημερώσεις', 'Preferences')}</h3>
  ${field('news', 'Ενημερώσεις και προσφορές', 'Newsletter and offers', yesno, false)}
+ <small>${t('Η επιλογή είναι προαιρετική. Μπορείς να διαγραφείς από τον σύνδεσμο κάθε ενημερωτικού email.', 'Optional. You can unsubscribe from any newsletter email.')}</small>
  ${field('via', 'Πώς έμαθες για την ΕΝΑΚ;', 'How did you hear about us?', channels)}
  ${field('code', 'Εκπτωτικός κωδικός', 'Discount code', 'text', false)}<small>${t('Στη δοκιμή ο κωδικός καταγράφεται μόνο στην προεπισκόπηση.', 'In the demo the code only appears in your review.')}</small>
  ${field('comments', 'Σχόλια', 'Comments', 'textarea', false)}
+ <small>${t('Μη γράψεις στοιχεία υγείας ή ιατρικό ιστορικό στα σχόλια.', 'Do not enter health information in comments.')}</small>
  ${fold(t('Δήλωση συμμετοχής', 'Participation statement'), t('Η αίτηση αφορά ενήλικους. Η δήλωση καλύπτει την ακρίβεια των στοιχείων, την τήρηση του κανονισμού, την κολυμβητική ικανότητα, τη φυσική κατάσταση και την ενημέρωση για τους κινδύνους. Πρόκειται για περίληψη δοκιμής.', 'This adult application covers accuracy, school rules, swimming ability, fitness and awareness of risk. This is a demo summary.') + '<br>' + source('registration', t('Πλήρες κείμενο ΕΝΑΚ', 'Original declaration')))}
  ${tick('fit', t('Δηλώνω ότι πληρώ τις προϋποθέσεις συμμετοχής.', 'I meet the participation conditions.'))}
- ${tick('media', t('Επιτρέπω τη χρήση φωτογραφιών και βίντεο για προβολή.', 'I allow promotional use of photos and video.'), false)}
- ${tick('terms', t('Διάβασα τους όρους και την πολιτική απορρήτου και επιθυμώ να εγγραφώ.', 'I have read the terms and privacy policy and wish to enrol.'))}
- <small>${source('oroi-xrisis', L('terms'))} · ${source('gdpr-γκππδ', L('privacy'))}</small>`;
+ ${tick('media', t('Προαιρετικά, επιτρέπω τη χρήση εικόνας από το μάθημα στην ιστοσελίδα της ΕΝΑΚ.', 'Optional permission to feature class photos or videos on the ENAK website.'), false)}
+ ${policyLinks(['media-consent'],true)}
+ ${tick('terms', t('Διάβασα και αποδέχομαι τους όρους φοίτησης και την πολιτική αλλαγών του τμήματος.', 'I accept the enrolment terms and the course change policy.'))}
+ ${policyLinks(['training-terms','refunds','payment','student-privacy'],true)}`;
 }
 function sample() {
   if (step === 1)
@@ -214,6 +219,7 @@ function reviewStep() {
   return `<h3>${t('Η επιλογή σου', 'Your selection')}</h3>${join(basket, (it, i) => basketItem(it, i, false))}${btn('step:0', t('Αλλαγή προγράμματος', 'Change course'), 'line')}
  <h3>${t('Η αίτησή σου', 'Your application')}</h3>${detailsView()}
  <div class="actions">${btn('step:1', t('Αλλαγή στοιχείων', 'Edit details'), 'line')}${btn('step:2', t('Αλλαγή αίτησης', 'Edit application'), 'line')}</div>
+ ${policyLinks(['payment','refunds','withdrawal'],true)}
  ${tick('confirm', t('Επιβεβαιώνω την αίτηση και το ποσό για την εικονική αγορά.', 'I confirm the application and total for this simulation.'))}`;
 }
 function checkout(n) {
@@ -245,7 +251,7 @@ function paymentView(order = null, state = 'ready') {
     name = order?.name ?? basket.map((it) => offerName(it.k)).join(' · ');
   show(
     bar(t('Εικονική πληρωμή', 'Simulated payment')) +
-      `<div class="sheetbody">${warning()}<p class="over">Nexi · DEMO</p><h2>${money(amount)}</h2><p>${esc(name)}</p>
+      `<div class="sheetbody">${warning()}${policyLinks(order ? (order.name === L('quote') ? ['quote-terms'] : ['books-terms','delivery','withdrawal']) : ['payment','refunds'],true)}<p class="over">Nexi · DEMO</p><h2>${money(amount)}</h2><p>${esc(name)}</p>
  ${
    state === 'pending'
      ? '<p role="status">' + t('Ελέγχουμε την πληρωμή σου…', 'Checking payment…') + '</p>'

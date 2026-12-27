@@ -11,10 +11,18 @@ const fonts = source('fonts.css').replaceAll(
   (_, name) =>
     'url(data:font/woff2;base64,' + read(join(root, 'src', 'fonts', name)).toString('base64') + ')',
 );
+// Treat original policy text as inert data, including any literal closing script tags.
+const originals = JSON.parse(source('legal-originals.json'));
+if (!originals || Array.isArray(originals) || typeof originals !== 'object' ||
+    Object.values(originals).some(v => typeof v !== 'string')) throw Error('Invalid original policy text');
+const compiledOriginals = 'const policyOriginals = ' + JSON.stringify(originals).replaceAll('<','\\u003c') + ';';
 const js = [
   'tube',
   'media',
+  'legal-data',
   'catalog',
+  'guides',
+  'legal',
   'news',
   'content',
   'formatter',
@@ -40,9 +48,10 @@ const html = source('shell.html')
       source('style.css') +
       source('navigation.css') +
       source('motion.css') +
-      source('student.css'),
+      source('student.css') +
+      source('legal.css'),
   )
-  .replace('/*MODULES*/', () => js)
+  .replace('/*MODULES*/', () => compiledOriginals + '\n' + js)
   .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
 
 mkdirSync(join(root, 'public'), { recursive: true });
@@ -51,6 +60,8 @@ mkdirSync(join(root, 'public', 'media'), { recursive: true });
 for (const name of ['enak-hero.mp4', 'enak-mobile.mp4', 'enak-hero.jpg']) {
   write(join(root, 'public', 'media', name), read(join(root, 'media', name)));
 }
+// The public site can be built without the private application sources.
+if (process.argv.includes('--website-only')) process.exit(0);
 // Build two independently installable applications. No private folders or Composer output.
 write(join(root, 'public', '.htaccess'), read(join(root, '.htaccess')));
 for (const path of ['content.php','editor.js']) write(join(root,'public',path),read(join(root,path)));

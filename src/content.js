@@ -1,7 +1,7 @@
 // The static preview remains usable without the PHP installation.
 const cmsFiles = new Map(), cmsStories = new Map(), cmsIntros = new Map();
 const sampleStories = stories.slice();
-const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || fallback);
+const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || (Object.hasOwn(courseIntroductions,key) && tr(courseIntroductions[key])) || fallback);
 const storyPath = (s,i) => 'post/' + (s.id ? 'wp-' + s.id : i);
 function selectStories() {
   const list = [...cmsStories.values()].filter(s => s.lang === (en ? 'en' : 'el'));
