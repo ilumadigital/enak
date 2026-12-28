@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 function cmsSave(PDO $db,string $action): array {
     if (!cmsPresent($db)) throw new InvalidInput('Χρειάζεται πρώτα εγκατάσταση του Media.');
+    if ($action==='cmsEntry' && ($_POST['kind']??null)==='guide') return guideSave($db);
     $id=empty($_POST['id'])?0:number('id');
     $title=field('title',220);
     if ($action==='cmsEntry') {
@@ -111,9 +112,10 @@ function cmsPanel(PDO $db,string $page,int $offset,string $error): string {
     if ($page==='media') return cmsLibrary($db,$offset);
     $id=getId('edit');
     $kind=is_string($_GET['kind']??null) && isset(CMS_KINDS[$_GET['kind']])?$_GET['kind']:'article';
+    if ($kind==='guide') return guidePanel($db,$error);
     if ($id || isset($_GET['new'])) {
         $d=$id?one($db,'SELECT * FROM enak_cms_entries WHERE id=?',[$id]):['kind'=>$kind,'revision'=>1];
-        if (!$d) throw new Denied();
+        if (!$d || $d['kind']==='guide') throw new Denied();
         $kind=$d['kind'];
         if ($error && ($_POST['action']??'')==='cmsEntry') {
             foreach (['title','lang','target','body','posted','excerpt','tags','seo','cover','live','revision'] as $name)
@@ -147,7 +149,7 @@ function cmsPanel(PDO $db,string $page,int $offset,string $error): string {
         return block(CMS_KINDS[$kind],$s,linkTo('articles','Πίσω στη λίστα',['kind'=>$kind]));
     }
     $s='<div class="section">';
-    foreach (CMS_KINDS as $k=>$v) $s.=linkTo('articles',['article'=>'Άρθρα','page'=>'Εισαγωγές σελίδων','job'=>'Αρχείο αγγελιών'][$k],['kind'=>$k]);
+    foreach (CMS_KINDS as $k=>$v) $s.=linkTo('articles',['guide'=>'Ενότητες και τιμές','article'=>'Άρθρα','page'=>'Εισαγωγές σελίδων','job'=>'Αρχείο αγγελιών'][$k],['kind'=>$k]);
     $q=cmsQuery();
     $list=rows($db,"SELECT id,title,lang,target,posted,live FROM enak_cms_entries WHERE kind=? AND (title LIKE ? OR tags LIKE ? OR id=?) ORDER BY posted DESC,id DESC LIMIT 25 OFFSET $offset",
         [$kind,"%$q%","%$q%",(int)$q]);

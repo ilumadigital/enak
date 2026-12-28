@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 // Build the same static entry for both supported document roots. Node is only needed for development.
 import { readFileSync as read, writeFileSync as write, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -32,12 +33,36 @@ for (const {versions} of Object.values(schoolOriginals)) {
     throw Error('Invalid original school text');
 }
 const inlineData = data => JSON.stringify(data).replaceAll('<','\\u003c');
-const compiledOriginals = 'const policyOriginals = ' + inlineData(originals)
+const academy = JSON.parse(source('academy.json'));
+for (const [key, sections] of Object.entries(academy)) {
+  if (key !== 'calendar' && sections.el.length !== sections.en.length) throw Error(key);
+  for (const list of Object.values(sections))
+    for (const pair of list)
+      if (pair.length !== 2 || !pair.every(v => typeof v === 'string' && v.trim())) throw Error(key);
+}
+const tests = JSON.parse(source('pool-practice.json'));
+if (tests.q.length!==540 || tests.t.length!==100 || tests.topics.length!==tests.q.length ||
+    tests.q.some(q=>q.length!==5 || ![0,1,2].includes(q[4]) || q.slice(0,4).some(v=>typeof v!=='string')) ||
+    tests.t.some(set=>set.length!==30 || set.some(i=>!Number.isInteger(i)||!tests.q[i])) ||
+    tests.topics.some(i=>!Number.isInteger(i)||i<0||i>4)) throw Error('Invalid pool question set');
+const boatTest = JSON.parse(source('boat-practice.json'));
+if (boatTest.dur!==60 || boatTest.q.length!==20 ||
+    boatTest.q.some(q=>q.length!==5 || ![0,1,2].includes(q[4]) || q.slice(0,4).some(v=>typeof v!=='string')))
+  throw Error('Invalid powerboat test');
+// The article archive is only expanded when the reader opens a static article.
+const journal=JSON.parse(source('journal.json'));
+const versions=journal.flatMap(row=>Object.values(row));
+if (journal.length!==46 || versions.length!==90 || new Set(versions.map(row=>row.id)).size!==90 ||
+  versions.some(row=>!row.title || !row.lines.length || row.lines.some(line=>typeof line!=='string') ||
+    row.links.some(url=>!/^https?:\/\//i.test(url)))) throw Error('Invalid journal archive');
+const packed=gzipSync(JSON.stringify(journal),{level:9}).toString('base64');
+const compiledOriginals = 'const packedArchive = '+inlineData(packed)+';\nconst boatPractice = '+inlineData(boatTest)+';\nconst poolPractice = '+inlineData(tests)+';\nconst academy = ' + inlineData(academy) + ';\nconst policyOriginals = ' + inlineData(originals)
   + ';\nconst schoolOriginals = ' + inlineData(schoolOriginals) + ';';
 const js = [
   'tube',
   'media',
   'legal-data',
+  'directory',
   'catalog',
   'guides',
   'legal',
@@ -47,6 +72,9 @@ const js = [
   'common',
   'schools',
   'pages',
+  'academy',
+  'planner',
+  'practice',
   'checkout',
   'navigation',
   'motion',
@@ -67,7 +95,7 @@ const html = source('shell.html')
       source('navigation.css') +
       source('motion.css') +
       source('student.css') +
-      source('legal.css'),
+      source('legal.css') + source('academy.css'),
   )
   .replace('/*MODULES*/', () => compiledOriginals + '\n' + js)
   .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
@@ -78,11 +106,15 @@ mkdirSync(join(root, 'public', 'media'), { recursive: true });
 for (const name of ['enak-hero.mp4', 'enak-mobile.mp4', 'enak-hero.jpg']) {
   write(join(root, 'public', 'media', name), read(join(root, 'media', name)));
 }
+for (const dir of ['ilumadmin','public/ilumadmin']) {
+  mkdirSync(join(root,dir),{recursive:true});
+  write(join(root,dir,'academy.json'),source('academy.json'));
+}
+for (const path of ['.htaccess','content.php']) write(join(root,'public',path),read(join(root,path)));
 // The public site can be built without the private application sources.
 if (process.argv.includes('--website-only')) process.exit(0);
 // Build two independently installable applications. No private folders or Composer output.
-write(join(root, 'public', '.htaccess'), read(join(root, '.htaccess')));
-for (const path of ['content.php','editor.js']) write(join(root,'public',path),read(join(root,path)));
+write(join(root,'public','editor.js'),read(join(root,'editor.js')));
 const base = fonts + '\n/*' + source('fonts/OFL.txt').trimEnd() + '*/\n' + source('admin.css');
 const adminFiles = [
   'config.example.json',
@@ -90,6 +122,7 @@ const adminFiles = [
   'composer.lock',
   'actions.php',
   'editor.php',
+  'academy.php',
   'content.php',
   'import.php',
   'core.php',

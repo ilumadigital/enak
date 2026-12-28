@@ -1,4 +1,4 @@
-// Editorial index. Each entry leads to its original Greek article.
+// Native CMS articles take priority over the public archive.
 const newsCategories = ['events', 'training', 'features', 'tips'];
 const stories = `0|90|Ποιες παραλίες θα έχουν κάλυψη το 2027;|Beach patrols in 2027
 1|49|Πώς διαλέγεις σχολή ναυαγοσωστικής|Choosing a lifeguard school
@@ -97,7 +97,7 @@ function postPage(i) {
   return (
     cover(L(s.cat), tr(s.name), s.pic, s.date) +
     `<article class="wrap reading pad"><div><p class="lead">${tr(leads[i] || archiveLeads[i - 4])}</p>
- ${ext(s.url, t('Ολόκληρο το άρθρο στην ΕΝΑΚ', 'Read the original in Greek'), 'btn')}</div>${rowLinks([s.cat, related, 'news'])}</article><section class="wrap pad">${head(mark(), t('Διάβασε επίσης', 'More stories'))}${newsGrid([1, 2, 3].map((n) => (i + n) % stories.length))}</section>`
+ <div class="archive-body" data-story="${i}">${t('Φόρτωση άρθρου…','Loading article…')}</div></div>${rowLinks([s.cat, related, 'news'])}</article><section class="wrap pad">${head(mark(), t('Διάβασε επίσης', 'More stories'))}${newsGrid([1, 2, 3].map((n) => (i + n) % stories.length))}</section>`
   );
 }
 function teamGrid(ids) {

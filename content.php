@@ -25,7 +25,7 @@ try {
         if (!$data) throw new Exception();
     } else {
         $data=['entries'=>rows($db,'SELECT id,kind,target,lang,title,posted,cover,excerpt,tags,peer,
-                CASE WHEN kind=\'article\' THEN source_url END AS original, CASE WHEN kind=\'page\' THEN body END AS intro FROM enak_cms_entries WHERE live=1 ORDER BY posted DESC,id DESC'),
+                CASE WHEN kind=\'article\' THEN source_url END AS original, CASE WHEN kind IN (\'page\',\'guide\') THEN body END AS intro FROM enak_cms_entries WHERE live=1 ORDER BY posted DESC,id DESC'),
             'media'=>rows($db,"SELECT m.id,m.title,m.alt,m.mime,IF(m.site_asset,m.source_path,NULL) AS path,
                 IF(m.site_asset,m.variant_path,NULL) AS alias FROM enak_cms_media m WHERE $visible")];
     }

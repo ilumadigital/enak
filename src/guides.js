@@ -351,8 +351,8 @@ const pageGuides = {
         "Before you practise"
       ],
       [
-        "Διάλεξε το τεστ που αντιστοιχεί στο πρόγραμμά σου. Η δοκιμαστική ερώτηση δείχνει τη μορφή της εξάσκησης. Για το πλήρες τεστ χρησιμοποίησε τον σύνδεσμο της ΕΝΑΚ και έλεγξε χωριστά τις οδηγίες για την επίσημη εξέταση.",
-        "Select the test for your course. The sample question demonstrates the format. Follow the ENAK link for the full practice test and check official examination instructions separately."
+        "Η Πισίνα περιλαμβάνει μελέτη ανά θέμα και 100 προσομοιώσεις. Στο Ταχύπλοο υπάρχει και αγγλικό τεστ 20 ερωτήσεων. Για την Ακτή δες τον οδηγό εξέτασης και τις οδηγίες του Λιμενικού.",
+        "For pool training, practise by topic or try one of 100 timed tests. Powerboat training includes a 20-question English test. See the exam guide and Coast Guard portal for beach training."
       ]
     ]
   ]

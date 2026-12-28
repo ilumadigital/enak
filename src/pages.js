@@ -87,8 +87,8 @@ const info = {
   ],
   exams: [
     43,
-    'Δοκίμασε το περιβάλλον των ερωτήσεων και βρες το πλήρες τεστ της ειδικότητάς σου στην ΕΝΑΚ.',
-    'Try the sample question interface and find the full academy test for your course.',
+    'Διάλεξε ειδικότητα για να δεις τη μορφή της εξέτασης και το διαθέσιμο υλικό εξάσκησης.',
+    'Choose a course to see the exam format and the practice materials available.',
     ['testBeach', 'testPool', 'testBoat', 'renew'],
   ],
   explore: [
@@ -103,8 +103,8 @@ const info = {
   ],
   announcements: [
     89,
-    'Οι ενάρξεις Ιανουαρίου 2027 εμφανίζονται ως δείγμα. Για αλλαγές τμημάτων επικοινώνησε με τη γραμματεία.',
-    'January 2027 classes are illustrative. Ask the office about changes to intakes.',
+    'Για αλλαγές τμημάτων επικοινώνησε με τη γραμματεία.',
+    'Ask the office about changes to intakes.',
     ['classes', 'contact', 'news'],
   ],
   downloads: [
@@ -128,8 +128,8 @@ function faqs(count = 7) {
     [
       t('Πότε ξεκινούν τα μαθήματα;', 'When do classes start?'),
       t(
-        'Δες τις ενδεικτικές ενάρξεις και επιβεβαίωσε την ημερομηνία με τη γραμματεία.',
-        'Browse the sample intakes and confirm your start date with the office.',
+        'Δες τις διαθέσιμες ενάρξεις και επιβεβαίωσε την ημερομηνία με τη γραμματεία.',
+        'Browse the available intakes and confirm your start date with the office.',
       ) +
         ' ' +
         more('classes'),
@@ -146,10 +146,7 @@ function faqs(count = 7) {
     [t('Πού γίνεται η θεωρία;', 'Where is classroom training?'), officeAddress() + ' · ' + officeMap()],
     [
       t('Υπάρχει έκπτωση στην πισίνα;', 'Is a pool discount available?'),
-      t(
-        'Δοκίμασε στη Λίστα την έκπτωση 30% μόνο στα δίδακτρα. Τα εξέταστρα παραμένουν 50 €.',
-        'Try the 30% tuition discount in your list. The €50 exam fee stays the same.',
-      ),
+      discountCopy(),
     ],
     [
       t('Πώς συνδέομαι στο eClass;', 'How do I access eClass?'),
@@ -175,18 +172,13 @@ function infoPage(id) {
       `<section class="wrap reading pad"><div><h3>${t('Πριν από τα μαθήματα', 'Before class')}</h3>
  ${join(t(['Ηλεκτρονική αίτηση', 'Πιστοποιητικά υγείας για την ηλικιακή σου ομάδα', 'Φωτοτυπία ταυτότητας', 'Καθαρή φωτογραφία προσώπου σε λευκό φόντο'], ['Online application', 'Health certificates for your age group', 'ID copy', 'Clear ID photo against a white background']), (s) => '<label class="tick"><input type="checkbox">' + s + '</label>')}
  <p>${t('Επιβεβαίωσε με τη γραμματεία τις απαιτούμενες ειδικότητες ιατρών και τον χρόνο ισχύος των πιστοποιητικών.', 'Confirm the required medical specialties and certificate validity period with the office.')}</p>
- ${source('απαιτούμενα-δικαιολογητικά-' + (beach ? 'ακτής' : 'πισίνας'), t('Αναλυτικές οδηγίες της σχολής', 'Full instructions'))}</div>${rowLinks([sid, 'registration', 'renew', 'student-privacy', 'training-terms', 'contact'])}</section>`
+ <h3>${t('Οδηγίες φακέλου από το αρχείο της ΕΝΑΚ','Filing instructions from the ENAK archive')}</h3>
+ ${chapters(id)}${more('checklist/'+sid,L('checklist'))}${officialLinks(sid)}${pageGuide(id)}</div>${rowLinks([sid, 'registration', 'renew', 'student-privacy', 'training-terms', 'contact'])}</section>`
     );
   }
   const [n, el, eng, ids] = info[id] || [44, L(id), L(id)];
   let extra = '';
-  if (id === 'world')
-    extra =
-      ext('https://www.ilsf.org/', 'International Life Saving Federation') +
-      '<br>' +
-      ext('https://www.ilcor.org/', 'ILCOR') +
-      '<br>' +
-      source('worldwide-education', t('Πλήρης κατάλογος', 'Full directory'));
+  if (id === 'world') extra=internationalDirectory();
   if (id === 'certificates')
     extra = join(
       ['14001', '22301', '45001', '9001'],
@@ -196,7 +188,7 @@ function infoPage(id) {
     extra =
       ext('https://lifeguards.hcg.gr/', t('Εξετάσεις Λιμενικού', 'Coast Guard portal')) +
       '<br>' +
-      source('απαιτούμενα-δικαιολογητικά-ακτής-2', t('Αναλυτικά δικαιολογητικά', 'Renewal checklist')) +
+      more('checklist')+officialLinks('beach',true)+officialLinks('pool') +
       '<br>' + ext('https://www.gov.gr/el/services/1000805/adeia-nauagososte',t('Άδεια ναυαγοσώστη · gov.gr','Lifeguard licensing · gov.gr'));
   if (id === 'downloads')
     extra =
@@ -208,26 +200,28 @@ function infoPage(id) {
       '<br>' +
       ext(pdfs[5], t('Κατάλογος eShop · PDF', 'Shop catalogue · PDF'));
   if (id === 'office') extra = phone + '<br>' + email;
+  if (id === 'office'||id==='announcements') extra+=officeNotice();
   if (['hotels', 'municipal', 'coverage', 'business', 'services'].includes(id))
     extra = link('quote/' + id, L('quote'), 'btn');
   if (id === 'academy') extra = more('team');
   if (id === 'rescue') extra = play(22, 'Ocean Heroes');
   return (
     cover(mark(), L(id), n) +
-    `<section class="wrap reading pad"><div><p class="lead">${introText(id,t(el, eng))}</p>${extra}${pageGuide(id)}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
+    `<section class="wrap reading pad"><div><p class="lead">${introText(id,t(el, eng))}</p>${extra}${additions(id)}
+      ${['shoreDocs','poolDocs'].includes(id)?more('checklist/'+(id==='shoreDocs'?'beach':'pool'),L('checklist'))+officialLinks(id==='shoreDocs'?'beach':'pool'):''}${pageGuide(id)}</div>${rowLinks(ids || groups[id] || ['contact'])}</section>`
   );
 }
 function bookPage() {
   return (
     pageTitle('ENAK Books', t('Ψηφιακή βιβλιοθήκη', 'Digital library')) +
-    `<div class="wrap pad">${chips(['el', 'en', 'both'], (l) => ({ el: 'Ελληνικά', en: 'English', both: 'EL + EN' })[l], 'bookLang')}<p>${t('Εικονική αγορά ψηφιακών οδηγών · Χωρίς λήψη αρχείων', 'Digital guide purchase simulation · No file delivery')}</p>${policyLinks(['books-terms','delivery','withdrawal'])}<div class="cards books">${join(
+    `<div class="wrap pad">${bookFinder()}${chips(['el', 'en', 'both'], (l) => ({ el: 'Ελληνικά', en: 'English', both: 'EL + EN' })[l], 'bookLang')}<p>${t('Εικονική αγορά ψηφιακών οδηγών · Χωρίς λήψη αρχείων', 'Digital guide purchase simulation · No file delivery')}</p>${policyLinks(['books-terms','delivery','withdrawal'])}<div class="cards books">${join(
       books,
       ([code, el, eng, cents, bi], i) => {
-        const fee = bookLanguage === 'both' && bi ? bi : cents;
+        const fee = bookLanguage === 'both' ? bi : cents;
         const coverImg = (c) => img(fileUrl(bookCovers[c]), c);
-        return `<article><div>${i === 5 ? join(books.slice(0, 3), (b) => coverImg(b[0])) : coverImg(code)}</div><small>${code.toUpperCase()} · ${i === 5 ? 'EL' : bookLanguage === 'both' ? 'EL + EN' : bookLanguage.toUpperCase()}</small><h3>${bookLanguage === 'en' && i !== 5 ? eng : el}</h3>${fee ? btn('book:' + i, t('Αγορά Τώρα', 'Buy now') + ' · ' + money(fee), 'btn') : t('Σύντομα', 'Coming soon')}</article>`;
+        return `<article id="book-${i}"><div>${i === 5 ? join(books.slice(0, 3), (b) => coverImg(b[0])) : coverImg(code)}</div><small>${code.toUpperCase()} · ${bookLanguage === 'both' ? (bi ? 'EL + EN' : t('Μία γλώσσα','Single language')) : bookLanguage.toUpperCase()}</small><h3>${bookLanguage === 'en' ? eng : el}</h3><p><strong>${esc(chapterRows('books')[i][0])}</strong><br>${esc(chapterRows('books')[i][1])}</p>${fee ? btn('book:' + i, t('Αγορά Τώρα', 'Buy now') + ' · ' + money(fee), 'btn') : i===5?t('Διάλεξε Ελληνικά ή English.','Choose Greek or English.'):t('Σύντομα', 'Coming soon')}</article>`;
       },
-    )}</div>${pageGuide('books')}${source('enak-books', t('Στοιχεία εκδόσεων', 'Official editions'))}</div>`
+    )}</div>${chapters('bookOrders')}${pageGuide('books')}${onAcademyDomain?more('contact'):source('enak-books', t('Στοιχεία εκδόσεων', 'Official editions'))}</div>`
   );
 }
 function eclass() {
@@ -249,20 +243,23 @@ function eclass() {
       ),
       link(signedIn ? 'profile' : 'login', (signedIn ? L('profile') : L('login')) + icon('right'), 'btn'),
     ) +
-    `<section class="wrap reading pad"><div>${pageGuide('eclass')}${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson')), i === 0))}${schoolExtract('eclass')}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'account-terms', 'profile'])}</aside></section>`
+    `<section class="wrap reading pad"><div>${pageGuide('eclass')}${join(choices, ([id, days, video], i) => fold(L(id), '<p>' + t('Διάρκεια πρόσβασης', 'Access period') + ' · ' + days + ' ' + (days === 1 ? t('ημέρα', 'day') : t('ημέρες', 'days')) + '</p>' + play(video, t('Σχετικό βίντεο', 'Related film')) + '<br>' + (onAcademyDomain?more('lessons'):source('e-class', t('Άνοιγμα πρώτου μαθήματος', 'Open first lesson'))), i === 0))}${schoolExtract('eclass')}</div><aside><h3>${L('login')}</h3><p>${t('Οι υφιστάμενοι λογαριασμοί λειτουργούν στο eClass της ΕΝΑΚ.', 'Existing accounts are available on the academy’s eClass site.')}</p>${onAcademyDomain?more('login'):source('e-class', t('Σύνδεση στην ΕΝΑΚ', 'Sign in at ENAK'))}${rowLinks(['exams', 'lessons', 'books', 'account-terms', 'profile'])}</aside></section>`
   );
 }
 function testPage(id) {
-  const beach = id === 'testBeach',
-    pool = id === 'testPool',
-    key = beach ? 'beach' : pool ? 'pool' : 'boat';
-  const path = 'τεστ-' + (beach ? 'ακτής' : pool ? 'πισίνας' : 'χειρισμού-ταχυπλόου-σκάφους');
-  return (
-    pageTitle(L(id), L('exams')) +
-    `<section class="wrap reading pad"><div><h3>${t('Ερώτηση γνωριμίας', 'Orientation question')}</h3><p>${beach ? t('Ποιος φορέας διαθέτει την πλατφόρμα εξετάσεων ακτής;', 'Who runs the beach exam portal?') : pool ? t('Ποιο ποσό μένει σταθερό στην έκπτωση της πισίνας;', 'Which fee stays fixed with a pool discount?') : t('Πόσες ημέρες πρόσβασης δίνει η ενότητα ταχυπλόου στο eClass;', 'How many days does the powerboat eClass cover?')}</p>
- ${join(beach ? [t('Λιμενικό', 'Coast Guard'), t('Δήμος', 'Municipality')] : pool ? [t('Δίδακτρα', 'Tuition'), t('Εξέταστρα', 'Exam fee')] : ['4', '10'], (a, i) => btn('answer:' + (i === (beach ? 0 : 1) ? 'yes' : 'no'), a, 'chip'))}
- <p id="result" aria-live="polite"></p>${source(path, t('Πλήρες τεστ ΕΝΑΚ', 'Full academy test'))}</div>${rowLinks([key, 'exams', 'eclass'])}</section>`
-  );
+  if (id==='testPool') return practicePage();
+  const beach=id==='testBeach', key=beach?'beach':'boat';
+  return pageTitle(L(id),L('exams'))+`<section class="wrap pad academy-page">
+    <h2>${t('Πώς γίνεται η εξάσκηση','How to practise')}</h2>
+    <p class="lead">${beach?t('Το αρχείο της ΕΝΑΚ περιγράφει 996 ερωτήσεις. Η μελέτη γίνεται σε ομάδες των 20 με άμεση διόρθωση. Η προσομοίωση έχει 50 ερωτήσεις σε 60 λεπτά, με στόχο 47 σωστές.',
+      'The ENAK archive describes 996 questions. Practice uses sets of 20 with instant feedback. The simulation covers 50 questions in 60 minutes with a target of 47 correct.'):
+      t('Το ελληνικό αρχείο αναφέρει 150 ερωτήσεις. Εδώ θα βρεις το ξεχωριστό αγγλικό τεστ της ΕΝΑΚ, με 20 ερωτήσεις σε 60 λεπτά και στόχο 18 σωστές.',
+      'The Greek archive describes 150 questions. This separate English ENAK test has 20 questions in 60 minutes with a target of 18 correct.')}</p>
+    ${beach?beachOrientation():`<p>${t('Για αυτοαξιολόγηση. Επιβεβαίωσε τους ισχύοντες κανόνες με τον εκπαιδευτή σου.','For self-assessment. Confirm current rules with your instructor.')}</p>
+    <div id="study" tabindex="-1">${studyMenu()}</div>`}
+    <div class="academy-links">${beach?ext('https://lifeguards.hcg.gr/',t('Εξετάσεις Λιμενικού','Coast Guard exams')):ext('https://sxolitaxiploon.gr/',t('Σχολή χειριστών','Powerboat school'))}
+    ${!onAcademyDomain?source(beach?'τεστ-ακτής':'τεστ-χειρισμού-ταχυπλόου-σκάφους',t('Ελληνικό τεστ στην παλιά ΕΝΑΚ','Greek test on the original site')):more('contact')}</div>
+    ${rowLinks([key,'exams','eclass'])}</section>`;
 }
 function simpleForm(id) {
   const quote = id === 'quote',
@@ -270,7 +267,7 @@ function simpleForm(id) {
     survey = ['evaluation', 'survey'].includes(id),
     track = id === 'status';
   const first =
-    quote && ['coverage', 'business', 'hotels', 'municipal'].includes(part)
+    quote && ['coverage', 'business', 'hotels', 'municipal','eventCover','raceCover'].includes(part)
       ? part
       : quote
         ? 'coverage'
@@ -279,7 +276,7 @@ function simpleForm(id) {
           : 'office';
   const name = t('Ονοματεπώνυμο', 'Full name');
   const input = (key, label, type = 'text', req = true) =>
-    `<label>${label}${req ? ' *' : ''}<input name="${key}" type="${type}" ${req ? 'required' : ''}></label>`;
+    `<label>${label}${req ? ' *' : ''}<input name="${key}" type="${type}" ${type==='number'?'min="1" step="1"':''} ${req ? 'required' : ''}></label>`;
   const select = (key, label, ids) =>
     `<label>${label}<select name="${key}">${options(ids, first, L)}</select></label>`;
   const score = t(
@@ -294,9 +291,10 @@ function simpleForm(id) {
       : input('name', name) +
         input('mail', 'Email', 'email') +
         input('phone', t('Τηλέφωνο', 'Phone'), 'tel', job || quote);
+  if (id==='evaluation') fields=evaluationFields();
   if (quote)
     fields +=
-      select('service', L('services'), ['coverage', 'hotels', 'municipal', 'business']) +
+      select('service', L('services'), ['coverage', 'hotels', 'municipal', 'business','eventCover','raceCover']) +
       input('company', t('Επιχείρηση ή φορέας', 'Organisation')) +
       input('place', t('Τοποθεσία', 'Location')) +
       input('from', t('Από', 'From'), 'date') +
@@ -314,10 +312,11 @@ function simpleForm(id) {
       fields +
       input('date', t('Ημερομηνία γέννησης', 'Birth date'), 'date') +
       input('add', t('Διεύθυνση', 'Address'));
+  fields+=additionalFields(id,input,select);
   if (id === 'contact') fields += input('subject', t('Θέμα', 'Subject'));
   return (
     pageTitle(L(id), L(quote ? 'services' : job || track ? 'career' : 'office')) +
-    `<section class="wrap reading pad"><div>${warning()}<form id="other" autocomplete="off"><div class="fields">${fields}</div>
+    `<section class="wrap reading pad"><div>${id==='evaluation'?'':additions(id)}${id==='contact'||id==='interest'?officeNotice():''}${warning()}<form id="other" autocomplete="off"><div class="fields">${fields}</div>
  ${track ? '' : '<label>' + t('Μήνυμα / ανάγκες', 'Message / requirements') + '<textarea rows="4" ' + (id === 'contact' ? 'required' : '') + '></textarea></label>'}
  ${formPolicy(id)}<button class="btn">${track ? t('Έλεγχος', 'Look up') : quote ? t('Δες ενδεικτική προσφορά', 'Preview sample quote') : t('Δοκιμαστική υποβολή', 'Simulate submission')}</button></form></div>
  <aside><h3>${job ? L(id) : mark()}</h3><p>${id === 'hiring' ? t('Μόνο για εγκεκριμένες αιτήσεις.', 'Approved applicants only.') : job ? t('Δήλωσε τόπο και διαθεσιμότητα για τη συγκεκριμένη ειδικότητα.', 'Enter your location and availability for this role.') : t('Δευτέρα – Παρασκευή', 'Monday – Friday') + ' · 10:00–18:00'}</p><p>${officeAddress()}<br>${phone}<br>${email}</p>${officeMap()}${pageGuide(id)}${rowLinks(job ? ['career', 'status'] : ['faq', 'office'])}</aside></section>`
@@ -325,12 +324,13 @@ function simpleForm(id) {
 }
 let demoRef = '';
 function submitOther(form) {
-  if (page === 'quote') {
+  if (page==='hotelStaff'||page==='quote') {
     if (form.elements.to.value < form.elements.from.value) {
       form.elements.to.setCustomValidity(t('Έλεγξε την ημερομηνία λήξης', 'Check the end date'));
       form.reportValidity();
       return;
     }
+    if (page==='hotelStaff') return completeSample(form);
     const service = L(form.elements.service.value),
       place = esc(form.elements.place.value);
     show(
@@ -355,6 +355,9 @@ function submitOther(form) {
     );
     return;
   }
+  completeSample(form);
+}
+function completeSample(form) {
   const track = page === 'status';
   if (!track) demoRef = 'TEST-' + String(Date.now()).slice(-5);
   const message = track
@@ -374,7 +377,7 @@ function submitOther(form) {
   form.reset();
 }
 function siteResults() {
-  const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(Object.hasOwn(legalDocs,id) ? policySearchText(id) : guideSearchText(id)));
+  const pages = Object.keys(labels).filter((id) => id !== 'error' && matches(L(id)+' '+academySearch(id)+' '+(Object.hasOwn(legalDocs,id) ? policySearchText(id) : guideSearchText(id))));
   const articleLinks = join(stories, (s, i) =>
     matches([tr(s.name),s.tags,s.excerpt].join(' ')) ? link(storyPath(s,i), esc(tr(s.name)) + icon('right')) : '',
   );
@@ -391,8 +394,12 @@ function missing() {
   );
 }
 function otherPage(id) {
+  if (Object.hasOwn(academyLabels,id)) return newDestination(id);
   if (id === 'legal') return policyIndex();
   if (Object.hasOwn(legalDocs,id)) return policyPage(id);
+  if (id === 'shop') return pageTitle(L(id),mark())+'<div class="wrap pad">'+
+    link('shop',t('Άνοιγμα καταστήματος εξοπλισμού','Visit the equipment store'),'btn')+
+    jumpList(['shop-terms','shop-payment','shop-delivery','shop-returns'])+'</div>';
   if (id === 'books') {
     filter = bookLanguage;
     return bookPage();

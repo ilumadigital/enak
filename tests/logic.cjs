@@ -15,6 +15,10 @@ const dom = new JSDOM(html, {
   virtualConsole: vc,
   runScripts: 'dangerously',
   beforeParse(w) {
+    const BrowserDate=w.Date;
+    w.Date=class extends BrowserDate {
+      constructor(...args) {super(...(args.length?args:['2026-12-28T10:00:00Z']));}
+    };
     w.matchMedia = () => ({ matches: true });
     w.scrollTo = () => {};
     w.Element.prototype.getAnimations = () => [];
@@ -56,7 +60,8 @@ async function test() {
   const ids = run(
     'Object.keys(labels).filter(x=>!["error","shop"].includes(x)).concat(stories.map((_,i)=>"post/"+i))',
   );
-  ids.push(...['hotels', 'municipal', 'coverage', 'business', 'services'].map((s) => 'quote/' + s));
+  ids.push(...['hotels', 'municipal', 'coverage', 'business', 'services','eventCover','raceCover'].map((s) => 'quote/' + s));
+  ids.push('checklist/beach','checklist/pool','renewal/pool','renewal/beach',...run('schoolIds').map(id=>'interest/'+id));
   const links = new Set();
   for (const lang of ['', 'en/'])
     for (const id of ids) {
@@ -189,11 +194,19 @@ async function test() {
       go(lang + id);
       for (const key of run('schools[page].options')) {
         change('#offer', key);
-        change('#slot', '2');
+        if (run('officeOnly(selectedOffer)')) {
+          click('.fixedbuy button');
+          assert.equal(run('basket.length'),0);
+          assert(w.location.hash.endsWith('interest/'+id));
+          go(lang+id);
+          continue;
+        }
+        change('#slot', '1');
         click('.fixedbuy button');
-        assert.equal(run('basket[0].k'), key);
-        assert.equal(run('basket[0].n'), 2);
-        assert.equal(run('total()'), run('price(selectedOffer)'));
+        const billed=key==='coastBoat'?'coast':key;
+        assert.equal(run('basket[0].k'), billed);
+        assert.equal(run('basket[0].n'), 1);
+        assert.equal(run('total()'), run('price("'+billed+'")'));
         action('remove:0');
         action('close');
       }

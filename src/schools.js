@@ -1,11 +1,12 @@
 const offerName = (k) => tr(offers[k][0]);
 const has = (k, id) => offers[k].slice(2).includes(id);
 function price(k, discount = false) {
-  return offers[k][1] + (has(k, 'pool') ? 5000 - (discount ? 10800 : 0) : 0);
+  return needsQuote(k) ? null : offers[k][1] + (has(k,'pool') ? tuition.exam - (discount ? tuition.discount : 0) : 0);
 }
-const coursePrice = (id) => money(price(schools[id].options[0]));
+const coursePrice = id => displayPrice(schools[id].options[0]);
+const bookingRoute = (id,k) => k==='coastBoat' ? 'beach' : id;
 const buy = (id, k = schools[id].options[0], s = 0, txt = t('Αγορά Τώρα', 'Buy now')) =>
-  btn('buy:' + id + ':' + k + ':' + s, txt + icon('right'), 'btn');
+  btn('buy:' + id + ':' + k + ':' + s, (starts(bookingRoute(id,k)).length ? actionLabel(k,txt) : L('interest')) + icon('right'), 'btn');
 function homeView() {
   const headline = tr(heroCues[0][1]);
   return `<section class="hero">
@@ -19,6 +20,7 @@ function homeView() {
      <path class="play-icon" d="M7 3v18l14-9z"/>
    </svg>
  </button></div></section>
+ ${homeFinder()}
  <div class="wrap">
  <section class="split choose"><div>${head(L('schools'), t('Πού θέλεις να εκπαιδευτείς;', 'Where will you train?'))}
  <div class="pickers">${join(schoolIds.slice(0, 3), (id, i) => btn('pick:' + id, '<small>0' + (i + 1) + '</small>' + shortName(id) + icon('right'), 'pick', 'aria-pressed="' + (selected === id) + '"'))}</div>
@@ -33,12 +35,13 @@ function homeView() {
 <path d="M105 266Q480 165 889 269" stroke="#f66162" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></svg></figure></section>
  ${instructorStrip()}
  ${cover(L('explore'), 'ENAK Rescue Team', 45, '', '<div class="actions">' + link('rescue', t('Εθελοντική δράση', 'Volunteer work'), 'btn') + more('coverage', t('Χρειάζομαι κάλυψη', 'I need lifeguard services')) + '</div>')}
+ ${homeTrust()}
  <section class="wrap space home-stories">${head(mark(), t('Ιστορίες της σχολής', 'Academy stories'))}${newsGrid([0, 1, 2])}<div class="actions">${more('news')}${more('career')}${more('eclass')}${more('books')}</div></section>
  <section class="wrap split space faq">${head(L('office'), L('faq'))}<div>${faqs(3)}${more('faq')}</div></section>`;
 }
 function selection(id) {
   const s = schools[id];
-  return `${link(id, img(s.img, L(id), '', true), 'pickphoto')}<div class="pickinfo"><div><strong>${tr(s.duration)}</strong><small>${dateText(s.day)} · ${coursePrice(id)}</small></div>${link(id, t('Δες τη σχολή', 'Explore course') + icon('right'), 'btn')}</div>${note()}`;
+  return `${link(id, img(s.img, L(id), '', true), 'pickphoto')}<div class="pickinfo"><div><strong>${tr(s.duration)}</strong><small>${startLabel(id)} · ${coursePrice(id)}</small></div>${link(id, t('Δες τη σχολή', 'Explore course') + icon('right'), 'btn')}</div>${note()}`;
 }
 function choose(id) {
   if (id === selected) return;
@@ -49,29 +52,27 @@ function choose(id) {
 function schoolCards(ids = schoolIds) {
   return `<div class="cards schools">${join(ids, (id) => {
     const s = schools[id];
-    return `<article>${link(id, img(s.img, L(id), '', ids.indexOf(id) < 2), 'frame')}<h3>${link(id, L(id))}</h3><p>${tr(s.duration)} · ${dateText(s.day, true)} · ${coursePrice(id)}</p><div class="actions">${more(id, t('Πρόγραμμα', 'Details'))}${buy(id)}</div></article>`;
+    return `<article>${link(id, img(s.img, L(id), '', ids.indexOf(id) < 2), 'frame')}<h3>${link(id, L(id))}</h3><p>${tr(s.duration)} · ${startLabel(id)} · ${coursePrice(id)}</p><div class="actions">${more(id, t('Πρόγραμμα', 'Details'))}${buy(id)}</div></article>`;
   })}</div>`;
 }
 function chips(ids, text = L, act = 'filter') {
   return `<div class="chips">${join(ids, (id) => btn(act + ':' + id, id === 'all' ? t('Όλα', 'All') : text(id), 'chip', 'aria-pressed="' + (String(filter) === String(id)) + '"'))}</div>`;
 }
 function schedule(compact = false) {
-  return `<div class="schedule">${note()}${chips(['all', ...schoolIds], shortName)}<div id="filtered">${dates(compact)}</div>${compact ? more('classes', t('Πλήρες πρόγραμμα', 'Full schedule')) : ''}</div>`;
+  return `<div class="schedule">${officeNotice()}${note()}${chips(['all', ...schoolIds], shortName)}<div id="filtered">${dates(compact)}</div>${compact ? more('classes', t('Πλήρες πρόγραμμα', 'Full schedule')) : ''}</div>`;
 }
 function dates(compact) {
   const rows = schoolIds
-    .flatMap((id) => [0, 1, 2].map((n) => ({ id, n, s: schools[id] })))
-    .filter(({ id, n }) => (filter === 'all' || filter === id) && (!compact || filter !== 'all' || n === 0))
-    .sort((a, b) => a.s.day + 7 * a.n - b.s.day - 7 * b.n);
-  return join(
-    rows,
-    ({ id, n, s }) =>
-      `<article class="date"><div><strong>${dateText(s.day + 7 * n, true)}</strong><small>${s.time} · ${t('ώρα Ελλάδας', 'Athens time')}</small></div><div>${link(id, L(id))}<small>${tr(s.place)} · ${tr(s.duration)}</small></div><small>${[6, 9, 12][n]} ${t('θέσεις', 'seats')}</small><strong>${coursePrice(id)}</strong>${buy(id, s.options[0], n, t('Κλείσε θέση', 'Book a place'))}</article>`,
-  );
+    .flatMap(id => (starts(id).length ? starts(id) : ['']).map((date,n) => ({id,n,date,s:schools[id]})))
+    .filter(({id,n}) => (filter==='all'||filter===id) && (!compact||filter!=='all'||n===0))
+    .sort((a,b) => (a.date||'z').localeCompare(b.date||'z'));
+  return join(rows, ({id,n,s}) =>
+    `<article class="date"><div><strong>${startLabel(id,n)}</strong></div><div>${link(id,L(id))}<small>${tr(s.place)} · ${tr(s.duration)}</small></div>
+    <small>${more(id,t('Πρόγραμμα','Details'))}</small><strong>${coursePrice(id)}</strong>${buy(id,s.options[0],n,t('Κλείσε θέση','Book a place'))}</article>`);
 }
 function classPage() {
   return (
-    pageTitle(L('classes'), t('Ιανουάριος 2027', 'January 2027')) +
+    pageTitle(L('classes'), mark()) +
     `<div class="wrap pad">${schedule()}${more('compare')}</div>`
   );
 }
@@ -85,7 +86,7 @@ function schoolsPage() {
         'Choose your training environment and explore the qualifications.',
       ),
     ) +
-    `<section class="wrap pad">${note()}${schoolCards()}${rowLinks(['compare', 'classes', 'documents', 'exams'])}</section>`
+    `<section class="wrap pad">${note()}${schoolCards()}${rowLinks(['finder','compare','costs','classes','checklist','documents','exams'])}</section>`
   );
 }
 function comparePage() {
@@ -94,20 +95,21 @@ function comparePage() {
     `<section class="wrap pad">${note()}${pageGuide('compare')}<div class="split">${join(['beach', 'pool'], (id) => {
       const s = schools[id];
       return `<div>${img(s.img)}<h2>${shortName(id)}</h2><p>${introText(id,tr(s.intro))}</p><p>${tr(s.award)}</p><b>${tr(s.duration)} · ${coursePrice(id)}</b><div class="actions">${more(id)}${buy(id)}</div></div>`;
-    })}</div></section>`
+    })}</div></section>` + compareGrid()
   );
 }
 function options(ids, k, fn = offerName) {
   return join(ids, (id) => `<option value="${id}" ${k === id ? 'selected' : ''}>${fn(id)}</option>`);
 }
-function offerOptions(id, k) {
-  return options(schools[id].options, k, (key) => offerName(key) + ' · ' + money(price(key)));
+function offerOptions(id,k,cart=false) {
+  const keys=schools[id].options.filter(key=>!cart || (!officeOnly(key)&&key!=='coastBoat'));
+  return options(keys,k,key=>offerName(key)+' · '+displayPrice(key));
 }
-function slotOptions(id, n) {
-  const s = schools[id];
-  return options([0, 1, 2], n, (a) => dateText(s.day + 7 * a) + ' · ' + s.time);
+function slotOptions(id,n) {
+  return options(starts(id).length ? starts(id).map((_,i)=>i) : [0],n,i=>startLabel(id,i));
 }
 function fees(k, discount = false) {
+  if (needsQuote(k)) return '';
   const pool = has(k, 'pool');
   return `<div class="fees">
  ${join(offers[k].slice(2), (id) => {
@@ -115,23 +117,25 @@ function fees(k, discount = false) {
    if (offers[k].length > 3) base = offers[schools[id].options[0]][1];
    return `<div><span>${t('Δίδακτρα', 'Tuition')} · ${shortName(id)}</span><span>${money(base)}</span></div>`;
  })}
- ${pool && discount ? '<div class="red"><span>' + t('Έκπτωση πισίνας 30%', 'Pool tuition discount 30%') + '</span><span>−' + money(10800) + '</span></div>' : ''}
- ${pool ? '<div><span>' + t('Εξέταστρα πισίνας', 'Pool exam fee') + '</span><span>' + money(5000) + '</span></div>' : ''}
+ ${pool && discount ? '<div class="red"><span>' + t('Έκπτωση πισίνας ', 'Pool tuition discount ')+tuition.percent+'%' + '</span><span>−' + money(tuition.discount) + '</span></div>' : ''}
+ ${pool ? '<div><span>' + t('Εξέταστρα πισίνας', 'Pool exam fee') + '</span><span>' + money(tuition.exam) + '</span></div>' : ''}
  </div>`;
 }
 function feeNotes(k) {
-  return `<small>${has(k, 'beach') ? t('Κρατικά τέλη εκτός συνόλου. ', 'Government charges excluded. ') : ''}${has(k, 'boat') ? t('Το ταχύπλοο αφορά συνεργαζόμενη σχολή. ', 'Powerboat training is provided by a partner. ') : ''}${has(k, 'swim') || k === 'children' ? t('Υποθετικό ποσό για τη δοκιμή. Η γραμματεία επιβεβαιώνει την τιμή.', 'Illustrative amount only. Contact the office for the fee.') : ''}</small>`;
+  return `<small>${has(k, 'beach') ? t('Κρατικά τέλη εκτός συνόλου. ', 'Government charges excluded. ') : ''}${has(k, 'boat') ? t('Το ταχύπλοο αφορά συνεργαζόμενη σχολή. ', 'Powerboat training is provided by a partner. ') : ''}</small>`;
 }
 function booking(id) {
-  const s = schools[id],
-    k = selectedOffer;
-  return `<h3>${t('Κλείσε θέση', 'Reserve a place')}</h3>${note()}
+  const k=selectedOffer;
+  const title=officeOnly(k)||!starts(bookingRoute(id,k)).length ? L('interest') : t('Κλείσε θέση','Reserve a place');
+  return `<h3>${title}</h3>${note()}
  <label>${t('Πρόγραμμα', 'Programme')}<select id="offer">${offerOptions(id, k)}</select></label>
- <label>${t('Έναρξη', 'Start date')}<select id="slot">${slotOptions(id, slot)}</select></label>
- ${fees(k)}${feeNotes(k)}<div class="sum">${t('Σύνολο', 'Total')}<strong>${money(price(k))}</strong></div>${buy(id, k, slot)}`;
+ <label>${t('Έναρξη', 'Start date')}<select id="slot">${slotOptions(bookingRoute(id,k), slot)}</select></label>
+ ${amountTable(k)}${buy(id, k, slot)}`;
 }
 function bottomBuy(id) {
-  return `<span><small>${t('Ενδεικτικά', 'Indicative')}</small>${money(price(selectedOffer))}</span>${buy(id, selectedOffer, slot)}`;
+  const k=selectedOffer;
+  const label=k==='coastBoat'?t('Μόνο Ακτή','Beach only'):t('Ενδεικτικά','Indicative');
+  return `<span><small>${label}</small>${displayPrice(k==='coastBoat'?'coast':k)}</span>${buy(id, selectedOffer, slot)}`;
 }
 function schoolPage(id) {
   const s = schools[id];
@@ -144,7 +148,7 @@ function schoolPage(id) {
    [
      [t('Διάρκεια', 'Duration'), tr(s.duration)],
      [t('Τόπος', 'Location'), tr(s.place)],
-     [t('Ενδεικτική έναρξη', 'Sample start'), dateText(s.day)],
+     [t('Έναρξη', 'Start date'), startLabel(id)],
      [t('Ενδεικτικό κόστος', 'Indicative cost'), coursePrice(id)],
    ],
    ([k, v]) => '<div><small>' + k + '</small><strong>' + v + '</strong></div>',
@@ -153,11 +157,12 @@ function schoolPage(id) {
  ${img(s.more, L(id), 'practice')}<h3>${t('Τι αποκτάς', 'Outcome')}</h3><p>${tr(s.award)}</p>
  ${id === 'boat' ? ext('https://sxolitaxiploon.gr/diploma-taxiploo-skafos/', t('Συνεργαζόμενη σχολή ταχυπλόου', 'Partner powerboat school')) : ''}
  ${id === 'aid' ? more('business') : ''}
- ${id === 'pool' ? '<p>' + t('Η δοκιμαστική έκπτωση 30% στα δίδακτρα αφορά φοιτητές, ανέργους, πολύτεκνους και ένστολους με δικαιολογητικό. Επίλεξέ την στη Λίστα.', 'Students, unemployed people, large families and uniformed personnel can select a 30% tuition discount in the list, subject to proof.') + '</p>' : ''}
- ${fold(t('Πρακτική & ώρες', 'Practice & schedule'), tr(s.place) + ' · ' + tr(s.duration) + '<p>' + t('Τα τμήματα του Ιανουαρίου είναι δείγματα. Η γραμματεία επιβεβαιώνει το τελικό ωράριο.', 'January intakes are examples. The office confirms the final timetable.') + '</p>' + more('classes'))}
+ ${id === 'pool' ? '<p>' + discountCopy() + '</p>' : ''}
+ ${fold(t('Πρακτική & ώρες', 'Practice & schedule'), tr(s.place) + ' · ' + tr(s.duration) + '<p>' + t('Η γραμματεία επιβεβαιώνει το τελικό ωράριο.', 'The office confirms the final timetable.') + '</p>' + more('classes'))}
  ${fold(L('documents'), t('Συμπλήρωσε την αίτηση και έλεγξε με τη γραμματεία ποια έγγραφα χρειάζονται πριν από την πρώτη συνάντηση.', 'Complete the form and check what you need before your first meeting.') + '<br>' + more(docs))}
  ${test ? fold(L('exams'), more(test) + '<br>' + more('renew')) : ''}
- ${fold(t('Πώς επιλέγω τμήμα;', 'How do I choose a class?'), t('Διάλεξε πρόγραμμα και ημερομηνία. Μπορείς να τα αλλάξεις και στη Λίστα πριν από την εικονική αγορά.', 'Choose a programme and starting date. You can edit both in your list before the demo purchase.'))}
+ ${fold(t('Πώς επιλέγω τμήμα;', 'How do I choose a class?'), t('Διάλεξε πρόγραμμα και διαθέσιμη έναρξη. Για τμήμα κατόπιν συνεννόησης επικοινώνησε με τη γραμματεία.', 'Choose a programme and an available date. For courses by arrangement, contact the office.'))}
+ ${additions(id)}
  ${pageGuide(id)}
  ${policyLinks(['training-terms','student-privacy','payment','refunds'])}
  <div class="team-mini"><h3>${t('Γνώρισε την ομάδα', 'Meet the team')}</h3>${teamGrid(s.people)}${more('team')}</div></div>

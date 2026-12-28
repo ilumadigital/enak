@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const CMS_KINDS=['article'=>'Άρθρο','page'=>'Κείμενο σελίδας','job'=>'Αγγελία αρχείου'];
+require_once __DIR__.'/academy.php';
+const CMS_KINDS=['guide'=>'Ενότητες και τιμές','article'=>'Άρθρο','page'=>'Κείμενο σελίδας','job'=>'Αγγελία αρχείου'];
 const CMS_CATEGORIES=['events'=>'Νέα & εκδηλώσεις','training'=>'Εκπαίδευση','features'=>'Γενικά άρθρα','tips'=>'Συμβουλές'];
 const CMS_PAGES=['academy'=>'Ακαδημία','history'=>'Ιστορικό','world'=>'Παγκόσμια ναυαγοσωστική',
     'rescue'=>'Rescue Team','coverage'=>'Ναυαγοσωστική κάλυψη','beach'=>'Ακτή','pool'=>'Πισίνα',
@@ -17,7 +18,7 @@ function cmsPresent(PDO $db): bool {
 }
 function cmsTargets(string $kind): array {
     return match($kind) {
-        'article'=>CMS_CATEGORIES,'job'=>['career'=>'Καριέρα · αρχείο'],'page'=>CMS_PAGES,default=>throw new Denied()
+        'guide'=>GUIDE_NAMES,'article'=>CMS_CATEGORIES,'job'=>['career'=>'Καριέρα · αρχείο'],'page'=>CMS_PAGES,default=>throw new Denied()
     };
 }
 function cmsRefs(string $body,int $cover): array {

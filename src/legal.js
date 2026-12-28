@@ -35,6 +35,7 @@ function policySources(id) {
   if (d.store) links.push([d.store, t('Σελίδα του καταστήματος', 'Shop page')]);
   if (id === 'privacy' || id === 'student-privacy')
     links.push(['https://www.dpa.gr/',t('Αρχή Προστασίας Δεδομένων', 'Hellenic Data Protection Authority')]);
+  if (id === 'shop-terms') links.push(['https://consumer-redress.ec.europa.eu/',t('Ευρωπαϊκή Επιτροπή · Επίλυση διαφορών','European Commission · Consumer redress')]);
   if (id === 'complaints') links.push(['https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas',t('Συνήγορος του Καταναλωτή', 'Greek Consumer Ombudsman')]);
   if (id === 'withdrawal') links.push(['https://eur-lex.europa.eu/legal-content/' + t('EL','EN') + '/TXT/?uri=CELEX%3A02011L0083-20260927',t('Ευρωπαϊκή οδηγία για τα δικαιώματα των καταναλωτών','EU Consumer Rights Directive')]);
   return links;
@@ -48,7 +49,7 @@ function originalPolicies(id) {
 const originalText = row => join(row.runs, run => run.text);
 function policySearchText(id) {
   const doc = legalDocs[id];
-  return [L(id), tr(doc.summary), ...doc.sections.flat().map(tr),
+  return [L(id),academySearch(id), tr(doc.summary), ...doc.sections.flat().map(tr),
     ...originalPolicies(id).map(([url]) => policyOriginals[url].map(originalText).join(' '))].join(' ');
 }
 function originalRuns(runs, heading = false) {
@@ -154,6 +155,7 @@ function policyPage(id) {
   const sources = policySources(id);
   const originals = originalPolicies(id);
   const sections = doc.sections.map(([h,b])=>[tr(h),tr(b),false]);
+  sections.push(...chapterRows(id).map(([h,b])=>[h,b,false]));
   sections.unshift(...originals.map(([url, title]) => [
     originals.length > 1 ? title : t('Πρωτότυπο κείμενο','Original text'), policyOriginals[url], true,
   ]));
@@ -212,8 +214,8 @@ function formPolicy(id) {
     ? t('Συμπλήρωσε το στάδιο πρόσληψης μόνο μετά από πρόσκληση.', 'Complete onboarding only if invited.')
     : t('Η αίτηση αφορά τη θέση που επέλεξες. Μην επισυνάψεις φορολογικά, ιατρικά ή τραπεζικά στοιχεία.', 'This application is for your chosen role. Omit tax, medical and banking details.'))
     : survey ? t('Απόφυγε ονόματα τρίτων στα σχόλια της αξιολόγησης.', 'Leave other people’s names out of your feedback.')
-    : id==='quote' ? t('Δώσε μόνο επαγγελματικά στοιχεία επικοινωνίας. Η εκδήλωση ενδιαφέροντος δεν αποτελεί ανάθεση.', 'Use business contact details only. Requesting a quote does not engage our services.')
+    : ['quote','hotelStaff'].includes(id) ? t('Δώσε μόνο επαγγελματικά στοιχεία επικοινωνίας. Η εκδήλωση ενδιαφέροντος δεν αποτελεί ανάθεση.', 'Use business contact details only. Requesting a quote does not engage our services.')
     : t('Η γραμματεία χρησιμοποιεί τα στοιχεία επικοινωνίας για να απαντήσει στο ερώτημά σου.', 'The office uses your contact details to respond to your question.');
-  const ids = job?['recruitment-privacy','privacy']:survey?['account-terms','privacy']:id==='quote'?['quote-terms','privacy']:['privacy'];
+  const ids = job?['recruitment-privacy','privacy']:survey?['account-terms','privacy']:['quote','hotelStaff'].includes(id)?['quote-terms','privacy']:['privacy'];
   return `<div class="policy-form">${copy}${policyLinks(ids,true)}</div>`;
 }
