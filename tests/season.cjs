@@ -32,6 +32,27 @@ for(const [name,copy] of Object.entries(defaultCopy)){
   },route);
   const act=key=>p.locator('[data-act="'+key+'"]').first().click();
   const text=sel=>p.locator(sel).innerText();
+  const checkQuizOptions=async()=>{
+   const options=p.locator('#quick-body .quiz-option');
+   assert.equal(await options.count(),3);
+   const check=async(option,state)=>{
+    assert(await option.evaluate((el,state)=>{
+     const white='rgb(255, 255, 255)';
+     return el.matches(state)&&getComputedStyle(el).backgroundColor==='rgb(191, 30, 46)'&&
+      ['b','small','svg'].every(sel=>getComputedStyle(el.querySelector(sel)).color===white);
+    },state),state+' '+await option.innerText());
+   };
+   for(const option of await options.all()){
+    await option.hover();
+    await check(option,':hover');
+   }
+   await p.mouse.move(1,1);
+   await p.locator('#quick-body h3').focus();
+   for(const option of await options.all()){
+    await p.keyboard.press('Tab');
+    await check(option,':focus-visible');
+   }
+  };
   const snapshot=async(target,name)=>{
    if(!process.env.SEASON_IMAGES)return;
    await p.locator(target).first().screenshot({path:path.join(process.env.SEASON_IMAGES,name+'.png')});
@@ -54,8 +75,18 @@ for(const [name,copy] of Object.entries(defaultCopy)){
       if(['beach','aid','pool'].includes(page)&&
         schemas.find(s=>s['@type']==='Course')?.description!==$('.cover p').textContent)bad.push([key,'course schema']);
      };
-     for(const route of ['','beach','pool','aid','boat','swim','career','coverage','renew','registration','classes','post/water','post/health','news','contact','books']){
+     for(const route of ['','team','beach','pool','aid','boat','swim','career','coverage','renew','registration','classes','post/water','post/health','news','contact','books']){
       history.replaceState(null,'','/#/'+prefix+route);render();check(route);
+      if(['','team','beach','pool','aid','boat','swim'].includes(route)){
+       const photos=$$('.faculty img,.staff:last-of-type img,.team-mini img').filter(el=>el.offsetWidth);
+       if(!photos.length)bad.push([route,'missing instructors']);
+       for(const el of photos){
+        const style=getComputedStyle(el);
+        if(!style.clipPath.startsWith('polygon(')||style.objectFit!=='cover'||
+           style.objectPosition!=='50% 50%'||Math.abs(el.offsetWidth-el.offsetHeight)>1)
+          bad.push([route,'portrait crop',el.alt]);
+       }
+      }
       if(!route){
        if(scrollY!==0||$('#quick-body').contains(document.activeElement))bad.push('initial quiz focus');
        if($$('.path-grid article').length!==4)bad.push('paths');
@@ -85,10 +116,12 @@ for(const [name,copy] of Object.entries(defaultCopy)){
   for(const prefix of ['','en/']){
    await go(prefix);
    assert((await p.locator('.trust a[href*="/local/reviews"]').first().getAttribute('href')).endsWith(prefix?'hl=en':'hl=el'));
-   await act('quiz:beach');await act('quiz:beach:together');
+   await checkQuizOptions();
+   await act('quiz:beach');await checkQuizOptions();await act('quiz:beach:together');
    assert.match(await text('#quick-body'),/720[,.]00/);
-   await act('quiz:');await act('quiz:pool');await act('quiz:pool:special');
+   await act('quiz:');await act('quiz:pool');await checkQuizOptions();await act('quiz:pool:special');
    assert.match(await text('#quick-body'),/302[,.]00/);assert.match(await text('#quick-body'),/63[,.]00/);
+   await act('quiz:');await act('quiz:aid');await checkQuizOptions();
    await go(prefix+'registration');
    assert.equal(await p.locator('input[name=course]').count(),prefix?4:6);
    await p.locator('input[data-offer=poolOnly]').check();

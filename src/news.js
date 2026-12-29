@@ -100,6 +100,10 @@ function postPage(i) {
  <div class="archive-body" data-story="${i}">${t('Φόρτωση άρθρου…','Loading article…')}</div></div>${rowLinks([s.cat, related, 'news'])}</article><section class="wrap pad">${head(mark(), t('Διάβασε επίσης', 'More stories'))}${newsGrid([1, 2, 3].map((n) => (i + n) % stories.length))}</section>`
   );
 }
+const firstInstructor = 3;
+function personImage(i, alt = '') {
+  return img(portraits[i], alt, i >= firstInstructor ? 'instructor-photo' : '', i < firstInstructor);
+}
 function teamGrid(ids) {
   return (
     '<div class="people">' +
@@ -107,7 +111,7 @@ function teamGrid(ids) {
       let p = people[i];
       return btn(
         'person:' + i,
-        img(portraits[i], p[+en], '', i < 3) +
+        personImage(i, p[+en]) +
           '<strong>' +
           p[+en] +
           '</strong><small>' +
@@ -137,7 +141,7 @@ function person(i) {
   }[i];
   show(
     bar(L('team')) +
-      `<div class="sheetbody profile">${img(portraits[i], p[+en], '', i < 3)}<h2>${p[+en]}</h2><p>${p[2 + Number(en)]}</p>${rowLinks(related)}</div>`,
+      `<div class="sheetbody profile">${personImage(i, p[+en])}<h2>${p[+en]}</h2><p>${p[2 + Number(en)]}</p>${rowLinks(related)}</div>`,
   );
 }
 function teamPage() {

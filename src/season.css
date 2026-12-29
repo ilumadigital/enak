@@ -28,8 +28,6 @@ header.overlay {position:sticky;margin-bottom:calc(-1 * var(--bar))}
 .hero-options b {display:block;font-size:clamp(1.2rem,2.1vw,2.5rem);letter-spacing:-.04em}
 .hero-options svg,.path-index,.season-price {color:var(--red)}
 .hero-options>*:hover,.path-grid article:hover {background:var(--light)}
-.academy-stats b {font-size:clamp(1.4rem,2.25vw,3rem);letter-spacing:-.035em}
-.academy-stats span {align-items:start;gap:.8rem;line-height:1.5}
 .season-heading {margin:var(--space) 0 2.5rem}
 .path-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .path-grid article,.offer-card,.proof-item,.benefit {
@@ -65,7 +63,9 @@ header.overlay {position:sticky;margin-bottom:calc(-1 * var(--bar))}
 }
 .quiz-option b {font-size:clamp(1rem,1.4vw,1.45rem)}
 .quiz-option small {display:block;margin-top:.25rem;color:#ddd}
-.quiz-option:hover,.quiz-option:focus-visible {background:var(--red)}
+.quiz-option:is(:hover,:focus-visible,:active) {background:var(--red);border-color:var(--red);color:white}
+.quiz-option:is(:hover,:focus-visible,:active) small {color:inherit}
+.quiz-option:focus-visible {outline:2px solid white;outline-offset:-5px}
 .further-guide {justify-content:space-between;border-bottom:1px solid var(--rule);padding-block:1.5rem}
 .further-guide .line {flex:none}
 .season-contact {flex-wrap:wrap;gap:1.3rem 2rem;margin:1.6rem 0}
@@ -128,7 +128,6 @@ footer .season-contact small {color:#ccc}
 @media(max-width:940px){
   .quick-quiz,.landing-layout,.season-service {grid-template-columns:1fr}
   .quick-quiz {padding:5vw}
-  .academy-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
   .further-guide {align-items:start;flex-direction:column}
   .school-top .cover h1 {max-width:22ch}
 }
@@ -145,9 +144,6 @@ footer .season-contact small {color:#ccc}
   .season-contact {gap:1rem}
   .season-prices {padding-bottom:0}
   .season-service {margin-block:0}
-  .academy-stats a {padding:1rem}
-  .academy-stats span {font-size:.92rem;display:block;margin-top:.6rem}
-  .academy-stats svg {vertical-align:middle}
   .date a.btn {font-size:.9rem}
   .cover p {line-height:1.5}
   .cover h1,.school-top .cover h1 {font-size:clamp(2.15rem,8vw,3.5rem)}
@@ -156,7 +152,6 @@ footer .season-contact small {color:#ccc}
   .season-call .academy-links {gap:1.2rem}
 }
 @media(max-width:380px){
-  .academy-stats {grid-template-columns:1fr}
   .date .btn {padding:.7rem;font-size:.85rem;gap:.25rem}
   .season-contact {flex-direction:column;align-items:start}
 }

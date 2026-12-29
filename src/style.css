@@ -871,6 +871,12 @@ footer button:hover {
 .photos img {
   aspect-ratio: 1;
 }
+.instructor-photo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+}
 .person strong {
   display: block;
   font-size: 1.25rem;
@@ -1032,6 +1038,12 @@ dialog.cinema {
 .sheetfoot,
 .steps {
   padding: 1.5rem 2rem;
+}
+.profile .instructor-photo {
+  width: min(100%, 55vh, 480px);
+  height: auto;
+  object-position: center;
+  margin-inline: auto;
 }
 .profile img {
   max-height: 55vh;
