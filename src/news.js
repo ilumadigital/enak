@@ -57,9 +57,9 @@ const stories = `0|90|Ποιες παραλίες θα έχουν κάλυψη �
       url: 'https://enak.gr/' + archive[i][1],
     };
   });
-function newsGrid(ids) {
+function newsGrid(ids,prefix='') {
   return (
-    '<div class="cards">' +
+    '<div class="cards">' + prefix +
     join(ids, (i) => {
       const s = stories[i];
       if (!s) return '';
@@ -234,7 +234,8 @@ function mediaGrid() {
   const ids = stories
     .map((_, i) => i)
     .filter((i) => (filter === 'all' || filter === stories[i].cat) && matches([tr(stories[i].name),stories[i].tags,stories[i].excerpt].join(' ')));
-  return ids.length ? newsGrid(ids) : noResult();
+  const latest=editionCards();
+  return ids.length||latest ? newsGrid(ids,latest) : noResult();
 }
 function noResult() {
   return '<p>' + t('Δεν βρέθηκε αποτέλεσμα. Δοκίμασε άλλη λέξη.', 'No results. Try another word.') + '</p>';

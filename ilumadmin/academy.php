@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 // Editors can change text and prices, never markup, links, archived originals or exam keys.
 const GUIDE_NAMES=[
+    'copyHome'=>'Αρχική · ΕΝΑΚ 2027','copyQuiz'=>'Κουίζ επιλογής','copyBeach'=>'Εκπαίδευση Ακτής',
+    'copyPool'=>'Εκπαίδευση Πισίνας','copyAid'=>'Σχολή Πρώτων Βοηθειών','copyRegistration'=>'Εγγραφή μαθητή',
+    'copyCoverage'=>'Κάλυψη για επιχειρήσεις','copyRenew'=>'Ανανέωση · οδηγίες','copyCareer'=>'Κέντρο Καριέρας',
     'world'=>'Διεθνείς οργανισμοί','abroad'=>'Εργασία στο εξωτερικό','evaluation'=>'Κριτήρια αξιολόγησης',
     'edla'=>'Οδηγός e-ΔΛΑ','shoreDocs'=>'Φάκελος Ακτής','poolDocs'=>'Φάκελος Πισίνας',
     'home'=>'Αρχική','calendar'=>'Τιμές, ενάρξεις και αξιολογήσεις','reviews'=>'Κριτικές αποφοίτων',
@@ -34,7 +37,7 @@ function guideCalendar(array $rows): void {
             throw new InvalidInput('Χρησιμοποίησε θετικούς αριθμούς με έως δύο δεκαδικά ψηφία.');
     if ($v[1]>$v[0] || $v[5]>=100 || $v[6]>$v[7]) throw new InvalidInput('Έλεγξε την προσφορά, την έκπτωση και τις τιμές πρώτων βοηθειών.');
     foreach (array_slice($v,8,3) as $dates)
-        if ($dates!=='-') foreach (explode(',',$dates) as $date)
+        if ($dates!=='-' && !(str_starts_with($dates,'weekly:') && guideDate(substr($dates,7)))) foreach (explode(',',$dates) as $date)
             if (!guideDate(trim($date))) throw new InvalidInput('Δώσε έγκυρες ημερομηνίες με μορφή ΕΕΕΕ-ΜΜ-ΗΗ ή παύλα.');
     if (!preg_match('/^[0-5](\.\d{1,2})?$/D',$v[11]) || $v[11]>5 || !preg_match('/^\d{1,7}$/D',$v[12]) || !guideDate($v[13]))
         throw new InvalidInput('Έλεγξε τη βαθμολογία, το πλήθος και την ημερομηνία αξιολογήσεων.');
@@ -43,7 +46,7 @@ function guideBody(string $key,string $lang): string {
     $calendar=$key==='calendar';
     $rows=[];
     foreach (guideDefaults($key,$lang) as $i=>[$heading]) {
-        $h=$calendar?$heading:field('h'.$i,200);
+        $h=($calendar||str_starts_with($key,'copy'))?$heading:field('h'.$i,200);
         $b=field('b'.$i,$calendar?512:4500);
         if (preg_match('/[<>]|\{\{media:/i',$h.$b)) throw new InvalidInput('Επιτρέπεται μόνο απλό κείμενο.');
         if ($calendar && ($i<8 || $i===11)) $b=str_replace(',','.',$b);
@@ -118,18 +121,21 @@ function guidePanel(PDO $db,string $error): string {
     $version=guideStamp($versions);
     if ($error && is_string($_POST['version']??null)) $version=$_POST['version'];
     $s='<p>'.(isset($versions[0])?'Επεξεργάζεσαι προσχέδιο. ':'').'Η αποθήκευση προσχεδίου διατηρεί τη δημόσια έκδοση. Η δημοσίευση ενημερώνει τον ιστότοπο.</p>';
-    if ($calendar) $s.='<p>Ισχύουν και στις δύο γλώσσες. Γράψε τιμές σε ευρώ και ημερομηνίες με κόμμα μεταξύ τους, π.χ. 2027-01-11, 2027-01-18. Η παύλα σημαίνει κατόπιν συνεννόησης. Οι παλιές ημερομηνίες κρύβονται αυτόματα.</p>';
+    if (str_starts_with($key,'copy')) $s.='<p>Διατήρησε τα πεδία σε αγκύλες {…}. Ενημερώνονται από τις τιμές, ενάρξεις και αξιολογήσεις.</p>';
+    if ($calendar) $s.='<p>Ισχύουν και στις δύο γλώσσες. Για εβδομαδιαία επανάληψη από συγκεκριμένη ημέρα γράψε weekly:2027-01-11. Γράψε τιμές σε ευρώ και ημερομηνίες με κόμμα μεταξύ τους, π.χ. 2027-01-11, 2027-01-18. Η παύλα σημαίνει κατόπιν συνεννόησης. Οι παλιές ημερομηνίες κρύβονται αυτόματα.</p>';
     $s.=form('cmsEntry',['kind'=>'guide','target'=>$key,'lang'=>$lang,'version'=>$version],'cms-form');
     foreach ($defaults as $i=>[$heading,$body]) {
         [$h,$b]=$values[$i]??[$heading,$body];
         if ($error && is_string($_POST['h'.$i]??null)) $h=$_POST['h'.$i];
         if ($error && is_string($_POST['b'.$i]??null)) $b=$_POST['b'.$i];
         if ($calendar) $s.=input('b'.$i,$heading,$i===13?'date':'text',$b,'required maxlength="512"');
+        elseif (str_starts_with($key,'copy')) $s.='<label>'.e($heading).'<textarea name="b'.$i.'" required rows="3" maxlength="4500">'.e($b).'</textarea></label>';
         else $s.=input('h'.$i,'Τίτλος '.($i+1),'text',$h,'required maxlength="200"').
             '<label>Κείμενο<textarea name="b'.$i.'" required rows="5" maxlength="4500">'.e($b).'</textarea></label>';
     }
     $s.=selectField('live','Ενέργεια',[0=>'Αποθήκευση προσχεδίου',1=>'Δημοσίευση'],0).submit('Αποθήκευση');
-    $page=['edla'=>'renew','abroad'=>'world','calendar'=>'classes','bookOrders'=>'books','home'=>''][$key]??$key;
+    $page=['copyHome'=>'','copyQuiz'=>'','copyBeach'=>'beach','copyPool'=>'pool','copyAid'=>'aid',
+        'copyCoverage'=>'coverage','copyRegistration'=>'registration','copyRenew'=>'renew','copyCareer'=>'career','edla'=>'renew','abroad'=>'world','calendar'=>'classes','bookOrders'=>'books','home'=>''][$key]??$key;
     $s.='<a class="link" target="_blank" rel="noopener" href="/#/'.($lang==='en'?'en/':'').e($page).'">Προβολή δημόσιας έκδοσης</a>';
     return block(GUIDE_NAMES[$key].' · '.($calendar?'EL + EN':strtoupper($lang)),$s,linkTo('articles',$title,['kind'=>'guide']));
 }

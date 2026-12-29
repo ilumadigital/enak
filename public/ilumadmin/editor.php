@@ -13,7 +13,7 @@ function cmsSave(PDO $db,string $action): array {
         $posted=dateInput('posted');
         $live=(int)choice('live',[0=>true,1=>true]);
         $intro=$kind==='page';
-        $body=field('body',$intro?240:90000);
+        $body=field('body',$intro?800:90000);
         $cover=empty($_POST['cover'])?0:number('cover');
         if (!$posted || ($kind==='job' && $live)) throw new InvalidInput('Οι παλιές αγγελίες μένουν στο αρχείο. Έλεγξε και την ημερομηνία.');
         if ($intro && ($cover || preg_match('/[<>\r\n]|\{\{media:/',$body))) throw new InvalidInput('Η εισαγωγή δέχεται μόνο μία μικρή παράγραφο.');
@@ -134,8 +134,8 @@ function cmsPanel(PDO $db,string $page,int $offset,string $error): string {
                 <button type="button" class="link" data-wrap="link">Σύνδεσμος</button>
                 <button type="button" class="link" data-preview>Προεπισκόπηση</button></div>';
         }
-        $s.='<label>'.($intro?'Εισαγωγή στην υπάρχουσα διάταξη · έως 240 χαρακτήρες':'Κείμενο').
-            '<textarea name="body" required rows="'.($intro?5:18).'" maxlength="'.($intro?240:90000).'">'.e($d['body']??'').'</textarea></label>';
+        $s.='<label>'.($intro?'Εισαγωγή στην υπάρχουσα διάταξη · έως 800 χαρακτήρες':'Κείμενο').
+            '<textarea name="body" required rows="'.($intro?5:18).'" maxlength="'.($intro?800:90000).'">'.e($d['body']??'').'</textarea></label>';
         if (!$intro) {
             $s.='<div class="cms-preview" hidden></div><div class="grid">'.input('cover','Κεντρική φωτογραφία · ID','number',($d['cover']??0)?:'','min="1"').
                 '<label>Αναζήτηση Media<input type="search" data-picker placeholder="Τίτλος ή ID"></label></div>

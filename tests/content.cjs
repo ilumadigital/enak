@@ -69,7 +69,7 @@ for(const lang of ['el','en']){
     const body=context.box.innerHTML;
     if(!process.argv[2]){
       assert.equal(imagesIn(body)[0],'/content.php?media=77');
-      assert.equal(imagesIn(grid)[0],'/content.php?media=77');
+      assert(imagesIn(grid).includes('/content.php?media=77'));
     }
     assert(body.length>0 && !/\{\{media:|<script|<iframe|onerror=|<style|javascript:|enak\.gr\/wp-content\/uploads/.test(body),d.id);
     assert.equal((body.match(/<img | download>/g)||[]).length,(d.body.match(/\{\{media:/g)||[]).length);

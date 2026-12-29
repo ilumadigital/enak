@@ -368,7 +368,9 @@ function schoolExtract(id, directory = false) {
   const {entries, url} = tr(versions);
   const title = directory ? L(id) : faq ? t('Συχνές ερωτήσεις','Frequently asked questions') : '';
   const label = directory ? '<h2>' + title + '</h2>' : title ? '<h3>' + title + '</h3>' : '';
-  const body = join(entries, ({title, runs}) => {
+  const current=id==='beach'?sectionCopy('Beach'):null;
+  const body = (current?fold(t('Πόσο κοστίζει το πτυχίο ναυαγοσώστη ακτής;','How much does beach lifeguard training cost?'),current.faq)+
+    (starts(id).length?fold(t('Πότε ξεκινά το επόμενο τμήμα;','When does the next class start?'),current.startInfo):''):'')+join(entries, ({title, runs}) => {
     const answer = '<p>' + originalRuns(runs) + '</p>';
     return faq ? fold(esc(title), answer) : '<div class="archive-entry"><h3>' + esc(title) + '</h3>' + answer + '</div>';
   });

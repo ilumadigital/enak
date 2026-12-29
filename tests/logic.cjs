@@ -52,7 +52,8 @@ const go = (route = '') => {
   w.render();
 };
 async function test() {
-  assert.equal($('h1').textContent, 'Γίνεναυαγοσώστης.');
+  assert.equal($('.hero-cue').textContent, 'Γίνεναυαγοσώστης.');
+  assert.equal($('h1').textContent,run('sectionCopy("Home").title').replace('&amp;', '&'));
   assert.equal(run('stories.length'), 46);
   assert.equal(run('new Set(filmIds).size'), 40);
   assert.equal(run('filmNames.length'), 41);
@@ -61,7 +62,7 @@ async function test() {
     'Object.keys(labels).filter(x=>!["error","shop"].includes(x)).concat(stories.map((_,i)=>"post/"+i))',
   );
   ids.push(...['hotels', 'municipal', 'coverage', 'business', 'services','eventCover','raceCover'].map((s) => 'quote/' + s));
-  ids.push('checklist/beach','checklist/pool','renewal/pool','renewal/beach',...run('schoolIds').map(id=>'interest/'+id));
+  ids.push('aid/workplace-first-aid','post/health','post/water','checklist/beach','checklist/pool','renewal/pool','renewal/beach',...run('schoolIds').map(id=>'interest/'+id));
   const links = new Set();
   for (const lang of ['', 'en/'])
     for (const id of ids) {
@@ -110,7 +111,7 @@ async function test() {
   assert($('iframe').src.includes('GXgtQBJr2hg'));
   action('close');
   go('news');
-  assert.equal(all('.story').length, 46);
+  assert.equal(all('.story').length, 48);
   change('#query', 'πισινα');
   assert(all('.story').length > 0);
   go('pool');

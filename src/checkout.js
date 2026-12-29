@@ -57,11 +57,11 @@ function basketItem(it, i, edit) {
  ${edit ? `<div class="fields"><label>${t('Τμήμα ΕΝΑΚ', 'Programme')}<select data-change="k:${i}">${offerOptions(it.id, k, true)}</select></label><label>${t('Ημερομηνία', 'Date')}<select data-change="n:${i}">${slotOptions(it.id, it.n)}</select></label></div>` : ''}
  ${!edit || offers[k].length > 3 ? '<p>' + itemDates(it) + '</p>' : ''}
  ${has(k, 'pool') && edit ? `<label>${t('Έκπτωση στα δίδακτρα πισίνας · Με αποδεικτικό', 'Pool tuition discount · Proof required')}<select data-change="discount:${i}">${options(['', 'student', 'unemployed', 'family', 'uniform'], it.discount, (x) => ({ '': t('Χωρίς έκπτωση', 'No discount'), student: t('Φοιτητής', 'Student'), unemployed: t('Άνεργος', 'Unemployed'), family: t('Πολύτεκνος', 'Large family'), uniform: t('Ένστολος', 'Uniformed service') })[x])}</select></label>` : ''}
- ${fees(k, it.discount)}${feeNotes(k)}
+ ${fees(k, it.discount)}${feeNotes(k)}${paymentTerms(k,!!it.discount)}
  </article>`;
 }
 const pickProgram = () =>
-  `<div class="mini-courses">${join(schoolIds, (id) => btn('buy:' + id + ':' + schools[id].options[0] + ':0', img(schools[id].img) + '<span>' + L(id) + '<small>' + coursePrice(id) + '</small></span>' + icon('plus')))}</div>`;
+  `<div class="mini-courses">${join(schoolIds.filter(id=>!officeOnly(schools[id].options[0])), (id) => btn('buy:' + id + ':' + schools[id].options[0] + ':0', img(schools[id].img) + '<span>' + L(id) + '<small>' + coursePrice(id) + '</small></span>' + icon('plus')))}</div>`;
 function listStep() {
   return basket.length
     ? join(basket, (it, i) => basketItem(it, i, true)) +
@@ -149,27 +149,30 @@ const channels = [
   ['other', 'Άλλο', 'Other'],
 ];
 function applicationStep() {
+  const c=sectionCopy('Registration');
   return `${btn('example', t('Συμπλήρωση με δοκιμαστικά στοιχεία', 'Fill in sample details'), 'line')}
  <h3>${t('Στοιχεία ΕΝΑΚ', 'Academy details')}</h3>
  ${field('level', 'Επίπεδο σπουδών', 'Education level', education)}
- <div class="fields">${field('degree', 'Τίτλος σπουδών', 'Degree or qualification')}
- ${field('sport', 'Ειδικότητα ΣΕΦΑΑ (ΤΕΦΑΑ)', 'Physical education speciality', 'text', draft.level === 'sports')}</div>
- <label>${t('Φωτογραφία ταυτότητας σε λευκό φόντο', 'ID photo on white background')} *<small>JPG, JPEG, PNG, HEIC · 5 MB</small>
+ <div class="fields">${field('degree', 'Τίτλος σπουδών', 'Degree or qualification')}<small>${c.degree}</small>
+ ${en||draft.level!=='sports'?'':field('sport','Ειδικότητα ΣΕΦΑΑ (ΤΕΦΑΑ)','', 'text', draft.level === 'sports')+'<small>'+c.speciality+'</small>'}</div>
+ <label>${t('Φωτογραφία ταυτότητας σε λευκό φόντο', 'ID photo on white background')} *<small>${c.photo} JPG, JPEG, PNG, HEIC.</small>
  <input type="file" id="photo" accept=".jpg,.jpeg,.png,.heic" ${photo ? '' : 'required'}></label>
+ <label class="camera">${t('Λήψη φωτογραφίας','Take photo')}<input type="file" id="selfie" capture="user" accept="image/*"></label>
  <small>${t('Δοκιμαστική φωτογραφία για τον φάκελο. Η άδεια προβολής ζητείται χωριστά.', 'Use a sample ID photo. Promotional use requires a separate choice.')}</small>
  ${policyLinks(['student-privacy'],true)}
  ${photo ? '<div class="actions"><small>' + esc(photo.name) + '</small>' + btn('dropPhoto', t('Αφαίρεση', 'Remove'), 'line') + '</div>' : ''}
- <div class="fields">${field('facebook', 'Facebook', 'Facebook', 'text', false, '', '@username')}${field('invoice', 'Επιθυμείς τιμολόγιο;', 'Need an invoice?', yesno)}</div>
+ <div class="fields">${field('facebook', 'Facebook', 'Facebook', 'text', false, '', '@username')}<small>${c.facebook}</small>${field('invoice', 'Επιθυμείτε τιμολόγιο;', 'Need an invoice?', yesno)}</div>
  ${draft.invoice === 'yes' ? `<h3>${t('Στοιχεία επιχείρησης', 'Company details')}</h3><div class="fields">${field('company', 'Επωνυμία', 'Company name')}${field('occupation', 'Επάγγελμα', 'Business activity')}${field('doy', 'ΔΟΥ', 'Tax office')}${field('address', 'Διεύθυνση επιχείρησης', 'Company address')}${field('vat', 'ΑΦΜ επιχείρησης', 'Business tax ID', 'text', true, afm)}${field('tel', 'Τηλέφωνο επιχείρησης', 'Company phone', 'tel', true, telpattern)}</div>` : ''}
  <h3>${t('Ενημερώσεις', 'Preferences')}</h3>
- ${field('news', 'Ενημερώσεις και προσφορές', 'Newsletter and offers', yesno, false)}
+ ${field('news', 'Θέλετε να λαμβάνετε ενημερώσεις & προσφορές από την ΕΝΑΚ;', 'Newsletter and offers', yesno, false)}
  <small>${t('Η επιλογή είναι προαιρετική. Μπορείς να διαγραφείς από τον σύνδεσμο κάθε ενημερωτικού email.', 'Optional. You can unsubscribe from any newsletter email.')}</small>
- ${field('via', 'Πώς έμαθες για την ΕΝΑΚ;', 'How did you hear about us?', channels)}
- ${field('code', 'Εκπτωτικός κωδικός', 'Discount code', 'text', false)}<small>${t('Στη δοκιμή ο κωδικός καταγράφεται μόνο στην προεπισκόπηση.', 'In the demo the code only appears in your review.')}</small>
- ${field('comments', 'Σχόλια', 'Comments', 'textarea', false)}
+ ${field('via', 'Πώς μάθατε για την ΕΝΑΚ;', 'How did you hear about us?', channels)}
+ ${field('code', 'Εκπτωτικός κωδικός', 'Discount code', 'text', false)}<small>${c.code}</small><small>${t('Στη δοκιμή ο κωδικός καταγράφεται μόνο στην προεπισκόπηση.', 'In the demo the code only appears in your review.')}</small>
+ ${field('comments', 'Σχόλια', 'Comments', 'textarea', false)}<small>${c.comments}</small>
  <small>${t('Μη γράψεις στοιχεία υγείας ή ιατρικό ιστορικό στα σχόλια.', 'Do not enter health information in comments.')}</small>
  ${fold(t('Δήλωση συμμετοχής', 'Participation statement'), t('Η αίτηση αφορά ενήλικους. Η δήλωση καλύπτει την ακρίβεια των στοιχείων, την τήρηση του κανονισμού, την κολυμβητική ικανότητα, τη φυσική κατάσταση και την ενημέρωση για τους κινδύνους. Πρόκειται για περίληψη δοκιμής.', 'This adult application covers accuracy, school rules, swimming ability, fitness and awareness of risk. This is a demo summary.') + '<br>' + ext(t('https://enak.gr/registration/', 'https://enak.gr/student-registration/?lang=en'), t('Φόρμα εγγραφής ΕΝΑΚ', 'ENAK registration form')))}
- ${tick('fit', t('Δηλώνω ότι πληρώ τις προϋποθέσεις συμμετοχής.', 'I meet the participation conditions.'))}
+ ${tick('fit', t('Δηλώνω υπεύθυνα ότι τα στοιχεία που δηλώνω σε αυτή την αίτηση εγγραφής είναι αληθή. Πληρώ τις προϋποθέσεις συμμετοχής.', 'I confirm my information is true and I meet the participation conditions.')+
+ (basket.some(({k})=>has(k,'beach')||has(k,'pool'))?t(' Για τα προγράμματα ναυαγοσωστικής δηλώνω ότι είμαι σε θέση να κολυμπήσω.',' For lifeguard programmes I confirm that I am able to swim.') : ''))}
  ${tick('media', t('Προαιρετικά, επιτρέπω τη χρήση εικόνας από το μάθημα στην ιστοσελίδα της ΕΝΑΚ.', 'Optional permission to feature class photos or videos on the ENAK website.'), false)}
  ${policyLinks(['media-consent'],true)}
  ${tick('terms', t('Διάβασα και αποδέχομαι τους όρους φοίτησης και την πολιτική αλλαγών του τμήματος.', 'I accept the enrolment terms and the course change policy.'))}

@@ -9,6 +9,7 @@ function applyChapter(d) {
     const rows = JSON.parse(d.intro);
     if (!target || !Array.isArray(rows) || rows.length!==target.length ||
       rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(v=>typeof v!=='string'||!v.trim()))) return;
+    if (d.target.startsWith('copy') && rows.some(([key],i)=>key!==target[i][0])) return;
     if (d.target==='calendar' && !validCalendar(rows)) return;
     academy[d.target][d.lang]=rows;
   } catch { /* Older hosts continue to use bundled copy. */ }
@@ -33,35 +34,19 @@ function additions(id) {
 }
 function academySearch(key) {
   const extra={world:'abroad',books:'bookOrders',renew:'edla'}[key];
-  const values=[...chapterRows(key),...chapterRows(extra)];
+  const copy={home:'Home',registration:'Registration',coverage:'Coverage',renew:'Renew',career:'Career'}[key]||courseCopy(key);
+  const values=[...chapterRows(key),...chapterRows(extra),...chapterRows('copy'+copy)];
   return values.flat().join(' ');
 }
-const reviewsLink = () => ext('https://search.google.com/local/reviews?placeid=ChIJXwplLVi8oRQRCx-iHEhGbPc&hl='+t('el','en'),t('Όλες οι κριτικές στο Google','All reviews on Google')+icon('right'));
+const reviewsLink = () => ext(reviewsURL(),t('Δείτε όλες τις αξιολογήσεις στο Google','View all Google reviews')+icon('right'));
 function testimonials(short=false) {
   const [rating,count,date]=calendarFields().slice(11);
   return `<div class="review-meta"><strong>${esc(rating.replace('.',t(',','.')))} / 5</strong>
-    <div>${esc(count)} ${t('αξιολογήσεις Google','Google reviews')}<br>
+    <div>${esc(count)} ${t('αξιολογήσεις στο Google','Google reviews')}<br>
     <small>${t('Στοιχεία ΕΝΑΚ','ENAK snapshot')} · ${formatISO(date)}</small></div></div>
     <div class="review-grid">${join(chapterRows('reviews').slice(0,short?2:undefined),([course,quote])=>
       '<figure><blockquote>'+esc(quote)+'</blockquote><figcaption>Google · '+esc(course)+'</figcaption></figure>')}</div>
-    <div class="academy-links">${short?more('reviews'):reviewsLink()}${more('evaluation')}</div>`;
-}
-function homeFinder() {
-  const [h,b]=chapterRows('home')[0];
-  return `<section class="wrap academy-home"><div class="academy-invite"><div>${eye(t('3 ερωτήσεις','3 questions'))}<h2>${esc(h)}</h2>
-  <p>${esc(b)}</p></div><div>${link('finder',L('finder')+icon('right'),'btn')}${more('interest')}</div></div>
-  <div class="academy-stats">${join([
-    ['1996',t('Ίδρυση της ΕΝΑΚ','ENAK founded'),'history'],
-    ['11.500+',t('Απόφοιτοι','Graduates'),'career'],['4',t('Πιστοποιήσεις ISO','ISO certifications'),'certificates'],
-    ['46 + 5',t('Σκάφη και Jet Ski','Boats and jet skis'),'facilities']
-  ],([value,title,id])=>link(id,'<b>'+(!en?value:value.replace('.',','))+'</b><span>'+title+icon('right')+'</span>'))}</div>
-  <small>${t('Στοιχεία 2026 · Άδεια σχολής από το 1997 · Εκπαιδευτικό κέντρο EFR 28559','2026 figures · School licensed since 1997 · EFR Training Centre 28559')}</small></section>`;
-}
-function homeTrust() {
-  return `<section class="wrap pad trust">${head('ENAK',L('reviews'))}${testimonials(true)}
-   <div class="trust-projects">${eye(t('Συνεργασίες','Partnerships'))}<h2>${t('Από την Τήνο στη Θήρα','From Tinos to Thira')}</h2>
-   <p>${t('Δες πώς οργανώνεται η ναυαγοσωστική κάλυψη σε νησιωτικές ακτές, δημόσια κολυμβητήρια και εγκαταστάσεις φιλοξενίας.','Explore lifeguard services on island beaches, at municipal pools and in hospitality.')}</p>
-   ${jumpList(['projects','coverage','quote'])}</div></section>`;
+    ${reviewActions()}${short?more('reviews'):more('evaluation')}`;
 }
 function projectList() {
   return `<div class="project-list">${join(chapterRows('projects'),([title,scope],i)=>`<article>

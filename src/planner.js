@@ -6,7 +6,7 @@ function validCalendar(rows) {
   const values=rows.map(r=>r[1]);
   return values.length===14 && values.slice(0,8).every(v=>/^\d{1,5}(\.\d{1,2})?$/.test(v)&&Number(v)>0)
     && +values[0]>=+values[1] && +values[7]>=+values[6] && +values[5]<100
-    && values.slice(8,11).every(v=>v==='-' || v.split(',').every(d=>isoOK(d.trim())))
+    && values.slice(8,11).every(v=>v==='-' || (v.startsWith('weekly:') && isoOK(v.slice(7))) || v.split(',').every(d=>isoOK(d.trim())))
     && /^[0-5](\.\d{1,2})?$/.test(values[11]) && +values[11]<=5 && /^\d{1,7}$/.test(values[12]) && isoOK(values[13]);
 }
 function athensToday() {
@@ -14,6 +14,14 @@ function athensToday() {
 }
 const formatISO = iso => !iso ? t('Σε συνεννόηση','By arrangement') :
   new Intl.DateTimeFormat(en?'en-GB':'el-GR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(iso+'T00:00:00Z'));
+function classDates(value,today) {
+  if (!value.startsWith('weekly:'))
+    return [...new Set(value.split(',').map(d=>d.trim()).filter(d=>isoOK(d)&&d>=today))].sort();
+  const first=Date.parse(value.slice(7)),week=7*86400000;
+  const offset=Math.max(0,Math.ceil((Date.parse(today)-first)/week));
+  return [0,1,2,3].map(i=>new Date(first+(offset+i)*week).toISOString().slice(0,10));
+}
+let catalogueDay;
 function loadCatalogue() {
   const v=calendarFields();
   const [base,coast,boat,pool,exam,,greek,efr]=v.slice(0,8).map(n=>Math.round(Number(n)*100));
@@ -21,8 +29,9 @@ function loadCatalogue() {
     full:coast+pool+greek,poolAid:pool+greek};
   for (const [k,cents] of Object.entries(fees)) offers[k][1]=cents;
   const today=athensToday();
+  catalogueDay=today;
   for (const [i,id] of ['beach','pool','aid'].entries()) {
-    schools[id].dates=[...new Set(v[8+i].split(',').map(d=>d.trim()).filter(d=>isoOK(d)&&d>=today))].sort();
+    schools[id].dates=classDates(v[8+i],today);
   }
   return {base,exam,percent:+v[5],discount:Math.round(pool*Number(v[5])/100)};
 }
@@ -39,12 +48,16 @@ function paymentTerms(k,discount=false) {
   let due = price(k,discount), out='';
   if (has(k,'beach') && tuition.base>offers.coast[1]) {
     const saved=tuition.base-offers.coast[1];
-    out+='<p><s>'+money(due+saved)+'</s> · <strong>'+t('Όφελος ','Save ')+money(saved)+'</strong></p>';
+    out+='<p><strong>'+t('Όφελος ','Save ')+money(saved)+'</strong></p>';
   }
   if (has(k,'boat')) {
     due-=offers.boatOnly[1];
     out+='<p>'+t('Στη γραμματεία για το Ταχύπλοο','Powerboat payment at the office')+' · '+money(offers.boatOnly[1])+'</p>';
     if (due) out+='<p>'+t('Χωριστά για την Ακτή','Separate beach course fee')+' · '+money(due)+'</p>';
+  }
+  if (k==='poolOnly') {
+    due-=tuition.exam;
+    out+='<p>'+t('Δόσεις μόνο στα δίδακτρα. Χωριστά εξέταστρα ','Tuition instalments only. Separate exam fee ')+money(tuition.exam)+'</p>';
   }
   if (['coast','coastBoat','poolOnly'].includes(k))
     out+=fold(t('Άτοκες δόσεις με πιστωτική κάρτα','Interest-free credit card instalments'),

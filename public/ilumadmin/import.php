@@ -177,6 +177,8 @@ try {
     if ($cmd==='install') {
         cmsSetup($db);
         cmsSeed($db);
+    } elseif ($cmd==='edition2027') {
+        echo 'Drafts: '.cmsEditionDrafts($db).PHP_EOL;
     } elseif ($cmd==='fetch') {
         if (!extension_loaded('curl') || !extension_loaded('fileinfo') || !extension_loaded('zip')) throw new RuntimeException('extensions');
         $lock=fopen(cmsFolder().'/.import','c');

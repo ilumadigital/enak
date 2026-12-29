@@ -55,8 +55,13 @@ const versions=journal.flatMap(row=>Object.values(row));
 if (journal.length!==46 || versions.length!==90 || new Set(versions.map(row=>row.id)).size!==90 ||
   versions.some(row=>!row.title || !row.lines.length || row.lines.some(line=>typeof line!=='string') ||
     row.links.some(url=>!/^https?:\/\//i.test(url)))) throw Error('Invalid journal archive');
+const edition=JSON.parse(source('edition.json'));
+for (const pair of Object.values(edition)) for (const lang of ['el','en']) {
+  const post=pair[lang];
+  if (!post?.title || !post.body || !post.url.startsWith('https://enak.gr/'+post.slug+'/')) throw Error('Invalid article');
+}
 const packed=gzipSync(JSON.stringify(journal),{level:9}).toString('base64');
-const compiledOriginals = 'const packedArchive = '+inlineData(packed)+';\nconst boatPractice = '+inlineData(boatTest)+';\nconst poolPractice = '+inlineData(tests)+';\nconst academy = ' + inlineData(academy) + ';\nconst policyOriginals = ' + inlineData(originals)
+const compiledOriginals = 'const edition = '+inlineData(edition)+';\nconst packedArchive = '+inlineData(packed)+';\nconst boatPractice = '+inlineData(boatTest)+';\nconst poolPractice = '+inlineData(tests)+';\nconst academy = ' + inlineData(academy) + ';\nconst policyOriginals = ' + inlineData(originals)
   + ';\nconst schoolOriginals = ' + inlineData(schoolOriginals) + ';';
 const js = [
   'tube',
@@ -79,6 +84,8 @@ const js = [
   'navigation',
   'motion',
   'student',
+  'season',
+  'edition',
   'main',
 ]
   .map((key) => key === 'formatter' ? read(join(root,'editor.js'),'utf8').split('function enableEditor(')[0] : (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
@@ -95,7 +102,7 @@ const html = source('shell.html')
       source('navigation.css') +
       source('motion.css') +
       source('student.css') +
-      source('legal.css') + source('academy.css'),
+      source('legal.css') + source('academy.css') + source('season.css'),
   )
   .replace('/*MODULES*/', () => compiledOriginals + '\n' + js)
   .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
@@ -108,9 +115,10 @@ for (const name of ['enak-hero.mp4', 'enak-mobile.mp4', 'enak-hero.jpg']) {
 }
 for (const dir of ['ilumadmin','public/ilumadmin']) {
   mkdirSync(join(root,dir),{recursive:true});
+  write(join(root,dir,'edition.json'),source('edition.json'));
   write(join(root,dir,'academy.json'),source('academy.json'));
 }
-for (const path of ['.htaccess','content.php']) write(join(root,'public',path),read(join(root,path)));
+for (const path of ['.htaccess','content.php','edition.php']) write(join(root,'public',path),read(join(root,path)));
 // The public site can be built without the private application sources.
 if (process.argv.includes('--website-only')) process.exit(0);
 // Build two independently installable applications. No private folders or Composer output.

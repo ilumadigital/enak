@@ -33,6 +33,7 @@ assert(!/RewriteRule \^(?:myenak|ilumadmin|content\\\.php).*301/.test(rules));
     p.on('pageerror',err=>errors.push(err.message));
     const cfg=structuredClone(source.calendar.el);
     cfg[3][1]='400';cfg[4][1]='60';cfg[5][1]='20';cfg[8][1]='-';
+    cfg[10][1]='2027-01-12, 2027-01-19';
     cfg[9][1]='2026-03-15, 2027-02-01, 2027-02-01, 2027-01-19';
     const entry=(target,lang,v)=>({kind:'guide',target,lang,intro:JSON.stringify(v)});
     const entries=[entry('calendar','el',cfg),entry('home','en',[['Edited headline','Visible in English only']]),

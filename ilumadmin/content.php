@@ -7,6 +7,35 @@ const CMS_CATEGORIES=['events'=>'Νέα & εκδηλώσεις','training'=>'Ε�
 const CMS_PAGES=['academy'=>'Ακαδημία','history'=>'Ιστορικό','world'=>'Παγκόσμια ναυαγοσωστική',
     'rescue'=>'Rescue Team','coverage'=>'Ναυαγοσωστική κάλυψη','beach'=>'Ακτή','pool'=>'Πισίνα',
     'swim'=>'Κολύμβηση','aid'=>'Πρώτες βοήθειες'];
+// Staff can edit a private override of each public article. Never overwrite prior work.
+function cmsEditionDrafts(PDO $db): int {
+    $edition=json_decode(file_get_contents(__DIR__.'/edition.json'),true,12,JSON_THROW_ON_ERROR);
+    return transaction($db,function() use($db,$edition) {
+        $count=0;
+        foreach ($edition as $pair) {
+            $saved=[];
+            foreach (['el','en'] as $lang) {
+                $a=$pair[$lang];
+                $existing=one($db,"SELECT id FROM enak_cms_entries WHERE kind='article' AND source_url=? AND lang=? FOR UPDATE",[$a['url'],$lang]);
+                if ($existing) {
+                    $saved[$lang]=(int)$existing['id'];
+                    continue;
+                }
+                if (!isset(CMS_CATEGORIES[$a['category']]) || !guideDate($a['posted'])) throw new RuntimeException('edition');
+                run($db,"INSERT INTO enak_cms_entries(kind,target,lang,title,posted,body,excerpt,tags,seo,origin,source_url,live)
+                    VALUES('article',?,?,?,?,?,?,?,?,'edition2027',?,0)",[$a['category'],$lang,$a['title'],$a['posted'],
+                    $a['body'],$a['description'],$a['keyphrase'],$a['description'],$a['url']]);
+                $saved[$lang]=(int)$db->lastInsertId();
+                audit($db,null,'cms.edition',$saved[$lang]);
+                $count++;
+            }
+            foreach (['el'=>'en','en'=>'el'] as $lang=>$other)
+                run($db,"UPDATE enak_cms_entries SET peer=? WHERE id=? AND origin='edition2027' AND peer IS NULL",
+                    [$saved[$other],$saved[$lang]]);
+        }
+        return $count;
+    });
+}
 function cmsFolder(): string {
     $dir=privateFolder().'/media';
     checkPrivate($dir,true);
