@@ -59,6 +59,34 @@ for(const [name,copy] of Object.entries(defaultCopy)){
   };
   await p.goto('https://test.enak/');
   await p.waitForFunction(()=>window.enakReady);
+  await p.evaluate(()=>document.fonts.ready);
+  // Check the actual copy and action boxes, including the space occupied by the
+  // sticky purchase bar. A fixed-height background can hide overflowing text.
+  for(const [width,height] of [[1520,711],[1901,889],[1366,625],[390,844],[320,568],[320,420],[568,320],[480,320]]){
+   await p.setViewportSize({width,height});
+   const failures=await p.evaluate(()=>{
+    const bad=[];
+    for(const prefix of ['','en/'])for(const key of ['pool','beach','aid','boat','swim','career','coverage','renew']){
+     const route=prefix+key;
+     history.replaceState(null,'','/#/'+route);render();skipIntro();
+     const cover=$('.cover'),buy=$('.fixedbuy'),top=$('header').getBoundingClientRect().bottom;
+     const bottom=buy&&buy.offsetWidth&&getComputedStyle(buy).visibility==='visible'
+       ?buy.getBoundingClientRect().top:innerHeight;
+     const edge=cover.getBoundingClientRect().bottom;
+     if(edge>bottom+1)bad.push([route,'cover below viewport']);
+     for(const el of $$('h1,p,a,button',cover)){
+      const text=document.createRange();
+      text.selectNodeContents(el);
+      for(const box of [el.getBoundingClientRect(),text.getBoundingClientRect()]){
+       if(!box.height||box.top<top-1||box.bottom>edge+1||box.left<0||box.right>innerWidth+1)
+        bad.push([route,el.tagName,box.top,box.bottom,top,edge]);
+      }
+     }
+    }
+    return bad;
+   });
+   assert.deepEqual(failures,[],width+'x'+height+' '+JSON.stringify(failures));
+  }
   for(const width of [360,390,768,1440]){
    await p.setViewportSize({width,height:844});
    for(const prefix of ['','en/']){

@@ -168,6 +168,53 @@ footer .season-contact small {color:#ccc}
   .cover:has(h1) .btn {padding:.7em 1em;gap:.75em}
 }
 
+/* Fit the original introduction and controls as one unit. */
+.cover[data-fit] {
+  --cover-gap: .85rem;
+  --corner: clamp(1.5rem, 5vw, 6rem);
+  padding-bottom: 1.3rem;
+}
+.cover[data-fit]:has(h1) h1 {
+  max-width: 26ch;
+  font-size: clamp(1.45rem, min(7vw, var(--hero-space) * .078), 3.75rem);
+  line-height: 1.04;
+}
+.cover[data-fit] .eyebrow {margin-bottom: .5rem}
+.cover[data-fit] p {max-width: 78ch; margin-top:.5rem; font-size:clamp(.9rem,1.15vw,1.1rem); line-height:1.32}
+.cover[data-fit]:has(h1) :is(.actions,.academy-links) {margin-top:.65rem;gap:.45rem .9rem}
+.cover[data-fit]:has(h1) :is(.btn,.film,.line) {min-height:44px;font-size:.88rem;gap:.45em}
+.cover[data-fit]:has(h1) .btn {padding:.6em .9em}
+.cover[data-fit]:has(h1) .play {width:30px;height:30px}
+header:not(.scrolled) + main .school-top:has([data-fit="short"],[data-fit="tight"]) ~ .fixedbuy {
+  visibility:hidden;
+}
+.school-top .cover:is([data-fit="short"],[data-fit="tight"]) {
+  min-height:min(var(--cover-height),var(--hero-space));
+}
+.cover[data-fit="tight"] {--cover-gap:.45rem;--corner:1.25rem;padding-bottom:.55rem}
+.cover[data-fit]::after {background:linear-gradient(100deg,#030303b8,#03030385)}
+.cover[data-fit="tight"] .eyebrow {display:none}
+.cover[data-fit="tight"]:has(h1) h1 {font-size:clamp(1.25rem,5.75vw,1.65rem);max-width:100%}
+.cover[data-fit="tight"] p {font-size:.875rem;line-height:1.21;max-width:none;margin-top:.35rem}
+.cover[data-fit="tight"]:has(h1) :is(.actions,.academy-links) {margin-top:.4rem;gap:.2rem .75rem}
+.cover[data-fit="tight"]:has(h1) .academy-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cover[data-fit="tight"] .academy-links > :only-child {grid-column:1 / -1;justify-self:start}
+.cover[data-fit="tight"]:has(h1) .academy-links > * {font-size:.85rem;line-height:1.1;padding:.35em}
+.cover[data-fit="tight"] .academy-links svg {display:none}
+@media(min-width:450px) and (max-height:480px) {
+  .cover[data-fit="tight"]:has(p) .wrap {
+    display:grid;grid-template-columns: 2fr 3fr;gap:.3rem .85rem;align-items:center
+  }
+  .cover[data-fit="tight"] p {grid-column:2;grid-row:1 / 3;margin:0}
+  .cover[data-fit="tight"]:has(h1) h1 {font-size:1.25rem}
+  .cover[data-fit="tight"]:has(h1) :is(.actions,.academy-links) {margin:0}
+  .cover[data-fit="tight"]:has(.academy-links) p {grid-row:1}
+  .cover[data-fit="tight"] .academy-links {grid-column:1 / -1}
+}
+@media(max-height:360px) {
+  .top-notice {padding:.3rem 1rem;line-height:1.25;min-height:44px}
+}
+
 .contact-line,.footer-resources {display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;line-height:1.55;padding-block:1.5rem}
 .contact-line a {white-space:nowrap}
 .footer-resources {column-gap:1.5rem;font-size:.95rem;border-top:1px solid #fff4}
