@@ -96,12 +96,12 @@ for(const [name,copy] of Object.entries(defaultCopy)){
    assert.equal(await p.evaluate(()=>total()),41000);
    await p.selectOption('[data-change="discount:0"]','student');
    assert.equal(await p.evaluate(()=>total()),30200);
-   assert.doesNotMatch(await text('dialog'),/ταχυπλόου|speedboat|powerboat/i);
+   assert.doesNotMatch(await text('#enrol'),/ταχυπλόου|speedboat|powerboat/i);
    await p.evaluate(()=>{basket=[];closePanel();});
    await go(prefix+'beach');
    await act('buy:beach:coastBoat:0');
    assert.equal(await p.evaluate(()=>total()),34000);
-   assert.doesNotMatch(await text('dialog'),/ταχυπλόου|speedboat|powerboat/i);
+   assert.doesNotMatch(await text('#enrol'),/ταχυπλόου|speedboat|powerboat/i);
    await p.evaluate(()=>{basket=[];closePanel();});
   }
   await go('registration');

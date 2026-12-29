@@ -31,7 +31,12 @@ function imagesIn(markup) {
 function checkSiteImages(){
   const home=run('homeView()');
   assert(home.includes('<video class="background" poster="/media/enak-hero.jpg" muted loop playsinline'));
-  imagesIn(home);
+  const gear=run('equipmentSection()');
+  assert(home.includes(gear));
+  const assets=[...gear.matchAll(/<img [^>]*?src="([^"]*)"/g)].map(m=>m[1]);
+  assert.deepEqual([...new Set(assets)].sort(),['/media/gear/binoculars.jpg','/media/gear/kit.webp','/media/gear/tube.webp']);
+  for(const name of assets) assert(fs.readFileSync('.'+name).equals(fs.readFileSync('public'+name)));
+  imagesIn(home.replace(gear,''));
   assert.equal(run('logo'),'/content.php?media=9751');
   const gallery=imagesIn(run('filter="all";galleryGrid()'));
   assert.equal(gallery.length,84);

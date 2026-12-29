@@ -64,7 +64,7 @@ const packed=gzipSync(JSON.stringify(journal),{level:9}).toString('base64');
 const compiledOriginals = 'const edition = '+inlineData(edition)+';\nconst packedArchive = '+inlineData(packed)+';\nconst boatPractice = '+inlineData(boatTest)+';\nconst poolPractice = '+inlineData(tests)+';\nconst academy = ' + inlineData(academy) + ';\nconst policyOriginals = ' + inlineData(originals)
   + ';\nconst schoolOriginals = ' + inlineData(schoolOriginals) + ';';
 const js = [
-  'tube',
+  'equipment',
   'media',
   'legal-data',
   'directory',
@@ -81,6 +81,7 @@ const js = [
   'planner',
   'practice',
   'checkout',
+  'registration',
   'navigation',
   'motion',
   'student',
@@ -88,7 +89,7 @@ const js = [
   'edition',
   'main',
 ]
-  .map((key) => key === 'formatter' ? read(join(root,'editor.js'),'utf8').split('function enableEditor(')[0] : (key === 'tube' ? source('tube.js').trimEnd() : source(key + '.js')))
+  .map((key) => key === 'formatter' ? read(join(root,'editor.js'),'utf8').split('function enableEditor(')[0] : source(key + '.js'))
   .join('\n');
 const html = source('shell.html')
   .replace(
@@ -102,7 +103,7 @@ const html = source('shell.html')
       source('navigation.css') +
       source('motion.css') +
       source('student.css') +
-      source('legal.css') + source('academy.css') + source('season.css'),
+      source('legal.css') + source('academy.css') + source('season.css') + source('registration.css') + source('equipment.css'),
   )
   .replace('/*MODULES*/', () => compiledOriginals + '\n' + js)
   .replace('/*TIDE*/', () => read(join(root, 'src', 'tide.mp4')).toString('base64'));
@@ -110,7 +111,8 @@ const html = source('shell.html')
 mkdirSync(join(root, 'public'), { recursive: true });
 for (const path of ['index.html', 'public/index.html']) write(join(root, path), html);
 mkdirSync(join(root, 'public', 'media'), { recursive: true });
-for (const name of ['enak-hero.mp4', 'enak-mobile.mp4', 'enak-hero.jpg']) {
+mkdirSync(join(root, 'public', 'media','gear'), { recursive: true });
+for (const name of ['enak-hero.mp4', 'enak-mobile.mp4', 'enak-hero.jpg', 'gear/tube.webp','gear/kit.webp','gear/binoculars.jpg']) {
   write(join(root, 'public', 'media', name), read(join(root, 'media', name)));
 }
 for (const dir of ['ilumadmin','public/ilumadmin']) {

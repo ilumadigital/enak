@@ -17,7 +17,9 @@
   margin:clamp(2rem,4vw,4rem) 0 1rem
 }
 .academy-stats a {padding:clamp(1rem,2.4vw,3rem);border-left:1px solid #444}
-.academy-stats a:hover,.academy-stats a:focus-visible {background:var(--red)}
+.academy-stats a:hover,.academy-stats a:focus-visible {background:var(--red);color:white}
+.academy-stats a:focus-visible {outline:3px solid white;outline-offset:-6px}
+.academy-stats a:is(:hover,:focus-visible) svg {transform:translateX(.15em)}
 .academy-stats b,.review-meta strong {
   display:block;font-size:clamp(2.2rem,4.7vw,5.2rem);line-height:1.15;letter-spacing:-.06em;
   font-variant-numeric:tabular-nums
