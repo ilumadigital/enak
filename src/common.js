@@ -64,7 +64,7 @@ const head = (k, h, p = '') =>
   `<div class="section-title">${eye(k)}<h2>${h}</h2>${p ? '<p>' + p + '</p>' : ''}</div>`;
 const more = (id, txt = L(id)) => link(id, txt + icon('right'), 'line');
 const closeBtn = () => btn('close', icon('close'), 'round', 'aria-label="' + t('Κλείσιμο', 'Close') + '"');
-const allLink = (ids) => join(ids, (x) => link(x));
+const allLink = (ids) => join(ids, (x) => navTarget(x));
 const rowLinks = (ids) => `<div class="linkrows">${join(ids, (id) => link(id, L(id) + icon('right')))}</div>`;
 const fold = (q, a, open = false) =>
   `<details ${open ? 'open' : ''}><summary>${q}${icon('plus')}</summary><div>${a}</div></details>`;
@@ -85,7 +85,7 @@ const officeAddress = () => t('Μαντζαγριωτάκη 72, Καλλιθέα
 const officeMap = () =>
   ext(
     'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(officeAddress()),
-    t('Οδηγίες στον χάρτη', 'Get directions'),
+    t('Οδηγίες στον χάρτη', 'Get Directions (Google Maps)'),
   );
 const phone = '<a href="tel:+302109575470">+30 210 9575 470</a>';
 const email = '<a href="mailto:info@enak.gr">info@enak.gr</a>';
@@ -119,7 +119,9 @@ function bar(txt) {
   return `<div class="modalbar"><h2 id="dialogTitle">${txt}</h2>${closeBtn()}</div>`;
 }
 function headerView() {
-  header.innerHTML = `<nav class="wrap">${link('home', img(logo, mark(), 'brand', true), 'logolink')}
+  $('#announcement').innerHTML=topNotice();
+  document.body.classList.toggle('winter',page==='home'&&decorated());
+  header.innerHTML = `<nav class="wrap">${link('home', seasonLogo(), 'logolink')}
  ${btn('menu', icon('menu') + t('Μενού', 'Menu'), 'navitem menu', 'aria-haspopup="dialog"')}
  ${btn('mega:schools', L('schools'), 'navitem desktop', 'aria-expanded="false" aria-controls="mega"')}
  ${btn('mega:services', L('services'), 'navitem desktop', 'aria-expanded="false" aria-controls="mega"')}
@@ -153,17 +155,18 @@ function mega(type) {
   if (!active) return;
   const school = type === 'schools',
     ids = school ? schoolIds : ['hotels', 'municipal', 'coverage', 'business'];
-  box.innerHTML = `<div class="wrap fly">${join(ids, (id, i) => link(id, img(school ? schools[id].img : [59, 90, 94, 76][i], L(id), '', true) + shortName(id)))}<div class="flylinks">${more(type, t('Όλες οι ', 'All ') + L(type).toLowerCase())}${more(school ? 'classes' : 'quote')}</div></div>`;
+  box.innerHTML = `<div class="wrap fly">${join(ids, (id, i) => navTarget(id, img(school ? schools[id].img : [59, 90, 94, 76][i], L(id), '', true) + shortName(id)))}<div class="flylinks">${more(type, t('Όλες οι ', 'All ') + L(type).toLowerCase())}${more(school ? 'classes' : 'quote')}</div></div>`;
 }
 function footerView() {
   $('#footer').innerHTML =
-    `<div class="wrap"><div class="closing">${link('home', img(logo, mark(), 'brand'))}<h2>${t('Έτοιμος για το νερό;', 'Ready for the water?')}</h2>${btn('cart', L('registration') + icon('right'), 'btn')}</div>
- <div class="footgrid"><div><strong>${mark()}</strong><p>${officeAddress()}</p>${phone}${email}<p>${t('Δευτέρα – Παρασκευή', 'Monday – Friday')}<br>10:00 – 18:00</p>${officeMap()}</div>
+    `<div class="wrap">${contactLine()}<div class="closing">${link('home', seasonLogo())}<h2>${t('Έτοιμος για το επόμενο βήμα;', 'Ready for your next step?')}</h2>${primary('registration',L('registration'))}</div>
+ <div class="footgrid"><div><strong>${mark()}</strong><p>${officeAddress()}</p>${phone}${email}<p>${t('Δευτέρα–Παρασκευή','Monday–Friday')}<br>10:00–18:00</p>${officeMap()}</div>
  ${join(Object.entries(groups), ([id, ids]) => `<div><strong>${link(id)}</strong>${allLink(ids)}</div>`)}</div>
- <div class="bottom"><span>ENAK 1996 – 2026</span>${btn('replay', t('Επανάληψη εισαγωγής', 'Replay intro'))}${ext('https://iluma.gr/', 'ILUMA Digital Agency', '')}</div></div>`;
+ <div class="footer-resources">${footerResources()}</div>
+ <div class="bottom"><span>&copy; Copyright ${athensToday().slice(0,4)} ${title()} · ${t('Με την επιφύλαξη παντός δικαιώματος','All rights reserved')}</span>${btn('replay', t('Επανάληψη εισαγωγής', 'Replay intro'))}${ext('https://iluma.gr/', 'ILUMA Digital Agency', '')}</div></div>`;
 }
-function cover(category, heading, n, sub = '', cta = '') {
-  return `<section class="cover">${img(n, '', 'background', true)}<div class="wrap">${eye(category)}<h1>${heading}</h1>${sub ? '<p>' + sub + '</p>' : ''}${cta}</div></section>`;
+function cover(category, heading, n, sub = '', cta = '', tag = 'h1') {
+  return `<section class="cover">${img(n, '', 'background', true)}<div class="wrap">${eye(category)}<${tag}>${heading}</${tag}>${sub ? '<p>' + sub + '</p>' : ''}${cta}</div></section>`;
 }
 function pageTitle(name, k = mark(), text = '') {
   return `<div class="wrap pagetitle">${eye(k)}<h1>${name}</h1>${text ? '<p>' + text + '</p>' : ''}</div>`;

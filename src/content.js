@@ -4,17 +4,19 @@ const sampleStories = stories.slice();
 const introText = (key, fallback) => esc(cmsIntros.get((en ? 'en/' : 'el/') + key) || (Object.hasOwn(courseIntroductions,key) && tr(courseIntroductions[key])) || fallback);
 const storyPath = (s,i) => 'post/' + (s.id ? 'wp-' + s.id : i);
 function selectStories() {
-  const list = [...cmsStories.values()].filter(s => s.lang === (en ? 'en' : 'el'));
-  stories.splice(0, stories.length, ...(cmsStories.size ? list : sampleStories));
+  const list = [...cmsStories.values()].filter(s => !editionURLs.has(s.original) && s.lang === (en ? 'en' : 'el'));
+  stories.splice(0, stories.length, ...(hasCMSArchive() ? list : sampleStories));
 }
+const hasCMSArchive=()=>[...cmsStories.values()].some(s=>!editionURLs.has(s.original));
 function currentStory(key) {
+  if(Object.hasOwn(edition,key))return editionStory(key);
   const translated = s => {
     if (!s || s.lang === (en ? 'en' : 'el')) return s;
     return cmsStories.get(s.peer) || s;
   };
   if (key.startsWith('wp-')) return translated(cmsStories.get(Number(key.slice(3))));
   if (!/^\d+$/.test(key)) return null;
-  if (!cmsStories.size) return sampleStories[Number(key)];
+  if (!hasCMSArchive()) return sampleStories[Number(key)];
   const url = sampleStories[Number(key)]?.url;
   return translated([...cmsStories.values()].find(s => s.original === url));
 }
@@ -37,6 +39,7 @@ async function loadBody(s,box) {
       return m.mime.startsWith('image/') ? img(fileUrl(id),m.alt || m.title) :
         '<a href="' + fileUrl(id) + '" download>' + safe(m.title) + '</a>';
     });
+    if(box.classList?.contains('edition-copy'))pageMetadata();
     const description = document.createElement('meta');
     description.name = 'description'; description.content = doc.seo || s.excerpt;
     description.dataset.article = 'true'; document.head.append(description);
@@ -60,7 +63,7 @@ async function loadContent() {
       const coverId = Number(d.cover);
       cmsStories.set(Number(d.id),{
         id:Number(d.id), peer:Number(d.peer), lang:d.lang, name:d.title, cat:d.target, date:d.posted.split('-').reverse().join('/'),
-        pic:cmsFiles.get(coverId)?.mime?.startsWith('image/') ? fileUrl(coverId) : 44, excerpt:d.excerpt, tags:d.tags, original:d.original,
+        pic:cmsFiles.get(coverId)?.mime?.startsWith('image/') ? fileUrl(coverId) : editionURLs.has(d.original)?(d.target==='training'?65:41):44, excerpt:d.excerpt, tags:d.tags, original:d.original,
       });
     }
     tuition=loadCatalogue();

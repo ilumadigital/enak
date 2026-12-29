@@ -11,13 +11,13 @@ const heroCues = [
   [38, ['Κάθε στιγμή<br>μετράει.', 'Every second<br>counts.']],
   [42.5, ['Κολύμπα<br>με σκοπό.', 'Swim with<br>purpose.']],
   [48, ['Ακτή ή πισίνα;<br>Εσύ επιλέγεις.', 'Beach or pool?<br>You choose.']],
-  [54.5, ['Κλείσε θέση<br>στην ΕΝΑΚ.', 'Book your spot<br>at HLAC.']],
+  [54.5, ['Κλείσε θέση<br>στην ΕΝΑΚ.', 'Book your spot<br>at ENAK.']],
 ];
 
 function mountHero() {
   const hero = $('.hero'),
     film = $('video', hero),
-    headline = $('h1', hero),
+    headline = $('.hero-cue', hero),
     toggle = $('.hero-toggle', hero);
   const listeners = new AbortController();
   const opts = { signal: listeners.signal };
@@ -278,7 +278,7 @@ function mountGuide() {
   guide.setAttribute('aria-hidden', 'true');
   content.append(guide);
   const parts = [
-    ['.academy-home', t('Επιλογή', 'Start here')],
+    ['.home-lead', t('Επιλογή', 'Start here')],
     ['.choose', L('schools')],
     ['#dates', L('classes')],
     ['.water', t('Εκπαίδευση', 'Training'), true],
@@ -322,7 +322,8 @@ function mountGuide() {
       });
       dirty = false;
     }
-    const progress = innerHeight - Math.min(innerHeight * 0.37, Math.max(0, scrollY) * 0.5) - origin.top;
+    // The announcement scrolls with the document, before the film.
+    const progress = innerHeight + Math.max(0,scrollY) - Math.min(innerHeight * 0.37, Math.max(0,scrollY)*0.5);
     for (const g of parts) {
       const length = reduce.matches ? g.height : Math.min(g.height, Math.max(0, progress - g.top));
       if (g.prev === length) continue;

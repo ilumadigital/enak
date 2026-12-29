@@ -1,5 +1,6 @@
 let disposeMotion, disposeGuide, disposeHero;
 function render() {
+  if(catalogueDay!==athensToday())tuition=loadCatalogue();
   endPractice();
   disposeHero?.();
   disposeMotion?.();
@@ -17,7 +18,7 @@ function render() {
     const target=location.hash==='#workplace-first-aid'?'business':'aid';
     history.replaceState(null,'','/#/'+lang+target);
   }
-  let path = location.hash.replace(/^#\/?/, '');
+  let path = editionRoute() || location.hash.replace(/^#\/?/, '');
   try {
     path = decodeURIComponent(path);
   } catch {
@@ -65,6 +66,7 @@ function render() {
   const article=$('.archive-body');
   if (article) readJournal(article);
   scrollTo({ top: 0, behavior: 'instant' });
+  if(page==='aid' && part==='workplace-first-aid')$('#workplace-first-aid')?.scrollIntoView?.();
   if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
   if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
     const tube = $('#tube');
@@ -77,7 +79,7 @@ function render() {
   disposeHero = page === 'home' ? mountHero() : null;
   disposeMotion = mountMotion();
   disposeGuide = page === 'home' ? mountGuide() : null;
-  if (page === 'registration') checkout(0);
+  pageMetadata();
 }
 function visit(id) {
   const hash = '#/' + (en ? 'en/' : '') + (id === 'home' ? '' : id);
@@ -96,6 +98,24 @@ function perform(a) {
   if (['policyToggle', 'policySection', 'policyPrint', 'downloadNotice'].includes(action)) return policyAction(action, v);
   const i = +v;
   switch (action) {
+    case 'quiz': {
+      const area=$('#quick-body');
+      area.innerHTML=quizStep(v,k);
+      $('h3',area).focus({preventScroll:true});
+      area.scrollIntoView?.({block:'nearest'});
+      break;
+    }
+    case 'discountPool':
+      addItem('pool','poolOnly',slot);
+      $('[data-change^="discount:"]',panel)?.focus();
+      break;
+    case 'registerClass': {
+      const course=$('input[name="course"]:checked');
+      if(!course) { $('input[name="course"]').reportValidity(); break; }
+      const code=course.dataset.offer;
+      addItem(offers[code][2],code,0);
+      break;
+    }
     case 'find':
       $('#finder').innerHTML=finderStep(v?v.split(','):[]);
       $('#finder h2').focus();
@@ -132,7 +152,8 @@ function perform(a) {
       break;
     case 'cart':
       mega();
-      checkout(0);
+      if(!basket.length)visit('registration');
+      else checkout(0);
       break;
     case 'skip':
       skipIntro();
@@ -312,8 +333,13 @@ document.addEventListener('change', (e) => {
     const route=bookingRoute(page,selectedOffer);
     slot = prior===route ? +$('#slot').value : 0;
     const facts = $$('.facts strong');
-    facts[2].textContent = startLabel(route,slot);
+    facts[2].textContent = nextDate(route,slot);
     facts[3].textContent = displayPrice(selectedOffer);
+    $$('.facts .fee-detail').forEach(el=>el.remove());
+    $$('.season-prices [data-act^="buy:"]').forEach(button=>{
+      const [action,id,k]=button.dataset.act.split(':');
+      button.dataset.act=[action,id,k,slot].join(':');
+    });
     $('#booking').innerHTML = booking(page);
     $('.fixedbuy').innerHTML = bottomBuy(page);
     $('.school-top .actions .btn').outerHTML = buy(page,selectedOffer,slot);
@@ -322,20 +348,21 @@ document.addEventListener('change', (e) => {
   if (el.form?.id === 'enrol' && ['invoice', 'level'].includes(el.name)) {
     const y = panel.scrollTop;
     draft[el.name] = el.value;
+    if(el.name==='level' && el.value!=='sports')delete draft.sport;
     checkout(2);
     panel.scrollTop = y;
     $('[name="' + el.name + '"]', panel).focus({ preventScroll: true });
   }
-  if (el.id === 'photo') {
+  if (el.id === 'photo'||el.id==='selfie') {
     draft.confirm = false;
     const file = el.files[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024 || !/[.](jpe?g|png|heic)$/i.test(file.name)) {
       el.value = '';
-      photo = null;
-      el.required = true;
+      $('#photo').required = !photo;
       el.setCustomValidity(t('Επίλεξε JPG, PNG ή HEIC έως 5 MB.', 'Choose a JPG, PNG or HEIC up to 5 MB.'));
       el.reportValidity();
+      el.setCustomValidity('');
       return;
     }
     el.setCustomValidity('');
@@ -363,6 +390,9 @@ panel.addEventListener('close', () => {
 });
 addEventListener('afterprint', () => $('#paper').replaceChildren());
 addEventListener('hashchange', render);
+addEventListener('pageshow', event=>{
+  if(event.persisted && catalogueDay!==athensToday() && !panel.open)render();
+});
 addEventListener('scroll', scrollHeader, { passive: true });
 addEventListener('resize', () => {
   if (activeMenu && mobile.matches) mega();

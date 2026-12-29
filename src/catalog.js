@@ -3,7 +3,7 @@ let en = false;
 const t = (el, english) => (en ? english : el);
 const tr = (x) => (Array.isArray(x) ? t(...x) : x);
 const title = () => t('Ελληνική Ναυαγοσωστική Ακαδημία', 'Hellenic Lifeguard Academy');
-const mark = () => t('ΕΝΑΚ', 'HLAC');
+const mark = () => t('ΕΝΑΚ', 'ENAK');
 const demo = () =>
   t('Επιβεβαίωσε τιμή και έναρξη με τη γραμματεία · Δοκιμαστική εγγραφή', 'Confirm fees and dates with the office · Demo enrolment');
 const money = (n) =>
@@ -20,7 +20,7 @@ const labels = {
   beach: ['Ναυαγοσώστης Ακτής', 'Beach Lifeguard'],
   pool: ['Ναυαγοσώστης Πισίνας', 'Pool Lifeguard'],
   aid: ['Πρώτες Βοήθειες', 'First Aid'],
-  boat: ['Χειριστής Ταχυπλόου', 'Powerboat Operator'],
+  boat: ['Χειριστής Ταχυπλόου', 'Speedboat Operator'],
   swim: ['Μαθήματα Κολύμβησης', 'Swimming Lessons'],
   academy: ['Η Ακαδημία', 'The Academy'],
   history: ['Η ιστορία μας', 'Our history'],
@@ -36,7 +36,7 @@ const labels = {
   business: ['Εταιρική εκπαίδευση', 'Workplace first aid'],
   quote: ['Αίτημα προσφοράς', 'Request a quote'],
   office: ['Γραμματεία', 'Student services'],
-  registration: ['Εγγραφή', 'Enrol'],
+  registration: ['Εγγραφή', 'Register'],
   documents: ['Δικαιολογητικά', 'Documents'],
   shoreDocs: ['Δικαιολογητικά ακτής', 'Beach documents'],
   poolDocs: ['Δικαιολογητικά πισίνας', 'Pool documents'],
@@ -64,7 +64,7 @@ const labels = {
   tips: ['Συμβουλές', 'Advice'],
   eclass: 'eClass',
   books: 'ENAK Books',
-  shop: 'eShop',
+  shop: ['E-Shop Εξοπλισμού ΕΝΑΚ','ENAK Equipment E-Shop'],
   profile: ['Φάκελος μαθητή', 'Student file'],
   support: ['Υποστήριξη', 'Support'],
   contact: ['Επικοινωνία', 'Contact'],

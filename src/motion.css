@@ -370,7 +370,7 @@ html:has(#intro:not([hidden])) {
     font-size: clamp(11px, 3.8dvh, 15px);
     margin-bottom: 3.2dvh;
   }
-  .hero h1 {
+  .hero .hero-cue {
     font-size: min(11vw, 14dvh);
   }
   .hero .actions {

@@ -31,7 +31,7 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
       );
       const issues = await p.evaluate(() => {
         const results = [];
-        const headline = document.querySelector('.hero h1');
+        const headline = document.querySelector('.hero .hero-cue');
         const first = headline.innerHTML, height = headline.offsetHeight;
         for (const [, copy] of heroCues) {
           headline.innerHTML = tr(copy);
@@ -95,9 +95,9 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   await click('.hero-toggle');
   assert(await p.locator('.hero video').evaluate(v => v.paused && v.loop && v.muted && v.playsInline));
   await p.locator('.hero video').evaluate(v => { v.currentTime = 23; });
-  await p.waitForFunction(() => document.querySelector('.hero h1').innerText.includes('ειδικούς'));
+  await p.waitForFunction(() => document.querySelector('.hero .hero-cue').innerText.includes('ειδικούς'));
   await p.locator('.hero video').evaluate(v => { v.currentTime = 0; });
-  await p.waitForFunction(() => document.querySelector('.hero h1').innerText.includes('ναυαγοσώστης'));
+  await p.waitForFunction(() => document.querySelector('.hero .hero-cue').innerText.includes('ναυαγοσώστης'));
   assert.equal(await p.locator('.faculty').count(), 9);
   await p.locator('.instructors').scrollIntoViewIfNeeded();
   await shot('instructors390');

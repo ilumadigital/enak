@@ -1173,15 +1173,15 @@
       ],
       [
         "Ακτή · ενάρξεις",
-        "2027-01-11, 2027-01-18"
+        "weekly:2027-01-11"
       ],
       [
         "Πισίνα · ενάρξεις",
-        "2027-01-11, 2027-01-18"
+        "weekly:2027-01-11"
       ],
       [
         "Πρώτες βοήθειες · ενάρξεις",
-        "2027-01-12, 2027-01-19"
+        "weekly:2027-01-12"
       ],
       [
         "Βαθμολογία Google",
@@ -1638,6 +1638,2300 @@
       [
         "Initiatives & innovation",
         "Not applicable / Cannot assess"
+      ]
+    ]
+  },
+  "copyHome": {
+    "el": [
+      [
+        "holiday",
+        "Καλές Γιορτές & Καλή Χρονιά 2027! Κλείσε θέση στα τμήματα Ιανουαρίου (έναρξη 11/01) με έως −{sale}% & 2–4 άτοκες δόσεις — Online εγγραφές 24/7 (γραφεία από 11/01)"
+      ],
+      [
+        "banner",
+        "Νέα τμήματα κάθε Δευτέρα & Τρίτη · Έως −{sale}% στον Ναυαγοσώστη Ακτής & 2–4 άτοκες δόσεις — Online εγγραφές 24/7"
+      ],
+      [
+        "eyebrow",
+        "Ελληνική Ναυαγοσωστική Ακαδημία · Από το 1996"
+      ],
+      [
+        "title",
+        "ΕΝΑΚ — Εκπαίδευση Ναυαγοσωστών, Πρώτες Βοήθειες & Ναυαγοσωστική Κάλυψη"
+      ],
+      [
+        "intro",
+        "Απόκτησε πιστοποίηση για ακτή ή πισίνα ενόψει της σεζόν 2027 ή εξασφάλισε ναυαγοσωστική κάλυψη για το ξενοδοχείο και την επιχείρησή σου — με 30 χρόνια ΕΝΑΚ και {rating}/5 από {reviews} αξιολογήσεις Google."
+      ],
+      [
+        "choose",
+        "Τι χρειάζεσαι σήμερα;"
+      ],
+      [
+        "help",
+        "Πήγαινε απευθείας σε τιμές και τμήματα, προσφορά για την επιχείρησή σου, θέσεις εργασίας ή υλικό μελέτης και εξοπλισμό."
+      ],
+      [
+        "trainingTitle",
+        "Εκπαίδευση & Πιστοποιήσεις"
+      ],
+      [
+        "trainingBody",
+        "Ακτή (−{sale}%, από {coast}), Πισίνα (σε 4 ημέρες), Πρώτες Βοήθειες / EFR (από {greek}) και Χειριστής Ταχυπλόου. Με 0% ΦΠΑ, έως 4 άτοκες δόσεις σε Ακτή & Πισίνα και έναρξη κάθε εβδομάδα."
+      ],
+      [
+        "businessTitle",
+        "Επιχειρήσεις, Ξενοδοχεία & Δήμοι (B2B)"
+      ],
+      [
+        "businessBody",
+        "Ολοκληρωμένη ναυαγοσωστική κάλυψη με στόλο 46 σκαφών, 5 Jet Ski & 4 πρότυπα ISO (έργα σε Δήμους Θήρας & Τήνου και ΕΤΑΔ Α.Ε.), καθώς και εταιρική εκπαίδευση προσωπικού σε Πρώτες Βοήθειες."
+      ],
+      [
+        "jobsTitle",
+        "Καριέρα & Θέσεις Εργασίας"
+      ],
+      [
+        "jobsBody",
+        "Συνδέσου με εποχικές θέσεις σε παραλίες, πισίνες και ξενοδοχεία μέσα από το δίκτυο συνεργατών της ΕΝΑΚ. Κάνε αίτηση online και παρακολούθησε την εξέλιξή της."
+      ],
+      [
+        "toolsTitle",
+        "Εξοπλισμός, eClass, eBooks & Τεστ"
+      ],
+      [
+        "toolsBody",
+        "Πιστοποιημένος εξοπλισμός διάσωσης στο επίσημο E-Shop της ΕΝΑΚ, υλικό μελέτης στο E-Class, ψηφιακοί οδηγοί ENAK BOOKS και δωρεάν online δοκιμαστικά τεστ εξετάσεων."
+      ],
+      [
+        "proofLabel",
+        "Κοινωνική & Εταιρική Αξιοπιστία"
+      ],
+      [
+        "proofTitle",
+        "Γιατί μας εμπιστεύονται ιδιώτες, Δήμοι & επιχειρήσεις"
+      ],
+      [
+        "proofIntro",
+        "Από το 1996 (άδεια σχολής από το 1997), η ΕΝΑΚ συνδυάζει 4 πιστοποιήσεις ISO, αξιολογήσεις Google και μακροχρόνιες δημόσιες & εταιρικές συμβάσεις ναυαγοσωστικής κάλυψης."
+      ],
+      [
+        "services",
+        "Πιστοποιημένη ναυαγοσωστική κάλυψη για τη σεζόν 2027"
+      ],
+      [
+        "servicesIntro",
+        "Αναλαμβάνουμε τη στελέχωση και πλήρη κανονιστική συμμόρφωση για ξενοδοχεία, παραλίες, Δήμους και διοργανώσεις με στόλο 46 σκαφών, 5 Jet Ski & 4 διεθνή πρότυπα ISO — παράλληλα με εταιρική εκπαίδευση προσωπικού (EFR #28559) και πιστοποιημένο εξοπλισμό."
+      ],
+      [
+        "nda",
+        "Συνεργαζόμαστε με ξενοδοχεία, resorts και διοργανωτές σε όλη την Ελλάδα — τα επιμέρους στοιχεία πελατών του ιδιωτικού τομέα παραμένουν εμπιστευτικά λόγω συμφωνιών NDA."
+      ],
+      [
+        "poolCard",
+        "Σε 4 ημέρες (έναρξη κάθε Δευτέρα), προετοιμασία για εργασία σε πισίνες & τουριστικά καταλύματα. Από {special} (−{discount}%) με 0% ΦΠΑ στα δίδακτρα."
+      ],
+      [
+        "aidCard",
+        "Σε 1 ημέρα (7 ώρες), κάθε Τρίτη: ΚΑΡΠΑ, χρήση AED & κοιλιακή ώθηση (λαβή Χάιμλιχ) (ERC–ILCOR 2025). Από {greek} — με επιλογή διεθνούς EFR ({efr})."
+      ],
+      [
+        "boatCard",
+        "Θεωρητική και πρακτική προετοιμασία για τις εξετάσεις — σταθερή τιμή {boat} (ή πακέτο με Ναυαγοσώστη Ακτής: {together} αντί {bothBase})."
+      ],
+      [
+        "boatStart",
+        "Νέα τμήματα · {boat} · Κλείσιμο θέσης στη Γραμματεία"
+      ],
+      [
+        "googleTitle",
+        "{rating}/5 στο Google"
+      ],
+      [
+        "googleBody",
+        "{reviews} αξιολογήσεις στο Google"
+      ],
+      [
+        "academyTitle",
+        "30 Χρόνια · Από το 1996"
+      ],
+      [
+        "academyBody",
+        "Άδεια σχολής από το 1997 · Αναγνωρισμένη από Υπ. Ναυτιλίας / Λιμενικό Σώμα & EFR Center #28559"
+      ],
+      [
+        "isoTitle",
+        "4 Διεθνή Πρότυπα ISO"
+      ],
+      [
+        "isoBody",
+        "Ποιότητα (9001), Περιβάλλον (14001), Υγεία & Ασφάλεια (45001) & Επιχειρησιακή Συνέχεια (22301)"
+      ],
+      [
+        "fleetTitle",
+        "46 Σκάφη & 5 Jet Ski"
+      ],
+      [
+        "fleetBody",
+        "Πανελλαδική ναυαγοσωστική κάλυψη σε παραλίες, πισίνες & ξενοδοχεία"
+      ],
+      [
+        "poolDetails",
+        "{regular} σύνολο ({tuition} δίδακτρα + {exam} εξετάσεις) · 0% ΦΠΑ στα δίδακτρα · −{discount}% στα δίδακτρα για φοιτητές, ανέργους, πολύτεκνους & ένστολους: {special} σύνολο (όφελος {saving}) · 2–4 άτοκες δόσεις με κάρτα στα δίδακτρα (έως 4 × {partPool} + {exam} εξετάσεις · με −{discount}%: έως 4 × {partReduced} + {exam})"
+      ],
+      [
+        "aidDetails",
+        "Από {greek} (0% ΦΠΑ) · Διεθνές EFR: {efr} · Ελληνικές Πρώτες Βοήθειες, Διεθνές EFR, συνδυαστικό ({greek} + {upgrade} = {efr} και οι 2 πιστοποιήσεις) & EFR Care for Children · Οδηγίες ERC–ILCOR 2025"
+      ],
+      [
+        "training0",
+        "Online εγγραφή"
+      ],
+      [
+        "training1",
+        "Ναυαγοσώστης Ακτής (−{sale}%)"
+      ],
+      [
+        "training2",
+        "Πιστοποιητικό Πισίνας (4 ημ.)"
+      ],
+      [
+        "training3",
+        "Πρώτες Βοήθειες / EFR (από {greek})"
+      ],
+      [
+        "training4",
+        "Χειριστής Ταχυπλόου"
+      ],
+      [
+        "business0",
+        "Ζητήστε προσφορά"
+      ],
+      [
+        "business1",
+        "Ναυαγοσωστική Κάλυψη"
+      ],
+      [
+        "business2",
+        "Εταιρικό Προφίλ ΕΝΑΚ"
+      ],
+      [
+        "jobs0",
+        "Κέντρο Καριέρας ΕΝΑΚ"
+      ],
+      [
+        "jobs1",
+        "Ζητάω εργασία: Ναυαγοσώστης Ακτής"
+      ],
+      [
+        "jobs2",
+        "Ζητάω εργασία: Ναυαγοσώστης Πισίνας"
+      ],
+      [
+        "tools0",
+        "E-Shop ΕΝΑΚ"
+      ],
+      [
+        "tools1",
+        "Είσοδος E-Class"
+      ],
+      [
+        "tools2",
+        "ENAK BOOKS: ψηφιακοί οδηγοί"
+      ],
+      [
+        "tools3",
+        "Δοκιμαστικό τεστ Ακτής"
+      ],
+      [
+        "tools4",
+        "Δοκιμαστικό τεστ Πισίνας"
+      ],
+      [
+        "tools5",
+        "Δοκιμαστικό τεστ Ταχυπλόου"
+      ]
+    ],
+    "en": [
+      [
+        "holiday",
+        "Happy Holidays & Happy New Year 2027! Book your spot for January classes (starting 11/01) with up to −{sale}% & 2–4 interest-free installments — Online registration 24/7 (offices reopen 11/01)"
+      ],
+      [
+        "banner",
+        "New classes every Monday & Tuesday · Up to −{sale}% on Beach Lifeguard & 2–4 interest-free installments — Online registration 24/7"
+      ],
+      [
+        "eyebrow",
+        "Hellenic Lifeguard Academy · Since 1996"
+      ],
+      [
+        "title",
+        "ENAK — Lifeguard Training, First Aid & Lifeguard Coverage"
+      ],
+      [
+        "intro",
+        "Earn your Beach or Pool Lifeguard certification for the 2027 season, or secure certified lifeguard coverage for your hotel and business — backed by 30 years of ENAK and {rating}/5 from {reviews} Google reviews."
+      ],
+      [
+        "choose",
+        "What do you need today?"
+      ],
+      [
+        "help",
+        "Go straight to prices and schedules, a quote for your business, job openings, or study material and equipment."
+      ],
+      [
+        "trainingTitle",
+        "Training & Certifications"
+      ],
+      [
+        "trainingBody",
+        "Beach (−{sale}%, from {coast}), Pool (in 4 days), First Aid / EFR (from {greek}) and Speedboat Operator. 0% VAT, up to 4 interest-free installments for Beach & Pool, and new classes every week."
+      ],
+      [
+        "businessTitle",
+        "Hotels, Municipalities & B2B"
+      ],
+      [
+        "businessBody",
+        "Complete lifeguard coverage with a fleet of 46 vessels, 5 Jet Skis & 4 ISO standards (projects for the Municipalities of Thera & Tinos and HPPC S.A. / ETAD), plus corporate First Aid staff training."
+      ],
+      [
+        "jobsTitle",
+        "Career & Job Placement"
+      ],
+      [
+        "jobsBody",
+        "Connect with seasonal lifeguard positions at beaches, pools, and hotels through ENAK's partner network. Apply online and track your application status."
+      ],
+      [
+        "toolsTitle",
+        "Equipment, eClass, eBooks & Tests"
+      ],
+      [
+        "toolsBody",
+        "Certified rescue equipment at the official ENAK E-Shop, study material in E-Class, ENAK BOOKS digital guides, and free online practice exam tests."
+      ],
+      [
+        "proofLabel",
+        "Social & Corporate Proof"
+      ],
+      [
+        "proofTitle",
+        "Why individuals, Municipalities & businesses trust us"
+      ],
+      [
+        "proofIntro",
+        "Since 1996 (licensed school since 1997), ENAK combines 4 ISO certifications, Google reviews and long-term public and corporate lifeguard coverage contracts."
+      ],
+      [
+        "services",
+        "Certified lifeguard coverage for the 2027 season"
+      ],
+      [
+        "servicesIntro",
+        "We provide staffing and full regulatory compliance for hotels, beaches, municipalities and events with a fleet of 46 boats, 5 Jet Skis & 4 international ISO standards — alongside corporate staff training (EFR #28559) and certified equipment."
+      ],
+      [
+        "nda",
+        "We work with hotels, resorts and event organisers across Greece — individual private-sector client details remain confidential under NDA agreements."
+      ],
+      [
+        "poolCard",
+        "In 4 days (starts every Monday), preparation for work in swimming pools & tourist accommodation. From {special} (−{discount}%) with 0% VAT on tuition."
+      ],
+      [
+        "aidCard",
+        "In 1 day (7 hours), every Tuesday: CPR, AED use & abdominal thrusts (Heimlich maneuver) (ERC–ILCOR 2025). From {greek} — with the option of international EFR ({efr})."
+      ],
+      [
+        "boatCard",
+        "Theoretical and practical preparation for the examination — fixed price {boat} (or package with Beach Lifeguard: {together} instead of {bothBase})."
+      ],
+      [
+        "boatStart",
+        "New classes · {boat} · Seat booking at the Secretariat"
+      ],
+      [
+        "googleTitle",
+        "{rating}/5 on Google"
+      ],
+      [
+        "googleBody",
+        "{reviews} Google reviews"
+      ],
+      [
+        "academyTitle",
+        "30 Years · Since 1996"
+      ],
+      [
+        "academyBody",
+        "Licensed school since 1997 · Recognized by the Ministry of Shipping / Hellenic Coast Guard & EFR Center #28559"
+      ],
+      [
+        "isoTitle",
+        "4 International ISO Standards"
+      ],
+      [
+        "isoBody",
+        "Quality (9001), Environment (14001), Health & Safety (45001) & Business Continuity (22301)"
+      ],
+      [
+        "fleetTitle",
+        "46 Boats & 5 Jet Skis"
+      ],
+      [
+        "fleetBody",
+        "Nationwide lifeguard coverage for beaches, pools & hotels"
+      ],
+      [
+        "poolDetails",
+        "{regular} total ({tuition} tuition + {exam} exams) · 0% VAT on tuition · −{discount}% on tuition for students, unemployed, large families & uniformed personnel: {special} total (save {saving}) · 2–4 interest-free card installments on tuition (up to 4 × {partPool} + {exam} exams · with −{discount}%: up to 4 × {partReduced} + {exam})"
+      ],
+      [
+        "aidDetails",
+        "From {greek} (0% VAT) · International EFR: {efr} · Greek First Aid, International EFR, combined ({greek} + {upgrade} = {efr}, both certificates) & EFR Care for Children · ERC–ILCOR 2025 guidelines"
+      ],
+      [
+        "training0",
+        "Register online"
+      ],
+      [
+        "training1",
+        "Beach Lifeguard (−{sale}%)"
+      ],
+      [
+        "training2",
+        "Pool Lifeguard Certificate (4 days)"
+      ],
+      [
+        "training3",
+        "First Aid / EFR (from {greek})"
+      ],
+      [
+        "training4",
+        "Speedboat Operator"
+      ],
+      [
+        "business0",
+        "Request a Quote"
+      ],
+      [
+        "business1",
+        "Lifeguard Coverage"
+      ],
+      [
+        "business2",
+        "ENAK Corporate Profile"
+      ],
+      [
+        "jobs0",
+        "ENAK Career Center"
+      ],
+      [
+        "jobs1",
+        "Beach lifeguard jobs"
+      ],
+      [
+        "jobs2",
+        "Pool lifeguard jobs"
+      ],
+      [
+        "tools0",
+        "ENAK E-Shop"
+      ],
+      [
+        "tools1",
+        "Access E-Class"
+      ],
+      [
+        "tools2",
+        "ENAK BOOKS: digital guides"
+      ],
+      [
+        "tools3",
+        "Beach practice test"
+      ],
+      [
+        "tools4",
+        "Pool practice test"
+      ],
+      [
+        "tools5",
+        "Powerboat practice test"
+      ]
+    ]
+  },
+  "copyQuiz": {
+    "el": [
+      [
+        "eyebrow",
+        "2 βήματα · περίπου 10 δευτερόλεπτα"
+      ],
+      [
+        "title",
+        "Ποιο Πρόγραμμα Ταιριάζει σε Σένα;"
+      ],
+      [
+        "intro",
+        "Διάλεξε το πρόγραμμα που σε ενδιαφέρει και απάντησε σε μία σύντομη ερώτηση για αυτό, για να δεις την επίσημη τιμή και τις επόμενες ενάρξεις."
+      ],
+      [
+        "question",
+        "Ποιο πρόγραμμα σε ενδιαφέρει;"
+      ],
+      [
+        "beach",
+        "Ναυαγοσώστης Ακτής"
+      ],
+      [
+        "pool",
+        "Ναυαγοσώστης Πισίνας"
+      ],
+      [
+        "aid",
+        "Πρώτες Βοήθειες & EFR"
+      ],
+      [
+        "coast",
+        "Έχεις ήδη Άδεια Χειριστή Ταχυπλόου;"
+      ],
+      [
+        "beachOnly",
+        "Ναι, έχω ήδη άδεια"
+      ],
+      [
+        "together",
+        "Όχι, χρειάζομαι και Σχολή Ταχυπλόου"
+      ],
+      [
+        "flexible",
+        "Ευέλικτο πρόγραμμα"
+      ],
+      [
+        "discount",
+        "Ανήκεις σε κατηγορία έκπτωσης −{discount}% (φοιτητής, άνεργος, πολύτεκνος ή ένστολος);"
+      ],
+      [
+        "regular",
+        "Όχι (Τυπική κατηγορία)"
+      ],
+      [
+        "special",
+        "Ναι (−{discount}% στα δίδακτρα)"
+      ],
+      [
+        "first",
+        "Ποια πιστοποίηση χρειάζεσαι;"
+      ],
+      [
+        "greek",
+        "Ελληνικό Πιστοποιητικό Πρώτων Βοηθειών"
+      ],
+      [
+        "double",
+        "Και τα δύο (Ελληνικό + Διεθνές EFR)"
+      ],
+      [
+        "more",
+        "Σε συνεννόηση με τη Γραμματεία και τους εκπαιδευτές της ΕΝΑΚ, το πρόγραμμα μπορεί να προσαρμοστεί στο δικό σου πρόγραμμα και στις υποχρεώσεις σου — συμπεριλαμβανομένων ιδιαίτερων μαθημάτων ή μιας εξατομικευμένης πρότασης εκπαίδευσης που σχεδιάζει η ΕΝΑΚ. Επικοινώνησε μαζί μας και θα σχεδιάσουμε με χαρά το πρόγραμμα που σου ταιριάζει."
+      ],
+      [
+        "extra",
+        "Ανάλογα με τη μορφή προσαρμογής ή τα ιδιαίτερα μαθήματα που θα συμφωνηθούν, ενδέχεται να υπάρχει επιπλέον χρέωση, για την οποία ενημερώνεστε αναλυτικά εκ των προτέρων."
+      ],
+      [
+        "beachNote",
+        "3 εβδομάδες · Έναρξη κάθε Δευτέρα"
+      ],
+      [
+        "poolNote",
+        "4 ημέρες · Έναρξη κάθε Δευτέρα"
+      ],
+      [
+        "aidNote",
+        "1 ημέρα (7 ώρες) · Έναρξη κάθε Τρίτη"
+      ],
+      [
+        "beachOnlyNote",
+        "Μόνο Ναυαγοσώστης Ακτής"
+      ],
+      [
+        "togetherNote",
+        "Πλήρης διαδρομή εκπαίδευσης στην ΕΝΑΚ"
+      ],
+      [
+        "flexibleNote",
+        "Προσαρμοσμένο στο δικό σου πρόγραμμα, σε συνεννόηση με την ΕΝΑΚ"
+      ],
+      [
+        "regularNote",
+        "Κανονική τιμή"
+      ],
+      [
+        "specialNote",
+        "Φοιτητής, άνεργος, πολύτεκνος ή ένστολος"
+      ],
+      [
+        "greekNote",
+        "{greek} · Ιδανικό για ελληνικούς φορείς & καθημερινή χρήση"
+      ],
+      [
+        "doubleNote",
+        "{efr} συνολικά ({greek} + {upgrade} αναβάθμιση) · Και οι 2 πιστοποιήσεις σε 1 ημέρα στην ίδια τιμή — ιδανικό για ξενοδοχεία, τουρισμό, εξωτερικό & βιογραφικό (μέγιστη αξία)"
+      ],
+      [
+        "coastTitle",
+        "Πτυχίο Ναυαγοσώστη Ακτής"
+      ],
+      [
+        "offer",
+        "Εποχική προσφορά −{sale}% · κερδίζεις {benefit}"
+      ],
+      [
+        "timing",
+        "Διάρκεια: 3 εβδομάδες · έναρξη κάθε Δευτέρα"
+      ],
+      [
+        "coastTerm",
+        "2–4 άτοκες δόσεις με κάρτα (έως 4 × {partCoast})"
+      ],
+      [
+        "vat",
+        "0% ΦΠΑ (απαλλασσόμενο εκπαιδευτικό πρόγραμμα)"
+      ],
+      [
+        "packageTitle",
+        "Πλήρης διαδρομή στην ΕΝΑΚ: Ναυαγοσώστης Ακτής + Σχολή Χειριστή Ταχυπλόου"
+      ],
+      [
+        "breakdown",
+        "Κερδίζεις {benefit} · Αναλυτικά: {coast} Ακτή (−{sale}%) + {boat} Ταχύπλοο (σταθερή τιμή)"
+      ],
+      [
+        "coastCost",
+        "Ναυαγοσώστης Ακτής: {coast} (εποχική προσφορά −{sale}%, αντί {base}) · 3 εβδομάδες · έναρξη κάθε Δευτέρα"
+      ],
+      [
+        "boatCost",
+        "Σχολή Χειριστή Ταχυπλόου: {boat} (σταθερή τιμή, χωρίς έκπτωση)"
+      ],
+      [
+        "coastOnly",
+        "2–4 άτοκες δόσεις με κάρτα για το πρόγραμμα Ακτής (έως 4 × {partCoast})"
+      ],
+      [
+        "poolTitle",
+        "Πιστοποιητικό Ναυαγοσώστη Πισίνας"
+      ],
+      [
+        "fees",
+        "{tuition} δίδακτρα + {exam} εξετάσεις"
+      ],
+      [
+        "poolWhen",
+        "Διάρκεια: 4 ημέρες · έναρξη κάθε Δευτέρα"
+      ],
+      [
+        "term",
+        "2–4 άτοκες δόσεις στα δίδακτρα (έως 4 × {partPool}) + {exam} εξετάσεις"
+      ],
+      [
+        "vatPool",
+        "0% ΦΠΑ στα δίδακτρα (απαλλασσόμενο εκπαιδευτικό πρόγραμμα)"
+      ],
+      [
+        "eligible",
+        "Φοιτητές, άνεργοι, πολύτεκνοι και ένστολοι έχουν έκπτωση {discount}% στα δίδακτρα: {reduced} + {exam} εξετάσεις = {special}."
+      ],
+      [
+        "reduced",
+        "−{discount}% στα δίδακτρα: {reduced} + {exam} εξετάσεις"
+      ],
+      [
+        "reducedTerm",
+        "2–4 άτοκες δόσεις στα δίδακτρα (έως 4 × {partReduced}) + {exam} εξετάσεις"
+      ],
+      [
+        "proof",
+        "Η έκπτωση {discount}% ισχύει για φοιτητές, ανέργους, πολυτέκνους και ενστόλους, με την προσκόμιση του σχετικού δικαιολογητικού."
+      ],
+      [
+        "aidTitle",
+        "Ελληνικό Πιστοποιητικό Πρώτων Βοηθειών"
+      ],
+      [
+        "domestic",
+        "Πανελλήνια χρήση & καθημερινή ετοιμότητα"
+      ],
+      [
+        "aidWhen",
+        "Διάρκεια: 1 ημέρα (7 ώρες) · έναρξη κάθε Τρίτη"
+      ],
+      [
+        "noParts",
+        "Χωρίς δόσεις"
+      ],
+      [
+        "practice",
+        "Κατευθυντήριες οδηγίες ERC – ILCOR 2025 · περιλαμβάνει την κοιλιακή ώθηση (λαβή Χάιμλιχ)"
+      ],
+      [
+        "upgrade",
+        "Μπορείς να αναβαθμίσεις σε Διεθνές EFR με +{upgrade} ({efr} σύνολο) και να λάβεις και τα δύο πιστοποιητικά."
+      ],
+      [
+        "bothTitle",
+        "Ελληνικό Πιστοποιητικό Πρώτων Βοηθειών + Διεθνές EFR"
+      ],
+      [
+        "value",
+        "Και οι 2 πιστοποιήσεις σε 1 ημέρα στην ίδια τιμή — ιδανικό για ξενοδοχεία, τουρισμό, εξωτερικό & βιογραφικό (μέγιστη αξία)"
+      ],
+      [
+        "split",
+        "{efr} συνολικά ({greek} + {upgrade} αναβάθμιση)"
+      ],
+      [
+        "certificates",
+        "Λαμβάνεις και τα δύο πιστοποιητικά: Ελληνικό Πρώτων Βοηθειών και Διεθνές EFR"
+      ],
+      [
+        "clarification",
+        "Το Διεθνές EFR από μόνο του κοστίζει επίσης {efr} — το συνδυαστικό Ελληνικές Πρώτες Βοήθειες + EFR σού δίνει και τα δύο πιστοποιητικά στην ίδια τιμή των {efr}."
+      ]
+    ],
+    "en": [
+      [
+        "eyebrow",
+        "2 steps · about 10 seconds"
+      ],
+      [
+        "title",
+        "Which Program Suits You?"
+      ],
+      [
+        "intro",
+        "Choose the program you are interested in and answer one short question about it, to see the official price and the next start dates."
+      ],
+      [
+        "question",
+        "Which program are you interested in?"
+      ],
+      [
+        "beach",
+        "Beach Lifeguard"
+      ],
+      [
+        "pool",
+        "Pool Lifeguard"
+      ],
+      [
+        "aid",
+        "First Aid & EFR"
+      ],
+      [
+        "coast",
+        "Do you already hold a Speedboat Operator License?"
+      ],
+      [
+        "beachOnly",
+        "Yes, I already hold a license"
+      ],
+      [
+        "together",
+        "No, I also need the Speedboat Operator School"
+      ],
+      [
+        "flexible",
+        "Flexible Schedule"
+      ],
+      [
+        "discount",
+        "Are you eligible for the −{discount}% tuition discount (student, unemployed, large family, or uniformed personnel)?"
+      ],
+      [
+        "regular",
+        "No (standard category)"
+      ],
+      [
+        "special",
+        "Yes (−{discount}% on tuition)"
+      ],
+      [
+        "first",
+        "Which certification do you need?"
+      ],
+      [
+        "greek",
+        "Greek First Aid Certificate"
+      ],
+      [
+        "double",
+        "Both (Greek First Aid + International EFR)"
+      ],
+      [
+        "more",
+        "In coordination with the ENAK Secretariat and instructors, the program can be adapted to your schedule and constraints — including private lessons or a custom tailored training proposal designed by ENAK. Contact us and we will gladly design the schedule that suits you."
+      ],
+      [
+        "extra",
+        "Depending on the schedule customization or private lessons agreed upon, an additional fee may apply, which will be clearly communicated to you in advance."
+      ],
+      [
+        "beachNote",
+        "3 weeks · Starts every Monday"
+      ],
+      [
+        "poolNote",
+        "4 days · Starts every Monday"
+      ],
+      [
+        "aidNote",
+        "1 day (7 hours) · Starts every Tuesday"
+      ],
+      [
+        "beachOnlyNote",
+        "Beach Lifeguard only"
+      ],
+      [
+        "togetherNote",
+        "Complete training path at ENAK"
+      ],
+      [
+        "flexibleNote",
+        "Adapted to your own schedule, in coordination with ENAK"
+      ],
+      [
+        "regularNote",
+        "Standard price"
+      ],
+      [
+        "specialNote",
+        "Student, unemployed, large family or uniformed personnel"
+      ],
+      [
+        "greekNote",
+        "{greek} · Ideal for Greek organizations & everyday readiness"
+      ],
+      [
+        "doubleNote",
+        "{efr} total ({greek} + {upgrade} upgrade) · Both certificates in 1 day for the same price — ideal for hotels, tourism, abroad & CV (best value)"
+      ],
+      [
+        "coastTitle",
+        "Beach Lifeguard Certificate"
+      ],
+      [
+        "offer",
+        "Seasonal offer −{sale}% · you save {benefit}"
+      ],
+      [
+        "timing",
+        "Duration: 3 weeks · starts every Monday"
+      ],
+      [
+        "coastTerm",
+        "2–4 interest-free card installments (up to 4 × {partCoast})"
+      ],
+      [
+        "vat",
+        "0% VAT (VAT-exempt educational program)"
+      ],
+      [
+        "packageTitle",
+        "Complete training path at ENAK: Beach Lifeguard + Speedboat Operator School"
+      ],
+      [
+        "breakdown",
+        "You save {benefit} · Breakdown: {coast} Beach (−{sale}%) + {boat} Speedboat (fixed price)"
+      ],
+      [
+        "coastCost",
+        "Beach Lifeguard: {coast} (seasonal offer −{sale}%, instead of {base}) · 3 weeks · starts every Monday"
+      ],
+      [
+        "boatCost",
+        "Speedboat Operator School: {boat} (fixed price, no discount)"
+      ],
+      [
+        "coastOnly",
+        "2–4 interest-free card installments for the Beach Lifeguard program (up to 4 × {partCoast})"
+      ],
+      [
+        "poolTitle",
+        "Pool Lifeguard Certificate"
+      ],
+      [
+        "fees",
+        "{tuition} tuition + {exam} exams"
+      ],
+      [
+        "poolWhen",
+        "Duration: 4 days · starts every Monday"
+      ],
+      [
+        "term",
+        "2–4 interest-free card installments on tuition (up to 4 × {partPool}) + {exam} exams"
+      ],
+      [
+        "vatPool",
+        "0% VAT on tuition (VAT-exempt educational program)"
+      ],
+      [
+        "eligible",
+        "Students, unemployed, large families and uniformed personnel get a {discount}% discount on tuition: {reduced} + {exam} exams = {special}."
+      ],
+      [
+        "reduced",
+        "−{discount}% on tuition: {reduced} + {exam} exams"
+      ],
+      [
+        "reducedTerm",
+        "2–4 interest-free card installments on tuition (up to 4 × {partReduced}) + {exam} exams"
+      ],
+      [
+        "proof",
+        "The {discount}% discount applies to students, unemployed, large families and uniformed personnel, upon presentation of the relevant supporting document."
+      ],
+      [
+        "aidTitle",
+        "Greek First Aid Certificate"
+      ],
+      [
+        "domestic",
+        "Ideal for Greek organizations & everyday readiness"
+      ],
+      [
+        "aidWhen",
+        "Duration: 1 day (7 hours) · starts every Tuesday"
+      ],
+      [
+        "noParts",
+        "No installments"
+      ],
+      [
+        "practice",
+        "ERC – ILCOR 2025 guidelines · includes the abdominal thrust (Heimlich manoeuvre)"
+      ],
+      [
+        "upgrade",
+        "You can upgrade to the International EFR for +{upgrade} ({efr} total) and receive both certificates."
+      ],
+      [
+        "bothTitle",
+        "Greek First Aid + International EFR"
+      ],
+      [
+        "value",
+        "Both certificates in 1 day for the same price — ideal for hotels, tourism, abroad & CV (best value)"
+      ],
+      [
+        "split",
+        "{efr} total ({greek} + {upgrade} upgrade)"
+      ],
+      [
+        "certificates",
+        "You receive both certificates: Greek First Aid and International EFR"
+      ],
+      [
+        "clarification",
+        "International EFR on its own is also {efr} — the combined Greek First Aid + EFR option gives you both certificates for the same {efr} price."
+      ]
+    ]
+  },
+  "copyBeach": {
+    "el": [
+      [
+        "eyebrow",
+        "ΕΝΑΚ · Εκπαίδευση · Ακτή · Από το 1996"
+      ],
+      [
+        "title",
+        "Εκπαίδευση Ναυαγοσώστη Ακτής"
+      ],
+      [
+        "intro",
+        "Σε τρεις (3) εβδομάδες — με τηλεκπαίδευση σε πολλά θεωρητικά μαθήματα — προετοιμάζεσαι πλήρως για την άδεια ναυαγοσώστη που χορηγεί η Λιμενική Αρχή (ΠΔ 71/2020), η οποία σου ανοίγει πόρτες τόσο σε ακτές όσο και σε πισίνες τουριστικών καταλυμάτων. Πρακτική σε κολυμβητήριο και στη θάλασσα."
+      ],
+      [
+        "licensed",
+        "Έχω άδεια ταχυπλόου"
+      ],
+      [
+        "unlicensed",
+        "Δεν έχω άδεια ταχυπλόου"
+      ],
+      [
+        "quick",
+        "Από {coast} (−{sale}% εποχική προσφορά) · Έως 4 άτοκες × {partCoast} · 0% ΦΠΑ"
+      ],
+      [
+        "where",
+        "Θεωρία στην Καλλιθέα & με τηλεκπαίδευση · πρακτική σε πισίνα και θάλασσα"
+      ],
+      [
+        "offer",
+        "Εποχική προσφορά −{sale}%"
+      ],
+      [
+        "term",
+        "2–4 άτοκες δόσεις με κάρτα (έως 4 × {partCoast}) · 0% ΦΠΑ (απαλλασσόμενο εκπαιδευτικό πρόγραμμα)"
+      ],
+      [
+        "all",
+        "Όλα σε μία σχολή"
+      ],
+      [
+        "pathTerm",
+        "2–4 άτοκες δόσεις με κάρτα για το πρόγραμμα Ακτής (έως 4 × {partCoast}) · 0% ΦΠΑ για το πρόγραμμα Ναυαγοσώστη Ακτής"
+      ],
+      [
+        "guide",
+        "Μην σε αγχώνει η διαδικασία — η Γραμματεία μας σε καθοδηγεί βήμα-βήμα για να ετοιμάσεις τα δικαιολογητικά εύκολα και σωστά."
+      ],
+      [
+        "basics",
+        "Απλές γνώσεις κολύμβησης, ηλικία 18 έως 60 ετών, φωτοτυπία αστυνομικής ταυτότητας και φωτογραφία προσώπου."
+      ],
+      [
+        "doctors",
+        "Από καρδιολόγο, ψυχίατρο, παθολόγο (ή γενικό ιατρό / ιατρό εργασίας) και δερματολόγο. Για υποψηφίους άνω των 45 έως 60 ετών χρειάζονται επιπλέον πνευμονολόγος–φυματιολόγος και οφθαλμίατρος."
+      ],
+      [
+        "career",
+        "Με την άδεια ναυαγοσώστη της Λιμενικής Αρχής ανοίγεις δύο πόρτες για τη σεζόν 2027: μπορείς να εργαστείς τόσο σε οργανωμένες ακτές (ΠΔ 71/2020) όσο και σε πισίνες ξενοδοχείων και τουριστικών καταλυμάτων (Ν. 4688/2020 άρθ. 46 · ΚΥΑ 10399/2022 άρθ. 5 παρ. 1). Παράλληλα, η ΕΝΑΚ συνεργάζεται με ξενοδοχεία και επιχειρήσεις για την κάλυψη θέσεων ναυαγοσώστη."
+      ],
+      [
+        "jobTitle",
+        "Με μία άδεια, διπλές επιλογές εργασίας"
+      ],
+      [
+        "faq",
+        "Με την εποχική προσφορά −{sale}%, το πτυχίο ναυαγοσώστη ακτής κοστίζει {coast} (αντί {base}), με 0% ΦΠΑ και δυνατότητα 2–4 άτοκων δόσεων με κάρτα (έως 4 × {partCoast}). Αν δεν έχεις Άδεια Ταχυπλόου, η Σχολή Χειριστή Ταχυπλόου κοστίζει {boat} (σταθερή τιμή, χωρίς έκπτωση), οπότε το σύνολο στην ΕΝΑΚ είναι {together} (αντί {bothBase}). Δες τις 2 επιλογές στην ενότητα τιμών της σελίδας."
+      ],
+      [
+        "final",
+        "Ξεκίνα έγκαιρα για τη σεζόν 2027"
+      ],
+      [
+        "finalBody",
+        "Κλείσε θέση για το τμήμα της {beachDay} με −{sale}% (από {coast} · έως 4 άτοκες × {partCoast}) και την αξιοπιστία του {rating}/5 από {reviews} αξιολογήσεις Google."
+      ],
+      [
+        "filing",
+        "Γίνονται αποδεκτές και οι ηλεκτρονικές ιατρικές βεβαιώσεις (ΚΥΑ 4062/2021). Αν οι βεβαιώσεις είναι από ιδιώτη ιατρό, χρειάζεται επικυρωμένο από δικηγόρο αντίγραφο για τις εξετάσεις του Λιμεναρχείου. Για βεβαιώσεις από δημόσιο νοσοκομείο δεν απαιτείται δικηγορική επικύρωση — αρκεί η στρογγυλή σφραγίδα του νοσοκομείου δίπλα σε κάθε σφραγίδα ιατρού."
+      ],
+      [
+        "priceTitle",
+        "Εποχική προσφορά στο πτυχίο ναυαγοσώστη ακτής"
+      ],
+      [
+        "priceHelp",
+        "Διάλεξε την επιλογή που σε αφορά, ανάλογα με το αν έχεις ήδη Άδεια Ταχυπλόου."
+      ],
+      [
+        "startInfo",
+        "Η εκπαίδευση διαρκεί τρεις (3) εβδομάδες. Το επόμενο τμήμα ξεκινά τη {beachStart} (νέες ενάρξεις κάθε Δευτέρα)."
+      ],
+      [
+        "exam",
+        "Στη θεωρητική εξέταση απαιτούνται τουλάχιστον 47 σωστές απαντήσεις. Δεν πας μόνος σου: στην ΕΝΑΚ προετοιμάζεσαι στοχευμένα μέσα από το E-Class και το online δοκιμαστικό τεστ Ακτής."
+      ]
+    ],
+    "en": [
+      [
+        "eyebrow",
+        "ENAK · Training · Beach · Since 1996"
+      ],
+      [
+        "title",
+        "Beach Lifeguard Training"
+      ],
+      [
+        "intro",
+        "In three (3) weeks — with distance learning for many of the theory lessons — you prepare fully for the lifeguard licence issued by the Port Authority (Presidential Decree 71/2020), which opens doors to both beaches and the swimming pools of tourist accommodation. Practical training takes place in a swimming pool and at sea."
+      ],
+      [
+        "licensed",
+        "Already hold a Speedboat License"
+      ],
+      [
+        "unlicensed",
+        "No Speedboat License yet"
+      ],
+      [
+        "quick",
+        "From {coast} (−{sale}% seasonal offer) · Up to 4 interest-free × {partCoast} · 0% VAT"
+      ],
+      [
+        "where",
+        "Theory in Kallithea & via distance learning · practical training in a pool and at sea"
+      ],
+      [
+        "offer",
+        "Seasonal offer −{sale}%"
+      ],
+      [
+        "term",
+        "2–4 interest-free installments by card (up to 4 × {partCoast}) · 0% VAT (VAT-exempt educational program)"
+      ],
+      [
+        "all",
+        "All in one school"
+      ],
+      [
+        "pathTerm",
+        "2–4 interest-free installments by card for the Beach Lifeguard program (up to 4 × {partCoast}) · 0% VAT for the Beach Lifeguard program"
+      ],
+      [
+        "guide",
+        "Don’t let the paperwork worry you — our Secretariat guides you step by step so you can prepare your documents easily and correctly."
+      ],
+      [
+        "basics",
+        "Basic swimming ability, age 18 to 60, a photocopy of your ID card and a face photograph."
+      ],
+      [
+        "doctors",
+        "From a cardiologist, a psychiatrist, a pathologist (or general practitioner / occupational physician) and a dermatologist. Candidates aged over 45 and up to 60 also need a pulmonologist–phthisiologist and an ophthalmologist."
+      ],
+      [
+        "career",
+        "With the lifeguard licence issued by the Port Authority, you open two doors for the 2027 season: you can work both on organized beaches (PD 71/2020) and in the swimming pools of hotels and tourist accommodation (Law 4688/2020 art. 46 · JMD 10399/2022 art. 5 par. 1). At the same time, ENAK works with hotels and businesses to fill lifeguard positions."
+      ],
+      [
+        "jobTitle",
+        "One License, Double the Career Options"
+      ],
+      [
+        "faq",
+        "With the seasonal −{sale}% offer, the Beach Lifeguard Certificate costs {coast} (instead of {base}), with 0% VAT and the option of 2–4 interest-free installments by card (up to 4 × {partCoast}). If you do not yet hold a Speedboat License, the Speedboat Operator School costs {boat} (fixed price, no discount), so the total at ENAK is {together} (instead of {bothBase}). See both options in the pricing section of this page."
+      ],
+      [
+        "final",
+        "Get started early for the 2027 season"
+      ],
+      [
+        "finalBody",
+        "Book your spot for the {beachStart} class with −{sale}% (from {coast} · up to 4 interest-free × {partCoast}) and the reliability of {rating}/5 from {reviews} Google reviews."
+      ],
+      [
+        "filing",
+        "Electronic medical certificates are also accepted (Joint Ministerial Decision 4062/2021). If the certificates are issued by a private doctor, 1 lawyer-certified true copy is required for the Port Authority examinations. Certificates issued by a public hospital need no lawyer certification — the hospital’s official round stamp next to each doctor’s stamp is sufficient."
+      ],
+      [
+        "priceTitle",
+        "Seasonal offer on the Beach Lifeguard Certificate"
+      ],
+      [
+        "priceHelp",
+        "Choose the option that applies to you, depending on whether you already hold a Speedboat License."
+      ],
+      [
+        "startInfo",
+        "The training lasts three (3) weeks. The next class starts on {beachStart} (new classes start every Monday)."
+      ],
+      [
+        "exam",
+        "At least 47 correct answers are required in the written exam. You are not on your own: at ENAK you prepare in a targeted way through E-Class and the online Beach Lifeguard practice test."
+      ]
+    ]
+  },
+  "copyPool": {
+    "el": [
+      [
+        "title",
+        "Σχολή Ναυαγοσωστικής Πισίνας"
+      ],
+      [
+        "intro",
+        "Ολοκλήρωσε την εκπαίδευσή σου σε μόλις 4 ημέρες (νέο τμήμα κάθε Δευτέρα) και προετοιμάσου για πιστοποιημένη εργασία σε πισίνες, ξενοδοχεία και χώρους κολύμβησης — με 0% ΦΠΑ στα δίδακτρα, άτοκες δόσεις στα δίδακτρα και έκπτωση −{discount}% στα δίδακτρα για φοιτητές, ανέργους, πολύτεκνους & ένστολους."
+      ],
+      [
+        "where",
+        "Αθήνα – Καλλιθέα (ΕΝΑΚ)"
+      ],
+      [
+        "reviews",
+        "Τι λένε όσοι το παρακολούθησαν ({rating}/5 από {reviews} αξιολογήσεις Google)"
+      ],
+      [
+        "guide",
+        "Μην σε αγχώνει η διαδικασία — η Γραμματεία μας σε καθοδηγεί βήμα-βήμα για να ετοιμάσεις τα απαραίτητα έγγραφα πριν ξεκινήσεις."
+      ],
+      [
+        "exam",
+        "Προετοιμάσου με αυτοπεποίθηση: με την εγγραφή σου μελετάς στο E-Class της ΕΝΑΚ και εξασκείσαι στο online δοκιμαστικό τεστ Πισίνας."
+      ],
+      [
+        "career",
+        "Μέσα από το Κέντρο Καριέρας ΕΝΑΚ μπορείς να δηλώσεις ενδιαφέρον για εποχικές θέσεις ναυαγοσώστη πισίνας σε ξενοδοχεία, resorts και συνεργαζόμενες επιχειρήσεις, και να παρακολουθείς την εξέλιξη της αίτησής σου online."
+      ],
+      [
+        "final",
+        "Κλείσε θέση σε 4 ημέρες για τη σεζόν 2027"
+      ],
+      [
+        "compareTitle",
+        "Θέλεις να μπορείς να δουλέψεις ΚΑΙ σε ακτή ΚΑΙ σε πισίνα;"
+      ],
+      [
+        "compareBody",
+        "Το Πιστοποιητικό Ναυαγοσώστη Πισίνας ολοκληρώνεται σε 4 ημέρες. Αν όμως σε ενδιαφέρει να εργαστείς και σε οργανωμένες παραλίες αλλά και σε πισίνες τουριστικών καταλυμάτων, δες το πρόγραμμα Ναυαγοσώστη Ακτής (3 εβδομάδες, −{sale}% στα {coast})."
+      ],
+      [
+        "compareCta",
+        "Δες το πρόγραμμα Ναυαγοσώστη Ακτής (−{sale}%)"
+      ],
+      [
+        "quote",
+        "Απόλαυσα πραγματικά την εμπειρία μου με την ΕΝΑΚ. Η εκπαίδευση για Ναυαγοσώστες Πισίνας και Πρώτες Βοήθειες ήταν πολύ πρακτική, καλά οργανωμένη και πραγματικά ευχάριστη. Ένα μεγάλο ευχαριστώ σε όλους τους εκπαιδευτές για τον επαγγελματισμό, την υπομονή και την υποστήριξή τους. Θα συνιστούσα ανεπιφύλακτα την ΕΝΑΚ!"
+      ],
+      [
+        "parts",
+        "Για το πιστοποιητικό ναυαγοσώστη πισίνας μπορείτε να πληρώσετε τα δίδακτρα με πιστωτική κάρτα σε 2, 3 ή 4 άτοκες δόσεις. Τα {exam} των εξετάσεων δεν μπαίνουν σε δόσεις."
+      ],
+      [
+        "finalBody",
+        "· {regular} ({special} με −{discount}%) · 0% ΦΠΑ στα δίδακτρα & 2–4 άτοκες δόσεις στα δίδακτρα."
+      ]
+    ],
+    "en": [
+      [
+        "title",
+        "Pool Lifeguard Training"
+      ],
+      [
+        "intro",
+        "Complete your training in just 4 days (a new class starts every Monday) and prepare for certified work in swimming pools, hotels and aquatic facilities — with 0% VAT on tuition, interest-free installments on tuition and a −{discount}% tuition discount for students, unemployed, large families & uniformed personnel."
+      ],
+      [
+        "where",
+        "Athens – Kallithea (ENAK)"
+      ],
+      [
+        "reviews",
+        "{rating}/5 from {reviews} Google reviews"
+      ],
+      [
+        "guide",
+        "Don’t let the paperwork worry you — our Secretariat guides you step by step so you can prepare the necessary documents before you start."
+      ],
+      [
+        "exam",
+        "Prepare with confidence: once you enrol, you study in ENAK e-Class and practise with the online Pool practice test."
+      ],
+      [
+        "career",
+        "Through the ENAK Career Centre you can register your interest in seasonal pool lifeguard positions at hotels, resorts and partner businesses, and follow the progress of your application online."
+      ],
+      [
+        "final",
+        "Book your spot in 4 days for the 2027 season"
+      ],
+      [
+        "compareTitle",
+        "Want to be able to work BOTH on the beach AND at a pool?"
+      ],
+      [
+        "compareBody",
+        "The Pool Lifeguard Certificate is completed in 4 days. If you would also like to work on organised beaches as well as in the swimming pools of tourist accommodation, see the Beach Lifeguard programme (3 weeks, −{sale}% at {coast})."
+      ],
+      [
+        "compareCta",
+        "See the Beach Lifeguard programme (−{sale}%)"
+      ],
+      [
+        "quote",
+        "I really enjoyed my experience with ENAK. The Pool Lifeguard and First Aid training was very practical, well organised, and actually enjoyable. Beyond the knowledge and skills I gained, I really appreciated the people I met and the positive atmosphere throughout the training. A big thank you to all the instructors for their professionalism, patience, and support. I’m genuinely grateful for the experience and would definitely recommend ENAK!"
+      ],
+      [
+        "parts",
+        "For the Pool Lifeguard Certificate you can pay the tuition by credit card in 2, 3 or 4 interest-free installments. The {exam} examination fee is not split into installments."
+      ],
+      [
+        "finalBody",
+        "· {regular} ({special} with −{discount}%) · 0% VAT on tuition & 2–4 interest-free installments on tuition."
+      ]
+    ]
+  },
+  "copyAid": {
+    "el": [
+      [
+        "title",
+        "Σχολή Πρώτων Βοηθειών"
+      ],
+      [
+        "intro",
+        "Μάθε πρακτικές Πρώτες Βοήθειες σε μία μόνο ημέρα (7 ώρες) — ΚΑΡΠΑ, χρήση απινιδωτή (AED) και κοιλιακές ωθήσεις (λαβή Χάιμλιχ), σύμφωνα με τις κατευθυντήριες οδηγίες ERC – ILCOR 2025. Επίσημο EFR Center #28559 · 0% ΦΠΑ · κάθε Τρίτη στην Καλλιθέα."
+      ],
+      [
+        "duration",
+        "1 ημέρα (7 ώρες)"
+      ],
+      [
+        "credentials",
+        "Επίσημο EFR Center #28559 · Κατευθυντήριες οδηγίες ERC – ILCOR 2025"
+      ],
+      [
+        "final",
+        "Κλείσε θέση για το σεμινάριο της {aidDay}"
+      ],
+      [
+        "practiceCpr",
+        "ΚΑΡΠΑ (καρδιοπνευμονική αναζωογόνηση) με βάση τις οδηγίες ERC – ILCOR 2025"
+      ],
+      [
+        "practiceAed",
+        "Ασφαλή χρήση αυτόματου εξωτερικού απινιδωτή (AED)"
+      ],
+      [
+        "practiceAid",
+        "Κοιλιακές ωθήσεις (λαβή Χάιμλιχ) για αντιμετώπιση πνιγμονής"
+      ],
+      [
+        "practiceEmergency",
+        "Πρακτική αντιμετώπιση καθημερινών έκτακτων περιστατικών"
+      ],
+      [
+        "businessTitle",
+        "Θέλετε εκπαίδευση Πρώτων Βοηθειών για το προσωπικό της επιχείρησής σας;"
+      ],
+      [
+        "businessBody",
+        "Οργανώνουμε εταιρικά σεμινάρια για ξενοδοχεία, επιχειρήσεις, σχολεία και φορείς σε όλη την Ελλάδα — από την ομάδα της ΕΝΑΚ (4 ISO · EFR Center #28559)."
+      ],
+      [
+        "businessCta",
+        "Ζητήστε προσφορά για την ομάδα σας"
+      ],
+      [
+        "finalBody",
+        "Μία ημέρα (7 ώρες) · από {greek} (ή {efr} για διεθνές EFR) · 0% ΦΠΑ."
+      ],
+      [
+        "greekTitle",
+        "Ελληνικό Πιστοποιητικό Πρώτων Βοηθειών"
+      ],
+      [
+        "greekBody",
+        "Ιδανικό για πανελλήνια χρήση, εργασία στην Ελλάδα & καθημερινή ετοιμότητα"
+      ],
+      [
+        "greekCta",
+        "Εγγραφή online"
+      ],
+      [
+        "efrTitle",
+        "Διεθνές Πιστοποιητικό EFR (Emergency First Response)"
+      ],
+      [
+        "efrBody",
+        "Διεθνής αναγνώριση — ιδανικό για ξενοδοχεία, τουρισμό, εξωτερικό & βιογραφικό · Μόνο διεθνής πιστοποίηση EFR — αν θέλεις και το ελληνικό πιστοποιητικό Πρώτων Βοηθειών, διάλεξε το συνδυαστικό στην ίδια τιμή των {efr}"
+      ],
+      [
+        "efrCta",
+        "Εγγραφή online"
+      ],
+      [
+        "doubleTitle",
+        "Ελληνικό Πιστοποιητικό Πρώτων Βοηθειών + Διεθνές Πιστοποιητικό EFR"
+      ],
+      [
+        "doubleBody",
+        "Μέγιστη αξία — και οι δύο πιστοποιήσεις (Ελληνική & Διεθνής EFR) σε μία ημέρα στην ίδια τελική τιμή"
+      ],
+      [
+        "doubleCta",
+        "Εγγραφή online και για τα δύο"
+      ],
+      [
+        "childrenTitle",
+        "EFR Care for Children"
+      ],
+      [
+        "childrenBody",
+        "Για γονείς, εκπαιδευτικούς & φροντιστές"
+      ],
+      [
+        "childrenCta",
+        "Εγγραφή online"
+      ],
+      [
+        "childrenDetails",
+        "Εξειδικευμένη εκπαίδευση Πρώτων Βοηθειών για βρέφη και παιδιά. Διάρκεια: Μία (1) ημέρα | 7 ώρες."
+      ],
+      [
+        "childrenCost",
+        "Δες κόστος & επόμενη διαθεσιμότητα στη Γραμματεία μας (210 9575 470)."
+      ]
+    ],
+    "en": [
+      [
+        "title",
+        "First Aid Training"
+      ],
+      [
+        "intro",
+        "Learn practical First Aid in just one day (7 hours) — CPR, defibrillator (AED) use and abdominal thrusts (Heimlich maneuver), following the ERC – ILCOR 2025 guidelines. Official EFR Center #28559 · 0% VAT · every Tuesday in Kallithea."
+      ],
+      [
+        "duration",
+        "1 day (7 hours)"
+      ],
+      [
+        "credentials",
+        "Official EFR Center #28559 · ERC – ILCOR 2025 guidelines"
+      ],
+      [
+        "final",
+        "Book your spot for the seminar on {aidDay}"
+      ],
+      [
+        "practiceCpr",
+        "CPR (cardiopulmonary resuscitation) based on the ERC – ILCOR 2025 guidelines"
+      ],
+      [
+        "practiceAed",
+        "Safe use of an automated external defibrillator (AED)"
+      ],
+      [
+        "practiceAid",
+        "Abdominal thrusts (Heimlich maneuver) for choking"
+      ],
+      [
+        "practiceEmergency",
+        "Practical response to everyday emergencies"
+      ],
+      [
+        "businessTitle",
+        "Would you like First Aid training for your company’s staff?"
+      ],
+      [
+        "businessBody",
+        "We organise corporate seminars for hotels, businesses, schools and organisations across Greece — delivered by the ENAK team (4 ISO · EFR Center #28559)."
+      ],
+      [
+        "businessCta",
+        "Request a quote for your team"
+      ],
+      [
+        "finalBody",
+        "One day (7 hours) · from {greek} (or {efr} for international EFR) · 0% VAT."
+      ],
+      [
+        "greekTitle",
+        "Greek First Aid Certificate"
+      ],
+      [
+        "greekBody",
+        "Ideal for use across Greece, work in Greece & everyday readiness"
+      ],
+      [
+        "greekCta",
+        "Register online"
+      ],
+      [
+        "efrTitle",
+        "International EFR Certificate (Emergency First Response)"
+      ],
+      [
+        "efrBody",
+        "International recognition — ideal for hotels, tourism, abroad & your CV · International EFR certification only — if you also want the Greek First Aid certificate, choose the combined option at the same {efr} price"
+      ],
+      [
+        "efrCta",
+        "Register online"
+      ],
+      [
+        "doubleTitle",
+        "Greek First Aid Certificate + International EFR Certificate"
+      ],
+      [
+        "doubleBody",
+        "Maximum value — both certificates (Greek & International EFR) in one day at the same final price"
+      ],
+      [
+        "doubleCta",
+        "Register online for both"
+      ],
+      [
+        "childrenTitle",
+        "EFR Care for Children"
+      ],
+      [
+        "childrenBody",
+        "For parents, teachers & carers"
+      ],
+      [
+        "childrenCta",
+        "Register online"
+      ],
+      [
+        "childrenDetails",
+        "Specialised First Aid training for infants and children. Duration: One (1) day | 7 hours."
+      ],
+      [
+        "childrenCost",
+        "See cost & next availability from our Secretariat (+30 210 9575 470)."
+      ]
+    ]
+  },
+  "copyRegistration": {
+    "el": [
+      [
+        "title",
+        "Αίτηση Εγγραφής Μαθητή"
+      ],
+      [
+        "intro",
+        "Συμπληρώστε την αίτησή σας σε περίπου 2 λεπτά — δεν γίνεται αυτόματη χρέωση με την υποβολή (επιλέγετε τρόπο πληρωμής στο επόμενο βήμα ή με τη Γραμματεία). Η Γραμματεία ΕΝΑΚ θα επικοινωνήσει μαζί σας για επιβεβαίωση τμήματος και δικαιολογητικών."
+      ],
+      [
+        "degree",
+        "π.χ. Απολυτήριο Λυκείου, Πτυχίο ΙΕΚ / ΑΕΙ"
+      ],
+      [
+        "photo",
+        "Ανεβάστε μια καθαρή φωτογραφία προσώπου σε ανοιχτό/λευκό φόντο (όπως της ταυτότητας) — ακόμη και απευθείας από το κινητό σας (έως 5 MB)."
+      ],
+      [
+        "facebook",
+        "Προαιρετικό — το username σας στο Facebook (π.χ. @enak_gr)"
+      ],
+      [
+        "code",
+        "Ο κωδικός που λάβατε με SMS ή email."
+      ],
+      [
+        "classTitle",
+        "Άμεση είσοδος στο ENAK e-Class"
+      ],
+      [
+        "classBody",
+        "Το 1ο μάθημα/βίντεο δωρεάν αμέσως μετά την εγγραφή. Από το 2ο μάθημα απαιτείται προσωπικός κωδικός πρόσβασης."
+      ],
+      [
+        "termsTitle",
+        "2–4 άτοκες δόσεις με κάρτα"
+      ],
+      [
+        "termsBody",
+        "Για Ναυαγοσώστη Ακτής & Πιστοποιητικό Ναυαγοσώστη Πισίνας."
+      ],
+      [
+        "giftTitle",
+        "Πρόγραμμα «Έλα με Φίλο»"
+      ],
+      [
+        "giftBody",
+        "+1 δωρεάν eBook ΕΝΑΚ (6,90€–7,90€) για σένα και τον φίλο σου, μόλις ο φίλος σου ολοκληρώσει την εγγραφή και την πληρωμή του."
+      ],
+      [
+        "historyTitle",
+        "30 χρόνια ΕΝΑΚ – Από το 1996"
+      ],
+      [
+        "historyBody",
+        "Επίσημη αναγνώριση ΥΝΑΝΠ/ΛΣ (άδεια σχολής από το 1997) · {rating}/5 στο Google ({reviews} αξιολογήσεις)."
+      ],
+      [
+        "note0",
+        "Η έκπτωση −{discount}% στην Πισίνα ({special}), το συνδυαστικό Ελληνικές + EFR ({efr}) και το πακέτο Ακτή + Ταχύπλοο ({together}) επιβεβαιώνονται από τη Γραμματεία / σημειώνονται στα Σχόλια."
+      ],
+      [
+        "note1",
+        "Για τη Σχολή Χειριστή Ταχυπλόου ({boat} — σε συνεργασία με αδειοδοτημένη σχολή χειριστών ταχυπλόων) ή συνδυασμό Ακτή + Ταχύπλοο ({together}), σημειώστε το στα Σχόλια ή καλέστε τη Γραμματεία στο 210 9575 470."
+      ],
+      [
+        "required",
+        "Αστυνομική Ταυτότητα ή Διαβατήριο · ΑΦΜ · Μία καθαρή φωτογραφία προσώπου σε ανοιχτό/λευκό φόντο (ακόμη και από το κινητό σας) · Στοιχεία τιμολογίου για επιχειρήσεις και εταιρείες"
+      ],
+      [
+        "speciality",
+        "Μόνο για φοιτητές ή αποφοίτους ΣΕΦΑΑ — διαφορετικά γράψτε «—»"
+      ],
+      [
+        "comments",
+        "π.χ. ονοματεπώνυμο αποφοίτου που σας σύστησε"
+      ]
+    ],
+    "en": [
+      [
+        "title",
+        "Student Registration Form"
+      ],
+      [
+        "intro",
+        "Complete your application in about 2 minutes — no automatic charge is made on submission (you choose your payment method in the next step or with the Secretariat). The ENAK Secretariat will contact you to confirm your class and documents."
+      ],
+      [
+        "degree",
+        "e.g. High School Diploma, Vocational School / University Degree"
+      ],
+      [
+        "photo",
+        "Upload a clear face photo on a light/white background (like an ID photo) — even directly from your phone (up to 5 MB)."
+      ],
+      [
+        "facebook",
+        "Optional — your Facebook username (e.g. @enak_gr)"
+      ],
+      [
+        "code",
+        "If you received a promo code via email or SMS, enter it here."
+      ],
+      [
+        "classTitle",
+        "Instant ENAK e-Class Access"
+      ],
+      [
+        "classBody",
+        "Lesson/Video 1 is free right after registration. From Lesson/Video 2 a personal access code is required."
+      ],
+      [
+        "termsTitle",
+        "2–4 Interest-Free Card Installments"
+      ],
+      [
+        "termsBody",
+        "For Beach Lifeguard & the Pool Lifeguard Certificate."
+      ],
+      [
+        "giftTitle",
+        "Bring-a-Friend Reward"
+      ],
+      [
+        "giftBody",
+        "+1 free ENAK eBook (€6.90–€7.90) for you and your friend, once your friend completes registration and payment."
+      ],
+      [
+        "historyTitle",
+        "30 Years of ENAK – Since 1996"
+      ],
+      [
+        "historyBody",
+        "Official recognition by the Ministry of Maritime Affairs & Insular Policy / Hellenic Coast Guard (school licence since 1997) · {rating}/5 on Google ({reviews} reviews)."
+      ],
+      [
+        "note0",
+        "The −{discount}% Pool discount ({special}), the combined Greek + EFR option ({efr}), and the Beach + Speedboat package ({together}) are confirmed by the Secretariat or noted in Comments."
+      ],
+      [
+        "note1",
+        "For Speedboat Operator training ({boat} — delivered in collaboration with a licensed speedboat operator school) or Beach + Speedboat ({together}), note it in Comments or call the Secretariat at +30 210 9575 470."
+      ],
+      [
+        "required",
+        "ID Card or Passport · Tax / VAT Number · One clear face photo on a light/white background (even from your phone) · Invoice details for businesses and companies"
+      ],
+      [
+        "speciality",
+        "Only for physical education students or graduates"
+      ],
+      [
+        "comments",
+        "e.g. the name of the graduate who referred you"
+      ]
+    ]
+  },
+  "copyCoverage": {
+    "el": [
+      [
+        "eyebrow",
+        "ΕΝΑΚ B2B · Πανελλαδική Δράση · Από το 1996"
+      ],
+      [
+        "title",
+        "Ναυαγοσωστική Κάλυψη για Ξενοδοχεία, Δήμους & Οργανωμένες Ακτές"
+      ],
+      [
+        "intro",
+        "Ολοκληρωμένη στελέχωση, εποπτεία και κανονιστική συμμόρφωση για τη σεζόν 2027 — με 30 χρόνια επιχειρησιακής εμπειρίας, 4 διεθνή πρότυπα ISO και ιδιόκτητο στόλο πανελλαδικής εμβέλειας."
+      ],
+      [
+        "public",
+        "Δήμοι, Δημόσιοι Φορείς & Οργανωμένες Παραλίες"
+      ],
+      [
+        "hotels",
+        "Ξενοδοχεία, Resorts & Τουριστικά Καταλύματα"
+      ],
+      [
+        "sport",
+        "Αθλητικές Διοργανώσεις & Μεγάλα Events"
+      ],
+      [
+        "pools",
+        "Κολυμβητήρια και πισίνες"
+      ],
+      [
+        "events",
+        "Εκδηλώσεις και παιδικά πάρτι"
+      ],
+      [
+        "contracts",
+        "Επιβεβαιωμένη εμπιστοσύνη σε δημόσιες συμβάσεις"
+      ],
+      [
+        "cross",
+        "Συμπληρώστε την κάλυψή σας με Εταιρική Εκπαίδευση Πρώτων Βοηθειών για το προσωπικό σας (οδηγίες ERC–ILCOR 2025 · EFR Center #28559) και πιστοποιημένο εξοπλισμό διάσωσης από το επίσημο E-Shop της ΕΝΑΚ."
+      ],
+      [
+        "final",
+        "Σχεδιάζετε την ασφάλεια για τη σεζόν 2027;"
+      ],
+      [
+        "finalBody",
+        "Στείλτε μας τοποθεσία, αριθμό παραλιών ή πισινών και επιθυμητή περίοδο κάλυψης για να λάβετε εξατομικευμένη τεχνική και οικονομική πρόταση. Τηλ. 210 9575 470 (Δευτ.–Παρ. 10:00–18:00) | info@enak.gr"
+      ],
+      [
+        "publicBody",
+        "Πλήρης συμμόρφωση με το Π.Δ. 71/2020: πιστοποιημένο προσωπικό, σκάφη διάσωσης, οργανωμένη επιχειρησιακή επίβλεψη πολυσύχναστων ακτών και διάθεση/υποστήριξη πιστοποιημένου εξοπλισμού κατόπιν συμφωνίας."
+      ],
+      [
+        "hotelsBody",
+        "Εποχική στελέχωση πισινών και παραλιών σε Αττική, Κυκλάδες και τουριστικούς προορισμούς, σύμφωνα με το ισχύον πλαίσιο (Ν. 4688/2020 άρθ. 46 · ΚΥΑ 10399/2022, όπως τροπ. με ΥΑ 6584/2024)."
+      ],
+      [
+        "sportBody",
+        "Κάλυψη για αγώνες ανοιχτής θαλάσσης, κολυμβητικούς αγώνες, φεστιβάλ και συναυλίες με πιστοποιημένα πληρώματα και εξοπλισμό πρώτων βοηθειών."
+      ],
+      [
+        "privateBody",
+        "Παρέχουμε επίσης εξειδικευμένη ναυαγοσωστική επιτήρηση κατόπιν συνεννόησης."
+      ],
+      [
+        "private",
+        "Ειδικές & Ιδιωτικές Εκδηλώσεις"
+      ],
+      [
+        "fleetTitle",
+        "46 Σκάφη & 5 Jet Ski"
+      ],
+      [
+        "fleetDetail",
+        "8 μεγάλα & 38 μικρά ναυαγοσωστικά σκάφη, πανελλαδική επιχειρησιακή δράση"
+      ],
+      [
+        "isoTitle",
+        "4 Διεθνή Πρότυπα ISO"
+      ],
+      [
+        "isoDetail",
+        "ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018 · ISO 22301:2019"
+      ],
+      [
+        "schoolTitle",
+        "30 Χρόνια · Από το 1996"
+      ],
+      [
+        "schoolDetail",
+        "Επίσημο μέλος ΕΣΝΕ & ΣΕΚΑΠΛΑΣ / ΠΕΕΥ · EFR Center #28559"
+      ],
+      [
+        "partnersTitle",
+        "Πολυετείς Δημόσιες Συμβάσεις"
+      ],
+      [
+        "partnersDetail",
+        "Δήμος Θήρας, Δήμος Τήνου, ΕΤΑΔ Α.Ε., Λιμενικά Ταμεία & ΕΑΚΝ"
+      ]
+    ],
+    "en": [
+      [
+        "eyebrow",
+        "ENAK B2B · Nationwide Operations · Since 1996"
+      ],
+      [
+        "title",
+        "Lifeguard Coverage for Hotels, Municipalities & Organised Beaches"
+      ],
+      [
+        "intro",
+        "Complete staffing, supervision and regulatory compliance for the 2027 season — with 30 years of operational experience, 4 international ISO standards and an owned fleet with nationwide reach."
+      ],
+      [
+        "public",
+        "Municipalities, Public Bodies & Organised Beaches"
+      ],
+      [
+        "hotels",
+        "Hotels, Resorts & Tourist Accommodation"
+      ],
+      [
+        "sport",
+        "Sports Events & Large Events"
+      ],
+      [
+        "pools",
+        "Swimming pools and aquatic centers"
+      ],
+      [
+        "events",
+        "Events and children's parties"
+      ],
+      [
+        "contracts",
+        "Proven trust in public contracts"
+      ],
+      [
+        "cross",
+        "Complete your coverage with Corporate First Aid Training for your staff (ERC–ILCOR 2025 guidelines · EFR Center #28559) and certified rescue equipment from the official ENAK E-Shop."
+      ],
+      [
+        "final",
+        "Planning safety for the 2027 season?"
+      ],
+      [
+        "finalBody",
+        "Send us the location, the number of beaches or pools and the preferred coverage period to receive a tailored technical and financial proposal. Tel. +30 210 9575 470 (Mon–Fri 10:00–18:00) | info@enak.gr"
+      ],
+      [
+        "publicBody",
+        "Full compliance with Presidential Decree 71/2020: certified personnel, rescue boats, organised operational supervision of busy beaches, and provision/support of certified equipment by agreement."
+      ],
+      [
+        "hotelsBody",
+        "Seasonal staffing of pools and beaches in Attica, the Cyclades and tourist destinations, in accordance with the applicable framework (Law 4688/2020 art. 46 · JMD 10399/2022, as amended by MD 6584/2024)."
+      ],
+      [
+        "sportBody",
+        "Coverage for open-water races, swimming competitions, festivals and concerts with certified crews and first aid equipment."
+      ],
+      [
+        "privateBody",
+        "We also provide specialised lifeguard supervision by arrangement."
+      ],
+      [
+        "private",
+        "Special & Private Events"
+      ],
+      [
+        "fleetTitle",
+        "46 Boats & 5 Jet Skis"
+      ],
+      [
+        "fleetDetail",
+        "8 large & 38 small rescue boats, nationwide operations"
+      ],
+      [
+        "isoTitle",
+        "4 International ISO Standards"
+      ],
+      [
+        "isoDetail",
+        "ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018 · ISO 22301:2019"
+      ],
+      [
+        "schoolTitle",
+        "30 Years · Since 1996"
+      ],
+      [
+        "schoolDetail",
+        "Official member of ESNE & SEKAPLAS / PEEY · EFR Center #28559"
+      ],
+      [
+        "partnersTitle",
+        "Long-Standing Public Contracts"
+      ],
+      [
+        "partnersDetail",
+        "Municipality of Thira, Municipality of Tinos, ETAD S.A., Port Funds & EAKN"
+      ]
+    ]
+  },
+  "copyRenew": {
+    "el": [
+      [
+        "title",
+        "Εξετάσεις & Ανανεώσεις Άδειας Ναυαγοσώστη (Σεζόν 2027)"
+      ],
+      [
+        "intro",
+        "Όλα όσα χρειάζεσαι σε μία σελίδα, χωρίς περιττή γραφειοκρατία: πώς γίνονται οι εξετάσεις, πότε και πώς ανανεώνεις την άδειά σου πριν τη σεζόν 2027, και πώς εξασκείσαι από σήμερα με τα δοκιμαστικά τεστ της ΕΝΑΚ."
+      ],
+      [
+        "validity",
+        "Εξετάσεις & Ανανεώσεις"
+      ],
+      [
+        "when",
+        "Η ανανέωση γίνεται σε οποιαδήποτε Λιμενική Αρχή, μέσα στο τελευταίο εξάμηνο πριν από τη λήξη. Έλεγξε από τώρα την ημερομηνία λήξης σου, ώστε να είσαι έτοιμος πριν ξεκινήσει η σεζόν 2027."
+      ],
+      [
+        "exams",
+        "Εξετάσεις Ναυαγοσώστη Ακτής (Λιμεναρχείο)"
+      ],
+      [
+        "examIntro",
+        "Η εκπαίδευση στην ΕΝΑΚ και η εξέταση είναι δύο διακριτά στάδια. Την άδεια χορηγεί η Λιμενική Αρχή μετά από εξετάσεις της επιτροπής του άρθρου 6 (Π.Δ. 71/2020)."
+      ],
+      [
+        "validityTitle",
+        "Ισχύς & ανανέωση άδειας: ετοιμάσου έγκαιρα για το 2027"
+      ],
+      [
+        "periods",
+        "Η άδεια ναυαγοσώστη ισχύει: · 4 έτη έως το 45ο έτος της ηλικίας · 2 έτη από 45 έως 55 ετών · 1 έτος από 55 έως 60 ετών"
+      ],
+      [
+        "theoryTitle",
+        "Θεωρητική εξέταση"
+      ],
+      [
+        "theoryBody",
+        "Γραπτή, στα ελληνικά, 50 ερωτήσεις πολλαπλής επιλογής από δεξαμενή 1.000 ερωτήσεων (edla.hcg.gr), διάρκεια 60 λεπτά · απαιτούνται τουλάχιστον 47 σωστές απαντήσεις."
+      ],
+      [
+        "practiceTitle",
+        "Πρακτικές εξετάσεις & αθλητικές δοκιμασίες"
+      ],
+      [
+        "practiceBody",
+        "Διενεργούνται επιπλέον της θεωρητικής εξέτασης (άρθρο 6, Π.Δ. 71/2020)."
+      ],
+      [
+        "filingTitle",
+        "Υποβολή δικαιολογητικών & κρατικών εισφορών"
+      ],
+      [
+        "filingBody",
+        "Μέσω της επίσημης πλατφόρμας e-ΔΛΑ – Άδεια ναυαγοσώστη. Οι κρατικές εισφορές προς τη Λιμενική Αρχή είναι ξεχωριστές από τα δίδακτρα εκπαίδευσης."
+      ],
+      [
+        "testTitle",
+        "Μην πας στις εξετάσεις χωρίς εξάσκηση"
+      ],
+      [
+        "testBody",
+        "Δοκίμασε τις γνώσεις σου από σήμερα με τα online δοκιμαστικά τεστ της ΕΝΑΚ. Αν είσαι εγγεγραμμένος μαθητής, μελέτησε οργανωμένα στο E-Class και στους ψηφιακούς οδηγούς ENAK BOOKS."
+      ],
+      [
+        "shopTitle",
+        "E-Shop Εξοπλισμού ΕΝΑΚ"
+      ],
+      [
+        "shopBody",
+        "Εξοπλίσου έγκαιρα με πιστοποιημένο εξοπλισμό διάσωσης για τη νέα σεζόν."
+      ],
+      [
+        "helpTitle",
+        "Θέλεις βοήθεια με τα δικαιολογητικά ή δεν έχεις ακόμη άδεια;"
+      ],
+      [
+        "helpBody",
+        "Δες αναλυτικά τα απαιτούμενα δικαιολογητικά, μίλησε με τη Γραμματεία μας στο 210 9575 470 (Δευτ.–Παρ. 10:00–18:00) ή αναζήτησε θέσεις εργασίας για το καλοκαίρι του 2027."
+      ],
+      [
+        "upgradeTitle",
+        "Ανανεώνεις άδεια; Αναβάθμισε και τα εφόδιά σου για το 2027"
+      ],
+      [
+        "upgradeAid",
+        "Πρώτες Βοήθειες / EFR (πρωτόκολλα ERC – ILCOR 2025)"
+      ],
+      [
+        "upgradeBody",
+        "Επικαιροποίησε τις δεξιότητές σου σε ΚΑΡΠΑ, AED & κοιλιακή ώθηση (λαβή Χάιμλιχ) σε 1 ημέρα (7 ώρες), κάθε Τρίτη. Από {greek} (Ελληνικές) ή {efr} (Διεθνές EFR). Το συνδυαστικό Ελληνικές + EFR σού δίνει και τα δύο πιστοποιητικά με {efr} συνολικά. 0% ΦΠΑ."
+      ]
+    ],
+    "en": [
+      [
+        "title",
+        "Lifeguard Licence Exams & Renewals (2027 Season)"
+      ],
+      [
+        "intro",
+        "Everything you need on one page, without unnecessary paperwork: how the exams work, when and how to renew your licence before the 2027 season, and how to practise from today with the ENAK practice tests."
+      ],
+      [
+        "validity",
+        "Exams & Renewals"
+      ],
+      [
+        "when",
+        "Renewal can be done at any Port Authority, within the last six months before the licence expires. Check your expiry date now, so you are ready before the 2027 season starts."
+      ],
+      [
+        "exams",
+        "Beach Lifeguard Exams (Port Authority)"
+      ],
+      [
+        "examIntro",
+        "Training at ENAK and the examination are two separate stages. The licence is issued by the Port Authority after examinations held by the committee of article 6 (Presidential Decree 71/2020)."
+      ],
+      [
+        "validityTitle",
+        "Licence validity & renewal: get ready early for 2027"
+      ],
+      [
+        "periods",
+        "A Beach Lifeguard Licence is valid for: · 4 years, up to the age of 45 · 2 years, from 45 to 55 years of age · 1 year, from 55 to 60 years of age"
+      ],
+      [
+        "theoryTitle",
+        "Written exam"
+      ],
+      [
+        "theoryBody",
+        "Written, in Greek: 50 multiple-choice questions from a bank of 1,000 questions (edla.hcg.gr), 60 minutes. At least 47 correct answers are required."
+      ],
+      [
+        "practiceTitle",
+        "Practical exams & athletic tests"
+      ],
+      [
+        "practiceBody",
+        "Held in addition to the written exam (article 6, Presidential Decree 71/2020)."
+      ],
+      [
+        "filingTitle",
+        "Documents & state fees"
+      ],
+      [
+        "filingBody",
+        "Submitted through the official e-DLA platform, Lifeguard Licence. The state fees paid to the Port Authority are separate from the training tuition."
+      ],
+      [
+        "testTitle",
+        "Don’t go to your exams without practice"
+      ],
+      [
+        "testBody",
+        "Test your knowledge from today with the ENAK online practice tests. If you are an enrolled student, study in an organised way in E-Class and with the ENAK BOOKS digital guides."
+      ],
+      [
+        "shopTitle",
+        "ENAK Equipment E-Shop"
+      ],
+      [
+        "shopBody",
+        "Get equipped early with certified rescue equipment for the new season."
+      ],
+      [
+        "helpTitle",
+        "Need help with your documents, or don’t have a licence yet?"
+      ],
+      [
+        "helpBody",
+        "See the required documents in detail, talk to our Secretariat on +30 210 9575 470 (Mon–Fri 10:00–18:00), or look for jobs for summer 2027."
+      ],
+      [
+        "upgradeTitle",
+        "Renewing your licence? Upgrade your skills for 2027 too"
+      ],
+      [
+        "upgradeAid",
+        "First Aid / EFR (ERC – ILCOR 2025 protocols)"
+      ],
+      [
+        "upgradeBody",
+        "Refresh your CPR, AED and abdominal thrusts (Heimlich maneuver) skills in 1 day (7 hours), every Tuesday. From {greek} (Greek First Aid) or {efr} (International EFR). The combined Greek First Aid + EFR option gives you both certificates for {efr} in total. 0% VAT."
+      ]
+    ]
+  },
+  "copyCareer": {
+    "el": [
+      [
+        "title",
+        "Βρες εποχική θέση Ναυαγοσώστη για τη σεζόν 2027"
+      ],
+      [
+        "eyebrow",
+        "Κέντρο Καριέρας ΕΝΑΚ · Σεζόν 2027"
+      ],
+      [
+        "intro",
+        "Συνδέουμε κατόχους άδειας και πιστοποιητικών με εποχικές θέσεις σε οργανωμένες παραλίες, πισίνες ξενοδοχείων, resorts και συνεργαζόμενους φορείς σε όλη την Ελλάδα — καθώς και με θέσεις εκπαιδευτών. Κάνε αίτηση online και παρακολούθησε την εξέλιξή της."
+      ],
+      [
+        "track",
+        "Για να δεις την κατάσταση μιας αίτησης που έχεις ήδη υποβάλει, χρησιμοποίησε την ενότητα «Παρακολούθηση Αίτησης» πιο κάτω σε αυτή τη σελίδα, με τον Κωδικό Αίτησης και το email που δήλωσες."
+      ],
+      [
+        "beachTitle",
+        "Ναυαγοσώστης Ακτής"
+      ],
+      [
+        "beachBody",
+        "Έχεις ενεργή άδεια ναυαγοσώστη Λιμενικής Αρχής (Π.Δ. 71/2020); Δήλωσε ενδιαφέρον για εποχικές θέσεις σε οργανωμένες ακτές και πισίνες τουριστικών καταλυμάτων (Ν. 4688/2020 άρθ. 46)."
+      ],
+      [
+        "poolTitle",
+        "Ναυαγοσώστης Πισίνας"
+      ],
+      [
+        "poolBody",
+        "Έχεις έγκυρο Πιστοποιητικό Ναυαγοσώστη Πισίνας ή άδεια Λιμενικής Αρχής; Δήλωσε ενδιαφέρον για εποχικές θέσεις σε πισίνες ξενοδοχείων, resorts και χώρους κολύμβησης."
+      ],
+      [
+        "teachTitle",
+        "Εκπαιδευτής"
+      ],
+      [
+        "teachBody",
+        "Είσαι πιστοποιημένος επαγγελματίας με εμπειρία στην εκπαίδευση; Στείλε μας το ενδιαφέρον σου για να εξετάσουμε πιθανή συνεργασία με την εκπαιδευτική ομάδα της ΕΝΑΚ."
+      ],
+      [
+        "hiringTitle",
+        "Γενική Αίτηση Πρόσληψης"
+      ],
+      [
+        "hiringBody",
+        "Διοικητικό / Γραμματεία / Υποστήριξη Επιχειρήσεων"
+      ],
+      [
+        "step1Title",
+        "Επίλεξε ρόλο"
+      ],
+      [
+        "step1Body",
+        "Επιλέγεις τον ρόλο που σου ταιριάζει."
+      ],
+      [
+        "step2Title",
+        "Κάνε αίτηση online"
+      ],
+      [
+        "step2Body",
+        "Συμπληρώνεις την online αίτηση (σε λίγα λεπτά)."
+      ],
+      [
+        "step3Title",
+        "Παρακολούθησε την αίτηση"
+      ],
+      [
+        "step3Body",
+        "Παρακολουθείς την εξέλιξη της αίτησής σου μέσα από το Κέντρο Καριέρας ΕΝΑΚ."
+      ],
+      [
+        "step4Title",
+        "Επικοινωνούμε μαζί σου"
+      ],
+      [
+        "step4Body",
+        "Επικοινωνούμε μαζί σου μόλις υπάρξει διαθέσιμη θέση που ταιριάζει στο προφίλ σου."
+      ],
+      [
+        "trainingTitle",
+        "Δεν έχεις ακόμη άδεια; Ξεκίνα έγκαιρα για τη σεζόν 2027"
+      ],
+      [
+        "trainingBody",
+        "Ετοιμάσου με νέα τμήματα κάθε εβδομάδα."
+      ],
+      [
+        "trainingVat",
+        "0% ΦΠΑ στα εκπαιδευτικά προγράμματα ΕΝΑΚ"
+      ],
+      [
+        "coastTitle",
+        "Ναυαγοσώστης Ακτής (3 εβδομάδες)"
+      ],
+      [
+        "coastBody",
+        "{coast} (−{sale}% εποχική προσφορά, από {base}) · έως 4 άτοκες δόσεις × {partCoast}."
+      ],
+      [
+        "waterTitle",
+        "Ναυαγοσώστης Πισίνας (4 ημέρες)"
+      ],
+      [
+        "waterBody",
+        "{regular} σύνολο: {tuition} δίδακτρα + {exam} εξετάσεις · 2–4 άτοκες δόσεις στα δίδακτρα (έως 4 × {partPool}) + {exam} εξετάσεις. Με έκπτωση −{discount}% στα δίδακτρα: {special} σύνολο: {reduced} δίδακτρα + {exam} εξετάσεις · 2–4 άτοκες δόσεις στα δίδακτρα (έως 4 × {partReduced}) + {exam} εξετάσεις. Για φοιτητές, ανέργους, πολύτεκνους & ένστολους. 0% ΦΠΑ στα δίδακτρα."
+      ],
+      [
+        "aidTitle",
+        "Πρώτες Βοήθειες / EFR (1 ημέρα · 7 ώρες, ERC–ILCOR 2025)"
+      ],
+      [
+        "aidBody",
+        "Από {greek} (Ελληνικές) ή {efr} (Διεθνές EFR — ιδανικό για ξενοδοχεία & τουρισμό). Το συνδυαστικό πακέτο Ελληνικές Πρώτες Βοήθειες + Διεθνές EFR σού δίνει και τα δύο πιστοποιητικά με {efr} σύνολο."
+      ],
+      [
+        "proofTitle",
+        "Γιατί να συνδεθείς με την ΕΝΑΚ"
+      ],
+      [
+        "proofBody",
+        "Με 30 χρόνια εμπειρίας (από το 1996), 4 διεθνή πρότυπα ISO, στόλο 46 σκαφών & 5 Jet Ski, πολυετείς δημόσιες συμβάσεις (Δήμοι Θήρας & Τήνου, ΕΤΑΔ Α.Ε., Λιμενικά Ταμεία, ΕΑΚΝ) και {rating}/5 από {reviews} αξιολογήσεις στο Google, η ΕΝΑΚ αποτελεί σημείο αναφοράς στην ασφάλεια στο νερό στην Ελλάδα."
+      ],
+      [
+        "proofNda",
+        "(Τα στοιχεία πελατών του ιδιωτικού τομέα παραμένουν εμπιστευτικά λόγω συμφωνιών NDA.)"
+      ],
+      [
+        "businessTitle",
+        "Αναζητάτε ναυαγοσωστική κάλυψη για το ξενοδοχείο, τον Δήμο ή την επιχείρησή σας;"
+      ],
+      [
+        "businessBody",
+        "Αναλαμβάνουμε πλήρη στελέχωση και κανονιστική συμμόρφωση για τη σεζόν 2027 σε όλη την Ελλάδα."
+      ],
+      [
+        "businessCta",
+        "Ζητήστε προσφορά"
+      ],
+      [
+        "finalTitle",
+        "Έτοιμος να στείλεις την αίτησή σου;"
+      ],
+      [
+        "finalBody",
+        "Υπόβαλε το ενδιαφέρον σου online 24/7 ή επικοινώνησε μαζί μας στο 210 9575 470 (Δευτ.–Παρ. 10:00–18:00) · info@enak.gr."
+      ]
+    ],
+    "en": [
+      [
+        "title",
+        "Find a Seasonal Lifeguard Position for the 2027 Season"
+      ],
+      [
+        "eyebrow",
+        "ENAK Career Center · 2027 Season"
+      ],
+      [
+        "intro",
+        "We connect holders of lifeguard licences and certificates with seasonal positions on organised beaches, in hotel pools, at resorts and with partner organisations across Greece, as well as with instructor positions. Apply online and follow the progress of your application."
+      ],
+      [
+        "track",
+        "To check the status of an application you have already submitted, use the “Track Your Application” section further down this page, with your Application ID and the email address you applied with."
+      ],
+      [
+        "beachTitle",
+        "Beach Lifeguard"
+      ],
+      [
+        "beachBody",
+        "Do you hold an active Port Authority lifeguard licence (Presidential Decree 71/2020)? Register your interest in seasonal positions on organised beaches and in the pools of tourist accommodation (Law 4688/2020, article 46)."
+      ],
+      [
+        "poolTitle",
+        "Pool Lifeguard"
+      ],
+      [
+        "poolBody",
+        "Do you hold a valid Pool Lifeguard Certificate or a Port Authority licence? Register your interest in seasonal positions in hotel pools, resorts and swimming facilities."
+      ],
+      [
+        "teachTitle",
+        "Instructor"
+      ],
+      [
+        "teachBody",
+        "Are you a certified professional with teaching experience? Send us your interest so that we can consider a possible collaboration with the ENAK training team."
+      ],
+      [
+        "hiringTitle",
+        "General Job Application"
+      ],
+      [
+        "hiringBody",
+        "Administration / Secretariat / Operations Support"
+      ],
+      [
+        "step1Title",
+        "Choose your role"
+      ],
+      [
+        "step1Body",
+        "Choose the role that suits you."
+      ],
+      [
+        "step2Title",
+        "Apply online"
+      ],
+      [
+        "step2Body",
+        "Complete the online application (in a few minutes)."
+      ],
+      [
+        "step3Title",
+        "Track your application"
+      ],
+      [
+        "step3Body",
+        "Follow the progress of your application through the ENAK Career Center."
+      ],
+      [
+        "step4Title",
+        "We contact you"
+      ],
+      [
+        "step4Body",
+        "We contact you as soon as there is an available position that matches your profile."
+      ],
+      [
+        "trainingTitle",
+        "Don’t have a licence yet? Start early for the 2027 season"
+      ],
+      [
+        "trainingBody",
+        "Get ready with new classes every week."
+      ],
+      [
+        "trainingVat",
+        "0% VAT on ENAK training programs"
+      ],
+      [
+        "coastTitle",
+        "Beach Lifeguard (3 weeks)"
+      ],
+      [
+        "coastBody",
+        "{coast} (−{sale}% seasonal offer, down from {base}) · up to 4 interest-free instalments × {partCoast}."
+      ],
+      [
+        "waterTitle",
+        "Pool Lifeguard (4 days)"
+      ],
+      [
+        "waterBody",
+        "{regular} in total: {tuition} tuition + {exam} exams · 2–4 interest-free instalments on tuition only (up to 4 × {partPool}) + {exam} exams. With the −{discount}% discount on tuition: {special} in total: {reduced} tuition + {exam} exams · 2–4 interest-free instalments on tuition only (up to 4 × {partReduced}) + {exam} exams. For students, unemployed people, large families and uniformed personnel. 0% VAT on tuition."
+      ],
+      [
+        "aidTitle",
+        "First Aid / EFR (1 day · 7 hours, ERC–ILCOR 2025)"
+      ],
+      [
+        "aidBody",
+        "From {greek} (Greek First Aid) or {efr} (International EFR — ideal for hotels and tourism). The combined Greek First Aid + International EFR option gives you both certificates for {efr} in total."
+      ],
+      [
+        "proofTitle",
+        "Why connect with ENAK"
+      ],
+      [
+        "proofBody",
+        "With 30 years of experience (since 1996), 4 international ISO standards, a fleet of 46 boats & 5 Jet Skis, long-standing public contracts (Municipalities of Thira & Tinos, ETAD S.A., Port Funds, EAKN) and {rating}/5 from {reviews} reviews on Google, ENAK is a reference point for water safety in Greece."
+      ],
+      [
+        "proofNda",
+        "(Private-sector client details remain confidential under NDA agreements.)"
+      ],
+      [
+        "businessTitle",
+        "Are you looking for lifeguard coverage for your hotel, municipality or business?"
+      ],
+      [
+        "businessBody",
+        "We provide full staffing and regulatory compliance for the 2027 season across Greece."
+      ],
+      [
+        "businessCta",
+        "Request a Quote"
+      ],
+      [
+        "finalTitle",
+        "Ready to send your application?"
+      ],
+      [
+        "finalBody",
+        "Submit your interest online 24/7, or contact us on +30 210 9575 470 (Mon–Fri 10:00–18:00) · info@enak.gr."
       ]
     ]
   }

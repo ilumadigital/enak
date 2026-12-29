@@ -51,7 +51,9 @@ const { pathToFileURL } = require('node:url');
                   bad.push([key,'numbering']);
               }
             } else if (key === 'faq') {
-              if ($$('main .school-extract details').length!==34) bad.push([key,'question count']);
+              if ($$('main .school-extract details').length!==36) bad.push([key,'question count']);
+            } else if (key === 'career') {
+              if (!document.querySelector('#enak-career-form') || document.querySelectorAll('main .offer-card').length !== 4) bad.push([key, 'career roles']);
             } else if (document.querySelectorAll('main .guide-copy section').length!==pageGuides[key].length) {
               bad.push([key, 'missing guide']);
             } else if (schoolOriginals[key]) {

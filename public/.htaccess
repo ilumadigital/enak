@@ -11,6 +11,8 @@ RewriteRule ^media/(?:enak-(?:hero|mobile)\.mp4|enak-hero\.jpg)$ - [L]
 RewriteRule ^index\.html$ - [L]
 # ENAK public WordPress permalinks in routes.csv. No wildcard requests to the CMS.
 # The browser distinguishes the corporate first-aid fragment.
+RewriteRule ^(?:lifeguard-health-certificate|asfaleia-paidion-sto-nero-symvoules-goneis|child-water-safety-tips-parents)/?$ edition.php [L]
+RewriteRule ^edition\.php$ - [L]
 RewriteRule ^first-aid/?$ index.html [L]
 RewriteRule ^5-πρακτικες-συμβουλες-ασφαλειας-πισιν/?$ "/#/post/12" [R=301,L,NE,QSD]
 RewriteRule ^achaios-ferry-aegina-weather-company-statement/?$ "/#/en/post/32" [R=301,L,NE,QSD]

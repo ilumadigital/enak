@@ -63,3 +63,14 @@ foreach ($catalog as $key=>$langs) foreach ($langs as $lang=>$fields) {
     }
 }
 echo 'PASS '.value($db,'SELECT COUNT(*) FROM enak_cms_entries WHERE live=1')." guide versions, validation, drafts and updates\n";
+
+// Optional editorial overrides must not publish, duplicate or overwrite any content.
+$db->exec('CREATE TABLE enak_ia_audit(actor_id INTEGER,event_name TEXT,target_id INTEGER)');
+foreach (['origin TEXT','source_url TEXT','peer INTEGER'] as $column) $db->exec('ALTER TABLE enak_cms_entries ADD COLUMN '.$column);
+verify(cmsEditionDrafts($db)===4,'Edition import');
+$db->exec("UPDATE enak_cms_entries SET body='Edited' WHERE origin='edition2027' AND lang='en'");
+verify(cmsEditionDrafts($db)===0,'Duplicate edition');
+verify((int)value($db,"SELECT COUNT(*) FROM enak_cms_entries WHERE body='Edited'")===2,'Overwrite');
+verify((int)value($db,"SELECT COUNT(*) FROM enak_cms_entries a JOIN enak_cms_entries b ON b.id=a.peer AND b.peer=a.id
+    WHERE a.origin='edition2027' AND a.live=0 AND a.lang<>b.lang")===4,'Language links');
+echo "PASS bilingual edition drafts and idempotent import\n";

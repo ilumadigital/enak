@@ -22,7 +22,7 @@ function menuView() {
   mega();
   show(
     `<div class="wrap menu-shell">
-    <div class="menu-head">${link('home', img(logo, mark(), 'brand', true), 'logolink')}
+    <div class="menu-head">${link('home', seasonLogo(), 'logolink')}
     <h2 id="dialogTitle">${t('Μενού', 'Menu')}</h2><div class="spacer"></div>
     ${accountLink()}${btn('search', icon('search'), 'round', 'aria-label="' + L('search') + '"')}${closeBtn()}</div>
     <div class="menu-body"><nav class="categories" aria-label="${t('Ενότητες', 'Sections')}">

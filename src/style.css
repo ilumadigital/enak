@@ -430,7 +430,7 @@ header nav {
 .cover .eyebrow:before {
   background: #e53e4a;
 }
-.hero h1 {
+.hero .hero-cue {
   font-size: clamp(4.5rem, min(7.23vw, 12svh), 10rem);
   line-height: 0.96;
   font-weight: 530;
@@ -1380,7 +1380,7 @@ dt {
   .pickinfo .btn {
     margin-top: 0.7rem;
   }
-  .hero h1 {
+  .hero .hero-cue {
     font-size: 8.7vw;
   }
   .hero:after {
@@ -1440,7 +1440,7 @@ dt {
   .hero:after {
     background: linear-gradient(#000a, transparent 28%, #0002 43%, #090504a1 68%, #0d0906e8 98%);
   }
-  .hero h1 {
+  .hero .hero-cue {
     font-size: 11.65vw;
     letter-spacing: -0.055em;
     line-height: 1;
