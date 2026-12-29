@@ -322,8 +322,8 @@ function mountGuide() {
       });
       dirty = false;
     }
-    // The announcement scrolls with the document, before the film.
-    const progress = innerHeight + Math.max(0,scrollY) - Math.min(innerHeight * 0.37, Math.max(0,scrollY)*0.5);
+    // Measure from main so the rail still starts below the film when the banner wraps.
+    const progress = innerHeight - origin.top - Math.min(innerHeight * 0.37, Math.max(0,scrollY)*0.5);
     for (const g of parts) {
       const length = reduce.matches ? g.height : Math.min(g.height, Math.max(0, progress - g.top));
       if (g.prev === length) continue;

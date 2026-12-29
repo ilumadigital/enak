@@ -102,7 +102,7 @@ function postPage(i) {
 }
 const firstInstructor = 3;
 function personImage(i, alt = '') {
-  return img(portraits[i], alt, i >= firstInstructor ? 'instructor-photo' : '', i < firstInstructor);
+  return img(portraits[i], alt, 'team-photo', i < firstInstructor);
 }
 function teamGrid(ids) {
   return (
@@ -147,7 +147,7 @@ function person(i) {
 function teamPage() {
   return (
     pageTitle(L('team'), mark()) +
-    `<div class="wrap pad">${join(
+    `<div class="wrap pad team-directory">${join(
       [
         [[0], t('Διοίκηση', 'Management')],
         [[1, 2], t('Διοικητική υποστήριξη', 'Office')],

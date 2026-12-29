@@ -75,11 +75,22 @@ for(const [name,copy] of Object.entries(defaultCopy)){
       if(['beach','aid','pool'].includes(page)&&
         schemas.find(s=>s['@type']==='Course')?.description!==$('.cover p').textContent)bad.push([key,'course schema']);
      };
-     for(const route of ['','team','beach','pool','aid','boat','swim','career','coverage','renew','registration','classes','post/water','post/health','news','contact','books']){
+     for(const route of ['','team','municipal','beach','pool','aid','boat','swim','career','coverage','renew','registration','classes','post/water','post/health','news','contact','books']){
       history.replaceState(null,'','/#/'+prefix+route);render();check(route);
+      if($$('.top-notice').length!==1||!$('#announcement .top-notice'))
+       bad.push([route,'announcement placement']);
+      if(route&&$('.cover')){
+       const cover=$('.cover'),r=cover.getBoundingClientRect();
+       // Only the bottom right corner of an interior hero should be cut away.
+       const inside=(x,y)=>document.elementsFromPoint(x,y).includes(cover);
+       if(!getComputedStyle(cover).clipPath.startsWith('polygon(')||getComputedStyle($('.background',cover)).objectFit!=='cover')
+        bad.push([route,'hero crop']);
+       if(r.top>=0&&r.bottom<=innerHeight&&(!inside(r.left+2,r.top+2)||!inside(r.right-2,r.top+2)||
+          !inside(r.left+2,r.bottom-2)||inside(r.right-2,r.bottom-2)))bad.push([route,'wrong hero corner']);
+      }
       if(['','team','beach','pool','aid','boat','swim'].includes(route)){
-       const photos=$$('.faculty img,.staff:last-of-type img,.team-mini img').filter(el=>el.offsetWidth);
-       if(!photos.length)bad.push([route,'missing instructors']);
+       const photos=$$('.faculty img,.staff img,.team-mini img').filter(el=>el.offsetWidth);
+       if(!photos.length||route==='team'&&photos.length!==people.length)bad.push([route,'missing team photos']);
        for(const el of photos){
         const style=getComputedStyle(el);
         if(!style.clipPath.startsWith('polygon(')||style.objectFit!=='cover'||
@@ -122,7 +133,9 @@ for(const [name,copy] of Object.entries(defaultCopy)){
    await act('quiz:');await act('quiz:pool');await checkQuizOptions();await act('quiz:pool:special');
    assert.match(await text('#quick-body'),/302[,.]00/);assert.match(await text('#quick-body'),/63[,.]00/);
    await act('quiz:');await act('quiz:aid');await checkQuizOptions();
-   await go(prefix+'registration');
+   await p.locator('#announcement .top-notice').click();
+   await p.waitForURL('https://test.enak/#/'+prefix+'registration');
+   await p.waitForSelector('.registration-choices');
    assert.equal(await p.locator('input[name=course]').count(),prefix?4:6);
    await p.locator('input[data-offer=poolOnly]').check();
    await act('registerClass');
