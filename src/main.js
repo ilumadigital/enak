@@ -375,6 +375,9 @@ addEventListener('pageshow', event=>{
   if(event.persisted && catalogueDay!==athensToday() && !panel.open)render();
 });
 addEventListener('scroll', scrollHeader, { passive: true });
+// One observer for the persistent banner, including reflows after fonts or copy change.
+if (announcement && window.ResizeObserver) new ResizeObserver(sizeAnnouncement).observe(announcement);
+else addEventListener('resize', sizeAnnouncement);
 addEventListener('resize', () => {
   if (activeMenu && mobile.matches) mega();
   if (panel.open && $('.categories') && !$('.sublevel')) {

@@ -378,6 +378,14 @@ header nav {
   gap: 0.8rem;
   margin-left: 1rem;
 }
+main {
+  --hero-space: calc(100vh - var(--notice-height, 0px));
+}
+@supports (height: 100dvh) {
+  main {
+    --hero-space: calc(100dvh - var(--notice-height, 0px));
+  }
+}
 .hero,
 .cover {
   isolation: isolate;
@@ -389,9 +397,8 @@ header nav {
   overflow: hidden;
 }
 .hero {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: calc(var(--bar) + 60px) var(--g) clamp(60px, 10svh, 130px);
+  min-height: var(--hero-space);
+  padding: calc(var(--bar) + clamp(1rem, 3svh, 60px)) var(--g) clamp(60px, 10svh, 130px);
 }
 .background {
   position: absolute;
@@ -628,8 +635,28 @@ header nav {
   margin-bottom: 2rem;
 }
 .cover {
-  min-height: clamp(460px, 66svh, 880px);
+  --cover-height: clamp(460px, 66svh, 880px);
+  min-height: var(--cover-height);
   padding-block: calc(var(--bar) + 4rem) 5vw;
+}
+/* Page heroes use an h1. The home film and its Rescue Team feature stay full bleed. */
+.cover:has(h1) {
+  --corner: clamp(2.5rem, 8vw, 10rem);
+  --cover-gap: clamp(1.25rem, var(--hero-space) * .045, 4rem);
+  padding-block: var(--cover-gap) max(1.75rem, min(5vw, var(--hero-space) * .07));
+  min-height: min(var(--cover-height), var(--hero-space) - var(--bar));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corner)), calc(100% - var(--corner)) 100%, 0 100%);
+}
+.cover:has(h1) .academy-links,
+.school-top .cover .actions {
+  margin-block: min(1.5rem, 3svh) 0;
+  row-gap: .75rem;
+}
+.cover:has(h1) p {
+  margin-block: min(1.2em, 2svh) 0;
+}
+.cover:has(h1) .eyebrow {
+  margin-bottom: min(1.65rem, 2.5svh);
 }
 .cover:after {
   background: linear-gradient(90deg, #000a, transparent 90%), linear-gradient(#0006, transparent 45%, #0007);
@@ -822,11 +849,19 @@ footer button:hover {
   max-width: 850px;
 }
 .school-top .cover {
-  min-height: clamp(580px, 72svh, 940px);
-  padding-bottom: 4vw;
+  --cover-height: clamp(580px, 72svh, 940px);
+  /* The school navigation overlays its cover. */
+  min-height: min(var(--cover-height), var(--hero-space));
+  padding-top: calc(var(--bar) + var(--cover-gap, 4rem));
 }
 .school-top .cover h1 {
   max-width: 15ch;
+}
+@media (min-width: 761px) {
+  .cover:has(p):not(.edition-cover) h1 {
+    font-size: clamp(2rem, min(6.1vw, var(--hero-space) * .1), 7.3rem);
+    max-width: 22ch;
+  }
 }
 .facts {
   display: grid;
@@ -867,11 +902,7 @@ footer button:hover {
 .team-mini .people {
   gap: 1rem;
 }
-.person img,
-.photos img {
-  aspect-ratio: 1;
-}
-.instructor-photo {
+.team-photo {
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center;
@@ -1039,16 +1070,10 @@ dialog.cinema {
 .steps {
   padding: 1.5rem 2rem;
 }
-.profile .instructor-photo {
+.profile .team-photo {
   width: min(100%, 55vh, 480px);
   height: auto;
-  object-position: center;
-  margin-inline: auto;
-}
-.profile img {
-  max-height: 55vh;
-  object-position: top;
-  margin-bottom: 1.6rem;
+  margin: 0 auto 1.6rem;
 }
 .steps {
   display: flex;
@@ -1505,7 +1530,7 @@ dt {
     gap: 2.3rem;
   }
   .cover {
-    min-height: 65svh;
+    --cover-height: 65svh;
     padding-block: calc(var(--bar) + 35px) 2.6rem;
   }
   .cover:after {
@@ -1515,8 +1540,10 @@ dt {
     font-size: 1rem;
   }
   .school-top .cover {
-    min-height: max(610px, 84svh);
-    padding-bottom: 2.5rem;
+    --cover-height: max(610px, 84svh);
+    /* Reserve the mobile purchase bar, including its bottom safe area. */
+    --buy-height: calc(48px + .65rem + max(.65rem, env(safe-area-inset-bottom)));
+    min-height: min(var(--cover-height), var(--hero-space) - var(--buy-height));
   }
   .school-top .background {
     object-position: 42% center;
@@ -1848,33 +1875,30 @@ dt {
   }
 }
 @media (min-width: 761px) {
-  .staff:nth-child(1),
-  .staff:nth-child(2) {
-    display: inline-grid;
-    width: 33.33%;
-    vertical-align: top;
+  .team-directory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2vw;
+  }
+  .staff {
     grid-template-columns: 1fr;
+    align-content: start;
   }
   .staff:nth-child(2) {
-    width: 66.66%;
-    grid-template-columns: 1fr;
+    grid-column: span 2;
   }
   .staff:nth-child(1) .people {
     grid-template-columns: 1fr;
-    margin-right: 2vw;
   }
   .staff:nth-child(2) .people {
     grid-template-columns: 1fr 1fr;
   }
-  .staff:nth-child(1) h3,
-  .staff:nth-child(2) h3 {
-    margin: 0;
+  .staff:nth-child(3),
+  .team-directory > .line {
+    grid-column: 1 / -1;
   }
-  .staff:nth-child(3) {
-    display: block;
-  }
-  .staff:nth-child(3) h3 {
-    margin-bottom: 2rem;
+  .team-directory > .line {
+    justify-self: start;
   }
 }
 @media (min-width: 761px) and (max-width: 1100px) {

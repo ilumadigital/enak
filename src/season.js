@@ -43,7 +43,9 @@ function seasonLogo(){
 }
 function topNotice(){
  const c=sectionCopy('Home');
- return link('registration','<span>'+(isHoliday()?c.holiday:c.banner)+'</span><b>'+t('Κλείσε Θέση','Book Your Spot')+icon('right')+'</b>','top-notice');
+ const message=isHoliday()?c.holiday:c.banner;
+ if(!message?.trim())return '';
+ return link('registration','<span>'+message+'</span><b>'+t('Κλείσε Θέση','Book Your Spot')+icon('right')+'</b>','top-notice');
 }
 const boatSchool=(title,cls='line')=>ext('https://sxolitaxiploon.gr/diploma-taxiploo-skafos/',title,cls);
 function navTarget(id,title=L(id)){

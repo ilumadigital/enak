@@ -362,19 +362,21 @@ html:has(#intro:not([hidden])) {
     letter-spacing: 0.04em;
   }
 }
+@media (max-height: 650px) {
+  .hero .actions {
+    margin-top: 3dvh;
+  }
+}
 @media (max-height: 540px) {
   .hero {
-    padding-block: calc(var(--bar) + 10px) 7dvh;
+    padding-block: calc(var(--bar) + 10px) 5dvh;
   }
   .hero .eyebrow {
     font-size: clamp(11px, 3.8dvh, 15px);
     margin-bottom: 3.2dvh;
   }
   .hero .hero-cue {
-    font-size: min(11vw, 14dvh);
-  }
-  .hero .actions {
-    margin-top: 5dvh;
+    font-size: min(11vw, var(--hero-space) * .15);
   }
   .hero .btn,
   .hero .film {
@@ -383,5 +385,19 @@ html:has(#intro:not([hidden])) {
   }
   .signature {
     display: none;
+  }
+}
+@media (max-height: 440px) {
+  .hero .eyebrow {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .hero .actions .btn, .hero .actions .film {
+    font-size: .8rem;
+    gap: .35em;
+  }
+  .hero .actions .btn {
+    padding-inline: .65em;
   }
 }

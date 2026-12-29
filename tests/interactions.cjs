@@ -2,11 +2,13 @@ const assert = require('node:assert/strict');
 
 module.exports = async function interactions({ p, go, click, act, shot }) {
   const sizes = [
+    [320, 420],
     [320, 480],
     [320, 568],
     [360, 640],
     [390, 844],
     [430, 932],
+    [480, 320],
     [568, 320],
     [667, 375],
     [740, 360],
@@ -23,14 +25,19 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
     await go(lang);
     for (const [width, height] of sizes) {
       await p.setViewportSize({ width, height });
-      assert(
-        await p.evaluate(
-          () => Math.abs(document.querySelector('.hero').getBoundingClientRect().height - innerHeight) < 2,
-        ),
-        'hero ' + width + 'x' + height,
-      );
-      const issues = await p.evaluate(() => {
+      const issues = await p.evaluate(async () => {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const results = [];
+        const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+        const hero = rect('.hero'), notice = rect('#announcement'), toggle = rect('.hero-toggle');
+        if (Math.abs(hero.top - notice.bottom) > 1 || Math.abs(hero.bottom - innerHeight) > 1)
+          results.push(['hero viewport', hero.top, hero.bottom, innerHeight]);
+        if (notice.bottom > rect('header').top + 1 || rect('header').bottom > rect('.hero-copy').top ||
+          toggle.top < notice.bottom || toggle.bottom > innerHeight + 1)
+          results.push(['hero overlaps navigation or video controls']);
+        if (getComputedStyle(document.querySelector('.hero')).clipPath !== 'none' ||
+          getComputedStyle(document.querySelector('.cover')).clipPath !== 'none')
+          results.push(['unexpected home crop']);
         const headline = document.querySelector('.hero .hero-cue');
         const first = headline.innerHTML, height = headline.offsetHeight;
         for (const [, copy] of heroCues) {
@@ -88,6 +95,10 @@ module.exports = async function interactions({ p, go, click, act, shot }) {
   assert.equal(bad.length, 0);
   await p.setViewportSize({ width: 390, height: 844 });
   await go('');
+  for (const hidden of [true, false]) {
+    await p.locator('#announcement').evaluate((el, hidden) => { el.hidden = hidden; }, hidden);
+    await p.waitForFunction(() => Math.abs(document.querySelector('.hero').getBoundingClientRect().bottom - innerHeight) < 1);
+  }
   assert.equal(await p.locator('.water.scrub,video[src]').count(), 0);
   // Reduced motion defaults to the poster but still allows explicit play.
   await click('.hero-toggle');

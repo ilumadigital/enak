@@ -14,6 +14,7 @@ const norm = (s) =>
 const join = (arr, fn) => arr.map(fn).join('');
 const panel = $('#panel'),
   content = $('main'),
+  announcement = $('#announcement'),
   header = $('header'),
   intro = $('#intro');
 const mobile = matchMedia('(max-width:760px)'),
@@ -118,8 +119,12 @@ function closePanel() {
 function bar(txt) {
   return `<div class="modalbar"><h2 id="dialogTitle">${txt}</h2>${closeBtn()}</div>`;
 }
+function sizeAnnouncement() {
+  const height = announcement?.getBoundingClientRect().height ?? 0;
+  content.style.setProperty('--notice-height', height + 'px');
+}
 function headerView() {
-  $('#announcement').innerHTML=topNotice();
+  if (announcement) announcement.innerHTML = topNotice();
   document.body.classList.toggle('winter',page==='home'&&decorated());
   header.innerHTML = `<nav class="wrap">${link('home', seasonLogo(), 'logolink')}
  ${btn('menu', icon('menu') + t('Μενού', 'Menu'), 'navitem menu', 'aria-haspopup="dialog"')}
@@ -129,6 +134,7 @@ function headerView() {
  ${btn('lang', t('EN', 'EL'), 'navitem language', 'aria-label="' + t('English', 'Ελληνικά') + '"')}
  ${btn('cart', cartLabel(), 'btn join')}</nav><div id="mega" hidden></div>`;
   header.className = page === 'home' || schools[page] ? 'overlay' : 'flat';
+  sizeAnnouncement();
   scrollHeader();
 }
 function scrollHeader() {
