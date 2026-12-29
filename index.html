@@ -3695,7 +3695,13 @@ html:has(#intro:not([hidden])) {
 .top-notice svg,.hero-options svg,.quiz-option svg {flex:none;width:1.25em}
 header.overlay {position:sticky;margin-bottom:calc(-1 * var(--bar))}
 .academy-logo {position:relative;display:inline-block}
-.winter-cap {position:absolute;width:60%;left:0;top:-25%;transform:rotate(-20deg)}
+.winter-cap {
+  position:absolute; width:46%; height:auto; top:-21%; right:-5%;
+  transform:rotate(27deg); pointer-events:none
+}
+@media (max-height:400px) {
+  .menu-head .academy-logo:has(.winter-cap) {transform:translateY(3px) scale(.88)}
+}
 .winter .top-notice {
   background-image:radial-gradient(circle,#fff6 1.3px,transparent 1.7px),radial-gradient(circle,#fff6 1px,transparent 1.5px);
   background-size:32px 32px,24px 24px;background-position:0 0,14px 14px
