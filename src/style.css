@@ -642,8 +642,21 @@ main {
 /* Page heroes use an h1. The home film and its Rescue Team feature stay full bleed. */
 .cover:has(h1) {
   --corner: clamp(2.5rem, 8vw, 10rem);
+  --cover-gap: clamp(1.25rem, var(--hero-space) * .045, 4rem);
+  padding-block: var(--cover-gap) max(1.75rem, min(5vw, var(--hero-space) * .07));
   min-height: min(var(--cover-height), var(--hero-space) - var(--bar));
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corner)), calc(100% - var(--corner)) 100%, 0 100%);
+}
+.cover:has(h1) .academy-links,
+.school-top .cover .actions {
+  margin-block: min(1.5rem, 3svh) 0;
+  row-gap: .75rem;
+}
+.cover:has(h1) p {
+  margin-block: min(1.2em, 2svh) 0;
+}
+.cover:has(h1) .eyebrow {
+  margin-bottom: min(1.65rem, 2.5svh);
 }
 .cover:after {
   background: linear-gradient(90deg, #000a, transparent 90%), linear-gradient(#0006, transparent 45%, #0007);
@@ -839,10 +852,16 @@ footer button:hover {
   --cover-height: clamp(580px, 72svh, 940px);
   /* The school navigation overlays its cover. */
   min-height: min(var(--cover-height), var(--hero-space));
-  padding-bottom: 4vw;
+  padding-top: calc(var(--bar) + var(--cover-gap, 4rem));
 }
 .school-top .cover h1 {
   max-width: 15ch;
+}
+@media (min-width: 761px) {
+  .cover:has(p):not(.edition-cover) h1 {
+    font-size: clamp(2rem, min(6.1vw, var(--hero-space) * .1), 7.3rem);
+    max-width: 22ch;
+  }
 }
 .facts {
   display: grid;
@@ -1522,7 +1541,9 @@ dt {
   }
   .school-top .cover {
     --cover-height: max(610px, 84svh);
-    padding-bottom: 2.5rem;
+    /* Reserve the mobile purchase bar, including its bottom safe area. */
+    --buy-height: calc(48px + .65rem + max(.65rem, env(safe-area-inset-bottom)));
+    min-height: min(var(--cover-height), var(--hero-space) - var(--buy-height));
   }
   .school-top .background {
     object-position: 42% center;
