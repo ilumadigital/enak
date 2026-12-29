@@ -8,6 +8,7 @@ RewriteRule ^(ilumadmin|myenak)/(?:index\.php|app\.(?:css|js|webmanifest)|sw\.js
 RewriteRule ^(?:index\.php|ui(?:/index\.html|/)?)?$ index.html [L,NC]
 RewriteRule ^(?:content\.php|editor\.js)$ - [L]
 RewriteRule ^media/(?:enak-(?:hero|mobile)\.mp4|enak-hero\.jpg)$ - [L]
+RewriteRule ^media/gear/(?:(?:tube|kit)\.webp|binoculars\.jpg)$ - [L]
 RewriteRule ^index\.html$ - [L]
 # ENAK public WordPress permalinks in routes.csv. No wildcard requests to the CMS.
 # The browser distinguishes the corporate first-aid fragment.
@@ -228,4 +229,5 @@ RewriteRule ^ - [F]
 <IfModule mod_mime.c>
 AddType application/manifest+json .webmanifest
 AddType video/mp4 .mp4
+AddType image/webp .webp
 </IfModule>

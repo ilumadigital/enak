@@ -36,6 +36,15 @@ function checkSiteImages(){
   const assets=[...gear.matchAll(/<img [^>]*?src="([^"]*)"/g)].map(m=>m[1]);
   assert.deepEqual([...new Set(assets)].sort(),['/media/gear/binoculars.jpg','/media/gear/kit.webp','/media/gear/tube.webp']);
   for(const name of assets) assert(fs.readFileSync('.'+name).equals(fs.readFileSync('public'+name)));
+  // A file can exist on disk but still hit the final deny rule on the server.
+  for (const root of ['.', 'public']) {
+    const config=fs.readFileSync(root+'/.htaccess','utf8');
+    const rules=[...config.matchAll(/^RewriteRule\s+(\S+)\s+(\S+)\s+(\[.*?\])/gm)];
+    const route=url=>rules.find(([,pattern])=>new RegExp(pattern).test(url.slice(1)))?.slice(2);
+    for (const url of new Set(assets)) assert.deepEqual(route(url),['-','[L]'],root+url);
+    for (const url of ['/media/gear/other.webp','/media/gear/kit.webp.bak','/media/gear/'])
+      assert.deepEqual(route(url),['-','[F]'],root+url);
+  }
   imagesIn(home.replace(gear,''));
   assert.equal(run('logo'),'/content.php?media=9751');
   const gallery=imagesIn(run('filter="all";galleryGrid()'));
