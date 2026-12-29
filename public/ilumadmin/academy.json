@@ -1661,7 +1661,7 @@
       ],
       [
         "intro",
-        "Απόκτησε πιστοποίηση για ακτή ή πισίνα ενόψει της σεζόν 2027 ή εξασφάλισε ναυαγοσωστική κάλυψη για το ξενοδοχείο και την επιχείρησή σου — με 30 χρόνια ΕΝΑΚ και {rating}/5 από {reviews} αξιολογήσεις Google."
+        "Απόκτησε πιστοποίηση για ακτή ή πισίνα ενόψει της σεζόν 2027 ή εξασφάλισε ναυαγοσωστική κάλυψη για το ξενοδοχείο ή την επιχείρησή σου."
       ],
       [
         "choose",
@@ -1745,7 +1745,7 @@
       ],
       [
         "googleTitle",
-        "{rating}/5 στο Google"
+        "{rating}/5"
       ],
       [
         "googleBody",
@@ -1753,27 +1753,27 @@
       ],
       [
         "academyTitle",
-        "30 Χρόνια · Από το 1996"
+        "30"
       ],
       [
         "academyBody",
-        "Άδεια σχολής από το 1997 · Αναγνωρισμένη από Υπ. Ναυτιλίας / Λιμενικό Σώμα & EFR Center #28559"
+        "Χρόνια εμπειρίας"
       ],
       [
         "isoTitle",
-        "4 Διεθνή Πρότυπα ISO"
+        "4"
       ],
       [
         "isoBody",
-        "Ποιότητα (9001), Περιβάλλον (14001), Υγεία & Ασφάλεια (45001) & Επιχειρησιακή Συνέχεια (22301)"
+        "Διεθνή πρότυπα ISO"
       ],
       [
         "fleetTitle",
-        "46 Σκάφη & 5 Jet Ski"
+        "46 + 5"
       ],
       [
         "fleetBody",
-        "Πανελλαδική ναυαγοσωστική κάλυψη σε παραλίες, πισίνες & ξενοδοχεία"
+        "Σκάφη & Jet Ski"
       ],
       [
         "poolDetails",
@@ -1871,7 +1871,7 @@
       ],
       [
         "intro",
-        "Earn your Beach or Pool Lifeguard certification for the 2027 season, or secure certified lifeguard coverage for your hotel and business — backed by 30 years of ENAK and {rating}/5 from {reviews} Google reviews."
+        "Earn your beach or pool lifeguard certification for the 2027 season, or arrange lifeguard coverage for your hotel or business."
       ],
       [
         "choose",
@@ -1955,7 +1955,7 @@
       ],
       [
         "googleTitle",
-        "{rating}/5 on Google"
+        "{rating}/5"
       ],
       [
         "googleBody",
@@ -1963,27 +1963,27 @@
       ],
       [
         "academyTitle",
-        "30 Years · Since 1996"
+        "30"
       ],
       [
         "academyBody",
-        "Licensed school since 1997 · Recognized by the Ministry of Shipping / Hellenic Coast Guard & EFR Center #28559"
+        "Years of experience"
       ],
       [
         "isoTitle",
-        "4 International ISO Standards"
+        "4"
       ],
       [
         "isoBody",
-        "Quality (9001), Environment (14001), Health & Safety (45001) & Business Continuity (22301)"
+        "International ISO standards"
       ],
       [
         "fleetTitle",
-        "46 Boats & 5 Jet Skis"
+        "46 + 5"
       ],
       [
         "fleetBody",
-        "Nationwide lifeguard coverage for beaches, pools & hotels"
+        "Boats & Jet Skis"
       ],
       [
         "poolDetails",

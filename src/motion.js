@@ -134,10 +134,10 @@ function instructorStrip() {
   );
   return `<section class="wrap instructors"><div class="faculty-head"><h2>${t('Οι εκπαιδευτές', 'Instructors')}</h2>
    <div>${more('team', t('Όλη η ομάδα', 'Full team'))}${controls}</div></div>
-   <div class="faculty-list" id="teachers">${join(people.slice(3), (row, i) =>
+   <div class="faculty-list" id="teachers">${join(people.slice(firstInstructor), (row, i) =>
      btn(
-       'person:' + (i + 3),
-       img(portraits[i + 3]) +
+       'person:' + (i + firstInstructor),
+       personImage(i + firstInstructor) +
          '<span><strong>' +
          esc(row[+en]) +
          '</strong><small>' +
