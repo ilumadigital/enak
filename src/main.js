@@ -77,6 +77,7 @@ function render() {
   disposeMotion = mountMotion();
   disposeGuide = page === 'home' ? mountGuide() : null;
   pageMetadata();
+  fitPageCover();
 }
 function visit(id) {
   const hash = '#/' + (en ? 'en/' : '') + (id === 'home' ? '' : id);
@@ -376,9 +377,14 @@ addEventListener('pageshow', event=>{
 });
 addEventListener('scroll', scrollHeader, { passive: true });
 // One observer for the persistent banner, including reflows after fonts or copy change.
-if (announcement && window.ResizeObserver) new ResizeObserver(sizeAnnouncement).observe(announcement);
+if (announcement && window.ResizeObserver) new ResizeObserver(() => {
+  sizeAnnouncement();
+  fitPageCover();
+}).observe(announcement);
 else addEventListener('resize', sizeAnnouncement);
+document.fonts?.addEventListener('loadingdone', fitPageCover);
 addEventListener('resize', () => {
+  fitPageCover();
   if (activeMenu && mobile.matches) mega();
   if (panel.open && $('.categories') && !$('.sublevel')) {
     showCategory('schools', false);

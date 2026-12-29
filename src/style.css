@@ -862,6 +862,9 @@ footer button:hover {
     font-size: clamp(2rem, min(6.1vw, var(--hero-space) * .1), 7.3rem);
     max-width: 22ch;
   }
+  .school-top .cover:has(p) h1 {
+    max-width: 18ch;
+  }
 }
 .facts {
   display: grid;

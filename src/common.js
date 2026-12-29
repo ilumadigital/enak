@@ -123,6 +123,30 @@ function sizeAnnouncement() {
   const height = announcement?.getBoundingClientRect().height ?? 0;
   content.style.setProperty('--notice-height', height + 'px');
 }
+
+// Use the measured copy, including wrapped actions, rather than a character limit.
+function fitPageCover() {
+  const cover = $('h1', content)?.closest('.cover');
+  if (!cover || !cover.offsetWidth) return;
+  const school = cover.closest('.school-top');
+  const bar = school && $('.fixedbuy', content);
+  const available = document.documentElement.clientHeight -
+    (announcement?.getBoundingClientRect().height || 0) -
+    (school ? 0 : header.getBoundingClientRect().height);
+  const buyHeight = bar ? bar.getBoundingClientRect().height : 0;
+  const fits = (limit) => cover.getBoundingClientRect().height <= limit + 0.5;
+
+  delete cover.dataset.fit;
+  if (fits(available - buyHeight)) return;
+  cover.dataset.fit = 'compact';
+  if (fits(available - buyHeight)) return;
+  // The hero already has a purchase button. Delay the duplicate on short screens.
+  if (buyHeight) {
+    cover.dataset.fit = 'short';
+    if (fits(available)) return;
+  }
+  cover.dataset.fit = 'tight';
+}
 function headerView() {
   if (announcement) announcement.innerHTML = topNotice();
   document.body.classList.toggle('winter',page==='home'&&decorated());
