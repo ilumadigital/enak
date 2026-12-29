@@ -1,5 +1,9 @@
 let disposeMotion, disposeGuide, disposeHero;
 function render() {
+  if (paymentState === 'pending') {
+    ++attempt;
+    paymentState = 'ready';
+  }
   if(catalogueDay!==athensToday())tuition=loadCatalogue();
   endPractice();
   disposeHero?.();
@@ -68,14 +72,7 @@ function render() {
   scrollTo({ top: 0, behavior: 'instant' });
   if(page==='aid' && part==='workplace-first-aid')$('#workplace-first-aid')?.scrollIntoView?.();
   if (document.activeElement?.matches(':focus-visible')) content.focus({ preventScroll: true });
-  if (page === 'home' && !reduce.matches && !navigator.connection?.saveData) {
-    const tube = $('#tube');
-    try {
-      unmount = mount(tube);
-    } catch {
-      tube.hidden = true;
-    }
-  }
+  if (page === 'home') unmount = mountEquipment();
   disposeHero = page === 'home' ? mountHero() : null;
   disposeMotion = mountMotion();
   disposeGuide = page === 'home' ? mountGuide() : null;
@@ -107,7 +104,7 @@ function perform(a) {
     }
     case 'discountPool':
       addItem('pool','poolOnly',slot);
-      $('[data-change^="discount:"]',panel)?.focus();
+      $('[data-change^="discount:"]',content)?.focus();
       break;
     case 'registerClass': {
       const course=$('input[name="course"]:checked');
@@ -148,12 +145,14 @@ function perform(a) {
       en = !en;
       skipIntro();
       visit(page + (part ? '/' + part : ''));
-      modalIntro();
+      if (page !== 'registration') modalIntro();
       break;
     case 'cart':
       mega();
-      if(!basket.length)visit('registration');
-      else checkout(0);
+      checkout(0);
+      break;
+    case 'addCourse':
+      openRegistration('choose');
       break;
     case 'skip':
       skipIntro();
@@ -189,22 +188,20 @@ function perform(a) {
       addItem(v, k, +n);
       break;
     case 'remove':
-      draft.confirm = false;
+      invalidateApplication(0);
       basket.splice(i, 1);
       updateBadge();
       checkout(0);
       break;
     case 'step':
-      checkout(i);
+      if(i<=registrationLimit)checkout(i);
       break;
     case 'example':
-      draft.confirm = false;
+      invalidateApplication(step);
       sample();
       break;
     case 'dropPhoto':
-      draft.confirm = false;
-      photo = null;
-      checkout(2);
+      setPhoto(null);
       break;
     case 'retry':
       paymentView(quickOrder);
@@ -224,6 +221,7 @@ function perform(a) {
       break;
     case 'forget':
       clearStudent();
+      if(page==='registration')checkout(0,true);
       break;
     case 'fillLogin':
       fillLogin();
@@ -320,8 +318,12 @@ document.addEventListener('input', (e) => {
     searchTerm = el.value;
     $('#filtered').innerHTML = page === 'search' || page === 'sitemap' ? siteResults() : mediaGrid();
   }
-  if (el.form?.id === 'enrol' && el.name && el.name !== 'confirm') draft.confirm = false;
-  if (el.form?.id === 'enrol' && el.name) draft[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.name==='course' && el.dataset.offer)chosenCourse=el.dataset.offer;
+  if (el.form?.id === 'enrol' && el.name) {
+    invalidateApplication(step);
+    draft[el.name]=el.type==='checkbox'?el.checked:el.value;
+    if(el.required && el.type==='text')el.setCustomValidity(el.value&&!el.value.trim()?t('Συμπληρώστε το πεδίο.','Please fill in this field.'):'');
+  }
   if (el.name==='from'||el.name==='to') el.form.elements.to?.setCustomValidity('');
 });
 document.addEventListener('change', (e) => {
@@ -345,37 +347,16 @@ document.addEventListener('change', (e) => {
     $('.school-top .actions .btn').outerHTML = buy(page,selectedOffer,slot);
     $('#' + el.id).focus({ preventScroll: true });
   }
-  if (el.form?.id === 'enrol' && ['invoice', 'level'].includes(el.name)) {
-    const y = panel.scrollTop;
-    draft[el.name] = el.value;
-    if(el.name==='level' && el.value!=='sports')delete draft.sport;
-    checkout(2);
-    panel.scrollTop = y;
-    $('[name="' + el.name + '"]', panel).focus({ preventScroll: true });
-  }
-  if (el.id === 'photo'||el.id==='selfie') {
-    draft.confirm = false;
-    const file = el.files[0];
-    if (!file) return;
-    if (file.size > 5 * 1024 * 1024 || !/[.](jpe?g|png|heic)$/i.test(file.name)) {
-      el.value = '';
-      $('#photo').required = !photo;
-      el.setCustomValidity(t('Επίλεξε JPG, PNG ή HEIC έως 5 MB.', 'Choose a JPG, PNG or HEIC up to 5 MB.'));
-      el.reportValidity();
-      el.setCustomValidity('');
-      return;
-    }
-    el.setCustomValidity('');
-    photo = { name: file.name };
-    const y = panel.scrollTop;
-    checkout(2);
-    panel.scrollTop = y;
+  if (el.form?.id === 'enrol') {
+    if(el.name==='invoice')$('#invoice-fields').innerHTML=invoiceFields();
+    if(el.name==='level')$('#speciality').innerHTML=sportField();
+    if(el.id==='photo'||el.id==='selfie')selectPhoto(el);
   }
 });
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'enrol') {
-    if (!basket.length || clashes()) return;
+    if (!datesReady()) return checkout(0);
     if (step < 3) checkout(step + 1);
     else if (step === 3) paymentView();
   }
@@ -384,7 +365,7 @@ document.addEventListener('submit', (e) => {
 });
 panel.addEventListener('close', () => {
   if (!panel.open) {
-    ++attempt;
+    if(quickOrder)++attempt;
     panel.replaceChildren();
   }
 });
@@ -419,13 +400,12 @@ reduce.addEventListener?.('change', () => {
   if (reduce.matches) {
     skipIntro();
     disposeMotion?.();
-    unmount?.();
-    unmount = disposeMotion = null;
+    disposeMotion = null;
   } else disposeMotion = mountMotion();
 });
 function startWebsite() {
   render();
-  if (!panel.open) modalIntro();
+  if (!panel.open && page!=='registration') modalIntro();
   else skipIntro();
   window.enakReady = true;
 }

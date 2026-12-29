@@ -31,6 +31,8 @@ const dom = new JSDOM(html, {
   },
 });
 const { window: w } = dom;
+// jsdom rejects hash-only pushState on file: URLs. Real history navigation runs in Playwright.
+w.history.pushState = w.history.replaceState = (_, title, hash) => dom.reconfigure({ url: new URL(hash, w.location.href).href });
 const doc = w.document,
   $ = (s) => doc.querySelector(s),
   all = (s) => [...doc.querySelectorAll(s)],
@@ -40,7 +42,7 @@ const click = (s) => {
     $(s).click();
   },
   action = (a) => click('[data-act="' + a + '"]');
-const submit = () => click('dialog form button:not([type])');
+const submit = () => click('#enrol button:not([type])');
 function change(sel, value) {
   const input = $(sel);
   assert(input, sel);
@@ -133,6 +135,7 @@ async function test() {
   change('[name=sport]', 'test');
   click('[name=fit]');
   click('[name=terms]');
+  click('[name=privacy]');
   submit();
   assert.equal(run('step'), 3);
   action('step:2');
@@ -148,7 +151,7 @@ async function test() {
   await new Promise((r) => setTimeout(r, 950));
   assert.equal(run('receipt.amount'), 30200);
   assert.equal(run('basket.length'), 0);
-  action('close');
+  assert(!$('dialog[open]'));
   go('profile/file');
   assert($('#student-login'));
   assert(!$('[data-act="forget"]'));
@@ -209,20 +212,19 @@ async function test() {
         assert.equal(run('basket[0].n'), 1);
         assert.equal(run('total()'), run('price("'+billed+'")'));
         action('remove:0');
-        action('close');
+        go(lang+id);
       }
     }
   go('en/aid');
   change('#offer', 'double');
   click('.fixedbuy button');
   assert.equal(run('total()'), 14000);
-  action('close');
   go('beach');
   click('.fixedbuy button');
   assert.equal(run('total()'), 48000);
   change('[data-change="k:1"]', 'full');
   assert(run('clashes()'));
-  assert($('dialog form button:not([type])').disabled);
+  assert($('#enrol button:not([type])').disabled);
   go('books');
   action('bookLang:both');
   action('book:0');

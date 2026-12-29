@@ -647,20 +647,6 @@ header nav {
 .cover .actions .film {
   margin: 0;
 }
-.gear figure {
-  position: relative;
-  aspect-ratio: 2;
-}
-.gear canvas,
-.gear svg[viewBox^='0 0 1000'] {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.painted + svg {
-  display: none;
-}
 .cards,
 .people,
 .photos {
@@ -1647,9 +1633,6 @@ dt {
   .staff {
     padding-block: 1.6rem;
     gap: 1.4rem;
-  }
-  .gear figure {
-    order: -1;
   }
   .footgrid {
     grid-template-columns: 1fr 1fr;

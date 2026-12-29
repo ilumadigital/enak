@@ -160,7 +160,7 @@ function mountMotion() {
   const listeners = new AbortController();
   const opts = { passive: true, signal: listeners.signal };
   const targets = $$(
-    '.section-title, .cards>article, .instructors, .staff, .pagetitle, .date, .facts, .story, .gear figure',
+    '.section-title, .cards>article, .instructors, .staff, .pagetitle, .date, .facts, .story',
     content,
   );
   // A reveal does not hide content from keyboard or anchor navigation.

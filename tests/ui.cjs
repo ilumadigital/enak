@@ -47,6 +47,8 @@ const errors = [],
       const req = route.request(), u = new URL(req.url());
       if (fixtures && req.method() === 'GET' && u.origin === 'https://preview.test') {
         if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: preview });
+        if (/^\/media\/gear\/(tube\.webp|binoculars\.jpg|kit\.webp)$/.test(u.pathname))
+          return route.fulfill({ path: path.join(root, u.pathname) });
         if (/^\/media\/enak-(?:hero\.jpg|(?:hero|mobile)\.mp4)$/.test(u.pathname))
           return route.fulfill({ path: path.join(root, u.pathname) });
         const f = mapped[u.pathname + u.search];
@@ -193,7 +195,7 @@ const errors = [],
       }
       await click('main [data-act^="buy:"]');
       await shot('list' + width);
-      await act('close');
+      assert.equal(await p.locator('dialog[open]').count(),0);
       await p.reload();
     }
     console.log('viewport screenshots ok');
@@ -253,6 +255,7 @@ const errors = [],
     await p.selectOption('[name=invoice]', 'no');
     await p.check('[name=fit]');
     await p.check('[name=terms]');
+    await p.check('[name=privacy]');
     await click('#enrol button:not([type])');
     await act('step:2');
     assert(await p.locator('[name=fit]').isChecked());
@@ -309,12 +312,10 @@ const errors = [],
     await p.selectOption('#slot', '1');
     await click('.fixedbuy button');
     assert.deepEqual(await p.evaluate(() => [basket[0].n, total()]), [1, 14000]);
-    await act('close');
     await act('lang');
     await p.waitForSelector('html[lang="en"]');
     await act('cart');
-    assert.match(await p.innerText('dialog'), /Greek \+ EFR/);
-    await act('close');
+    assert.match(await p.innerText('#enrol'), /Greek \+ EFR/);
     await go('');
     await p.emulateMedia({ reducedMotion: 'no-preference' });
     await p.reload();

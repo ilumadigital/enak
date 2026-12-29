@@ -136,7 +136,7 @@ function scrollHeader() {
 }
 function cartLabel() {
   return (
-    (basket.length ? t('Λίστα', 'List') + ' (' + basket.length + ')' : L('registration')) + icon('right')
+    (basket.length ? L('registration') + ' (' + basket.length + ')' : L('registration')) + icon('right')
   );
 }
 function updateBadge() {

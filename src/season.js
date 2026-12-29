@@ -274,8 +274,8 @@ function landingPage(id,n,extra,ids){
 }
 
 
-function registrationView(){
- const c=sectionCopy('Registration'),v=seasonValues();
+function registrationChoices(){
+ const v=seasonValues();
  // Preserve the exact external form values independently of our internal offer keys.
  const choices=en?[
   ['coast','COAST LIFEGUARD',`Beach Lifeguard — 3 weeks (${v.coast} with −${v.sale}%, from ${v.base})`],
@@ -290,22 +290,8 @@ function registrationView(){
   ['greek','ΠΡΩΤΕΣ ΒΟΗΘΕΙΕΣ (ΕΛΛΗΝΙΚΟ ΠΤΥΧΙΟ)',`Ελληνικές Πρώτες Βοήθειες — 1 ημέρα (${v.greek})`],
   ['double','EFR ΠΡΩΤΕΣ ΒΟΗΘΕΙΕΣ (ΔΙΕΘΝΕΣ ΠΤΥΧΙΟ)',`Διεθνές EFR (+ Ελληνικές Πρώτες Βοήθειες) — 1 ημέρα (${v.efr})`]
  ];
- return pageTitle(c.title,t('Online υποβολή 24/7','Online submission 24/7'),c.intro)+
- `<div class="wrap pad landing-layout"><section class="landing-body">
- ${warning()}${contactLine()}
- <h2>${t('Τι θα χρειαστείτε πριν ξεκινήσετε την online εγγραφή','What you’ll need before you start your online registration')}</h2>
- <ul class="season-list">${join(c.required.split(' · '),text=>'<li>'+text+'</li>')}</ul>
- <fieldset class="registration-choices"><legend>${t('Τμήμα ΕΝΑΚ','ENAK Class you will attend')}</legend>
- ${join(choices,([key,value,label])=>`<label><input required type="radio" name="course" value="${esc(value)}" data-offer="${key}"><span>${label}</span></label>`)}
- </fieldset>
- ${paragraphs(c.note0,c.note1)}
- ${buttons(btn('registerClass',t('Συνέχεια','Continue')+icon('right'),'btn')+(basket.length?btn('cart',cartLabel(),'line'):''))}
- ${policyLinks(['training-terms','student-privacy','payment','refunds'])}
- <h3>${t('Χρειάζεστε βοήθεια με την εγγραφή σας; Είμαστε εδώ για εσάς!','Need help with your registration? We’re here for you!')}</h3>
- ${contactTools()}</section>
- <aside>${join(['class','terms','gift','history'],k=>'<div class="benefit"><h3>'+c[k+'Title']+'</h3>'+paragraphs(c[k+'Body'])+'</div>')}</aside></div>`;
+ return choices;
 }
-
 
 function contactLine(){
  const dot='<span aria-hidden="true"> ·</span>';
